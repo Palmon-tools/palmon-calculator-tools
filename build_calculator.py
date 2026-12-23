@@ -104,15 +104,29 @@ const LS_KEY = 'palmon_current_levels_v1';
 const LS_KEY_MOD = 'palmon_modifiers_v1';
 const DATA = __DATA__;
 
+// Keeps only known tech keys with integer levels clamped to [0, max_level], so bad imports or
+// stale saves (null, strings, out-of-range values) cannot break the recalculation.
+function sanitizeLevels(raw) {
+  const clean = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return clean;
+  for (const [key, val] of Object.entries(raw)) {
+    const tech = DATA.techByKey[key];
+    if (!tech) continue;
+    const v = parseInt(val, 10);
+    if (isNaN(v)) continue;
+    clean[key] = Math.min(Math.max(v, 0), tech.max_level || 0);
+  }
+  return clean;
+}
 function loadLevels() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); }
+  try { return sanitizeLevels(JSON.parse(localStorage.getItem(LS_KEY) || '{}')); }
   catch(e) { return {}; }
 }
 function saveLevels(store) {
   localStorage.setItem(LS_KEY, JSON.stringify(store));
 }
 function loadModifiers() {
-  const defaults = { title: 0, researchAid: 0, vip: 0, lifetimePass: false, fieldlabSpeedPct1: 0, fieldlabSpeedPct2: 0, builderClassPct: 0, limudroidPct: 0, limudroidMinuteBonus: 0, squad4Active: false };
+  const defaults = { title: 0, researchAid: 0, vip: 0, lifetimePass: false, fieldlabSpeedPct1: 0, fieldlabSpeedPct2: 0, builderClassPct: 0, limudroidPct: 0, limudroidMinuteBonus: 0, scholarlyPassionMin: 0, guildOfficialPct: 0, sanctumPct: 0, allianceTechPct: 0, desertOfficialPct: 0, researchQueue: 1, squad4Active: false };
   try { return { ...defaults, ...JSON.parse(localStorage.getItem(LS_KEY_MOD) || '{}') }; }
   catch(e) { return defaults; }
 }
@@ -135,10 +149,13 @@ function fmtTime(totalSeconds) {
 }
 
 const RESOURCE_CLASS = { Gold: 'res-gold', Lumber: 'res-lumber', Steel: 'res-steel', Electricity: 'res-elec' };
+const OPT_IN_TREES = __OPT_IN_TREES__;
+const nonNeg = (v) => Math.max(0, parseFloat(v) || 0);
 function resClass(key) { return RESOURCE_CLASS[key.split('(')[0]] || 'res-badge'; }
 
 // Development-tree techs whose level determines the auto-detected Development bonus.
 const DEV_EFFICIENT_RESEARCH_KEY = 'tech_name_new_101200_12_title';
+const DEV_ADEPT_ACADEMIC_KEY = 'new_tech_name_000015_name';
 const DEV_QUICK_MINDS_KEYS = ['tech_name_new_100400_4_title', 'tech_name_new_101900_19_title', 'tech_name_new_102600_26_title', 'tech_name_new_103300_33_title'];
 
 function isTreeMaxed(treeLabel, levels) {
@@ -160,8 +177,12 @@ function remainingCost(tech, currentLevel) {
   return { totals, time, levelTimes };
 }
 
+// Game code (UITechUp.ReduiceTimeByItemBuff): max(0, floor(up_time / (1 + speed%)) - flat reduction), per level.
+function levelTime(t, timeFactor, flatSeconds) {
+  return Math.max(0, Math.floor(t * timeFactor) - flatSeconds);
+}
 function adjustedTimeFromLevels(levelTimes, timeFactor, flatSeconds) {
-  return levelTimes.reduce((sum, t) => sum + Math.max(0, t * timeFactor - flatSeconds), 0);
+  return levelTimes.reduce((sum, t) => sum + levelTime(t, timeFactor, flatSeconds), 0);
 }
 
 // TriumphBadge is not a reducible "resource" — the -2.5% buff never applies to it.
@@ -202,10 +223,13 @@ function renderLevelBreakdown(tech, currentLevel, materialFactor, electricityFac
       const adj = v * factorForResource(k, materialFactor, electricityFactor);
       return `<span class="res-line ${resClass(k)}">${k}: ${fmtNum(adj)}</span>`;
     }).join('');
-    const time = Math.max(0, (lvl.up_time_seconds || 0) * timeFactor - flatSeconds);
-    const reqs = (lvl.prerequisite_techs || []);
+    const time = levelTime(lvl.up_time_seconds || 0, timeFactor, flatSeconds);
+    const reqs = [
+      ...(lvl.prerequisite_buildings || []).map(b => `${b.display_name || b.name_key} Lv.${b.at_level}`),
+      ...(lvl.prerequisite_techs || []).map(r => `${r.display_name || r.name_key} Lv.${r.at_level}`),
+    ];
     const reqLine = reqs.length
-      ? `<div class="req">Requires: ${reqs.map(r => `${r.display_name || r.name_key} Lv.${r.at_level}`).join(', ')}</div>`
+      ? `<div class="req">Requires: ${reqs.join(', ')}</div>`
       : '';
     return `<div class="level-row"><span class="lvl-num">Lv.${lvl.level}</span> — ${resLine}<span class="res-time">Time: ${fmtTime(time)}</span>${reqLine}</div>`;
   }).join('');
@@ -227,40 +251,44 @@ function recalcAll() {
   // total once all 4 are at level 5).
   const devResourcePct = (levels[DEV_EFFICIENT_RESEARCH_KEY] || 0) * 0.5;
   const devSpeedPct = DEV_QUICK_MINDS_KEYS.reduce((sum, k) => sum + (levels[k] || 0), 0) * 1;
-  // Guild Duel's +10% Research Speed is auto-detected once the whole tree is maxed, instead of a
-  // manual checkbox.
-  const guildDuelMaxed = isTreeMaxed('Guild Duel', levels);
+  // Guild Duel techs only boost Guild Duel points, but completing the whole tree grants
+  // "Tech research speed +10%" (tech_reward ID 109: tech type 8, buff 538 = 1000).
+  const guildDuelSpeedPct = isTreeMaxed('Guild Duel', levels) ? 10 : 0;
   const resourceReductionPct = devResourcePct + (mod.builderClassPct || 0);
-  // Verified against real in-game data (raw 26d20h -> real 12d5h35m, with Guild Duel tree already
-  // maxed): research-speed sources sum ADDITIVELY into one total %, then a single factor is applied —
-  // sequential multiplicative compounding overshoots the real result by ~20% and does not fit.
-  // Alliance Tech Buff was tested and does NOT measurably contribute here (same as Building), so it
-  // is not tracked as a modifier for Tech either.
+  // Research-speed sources sum ADDITIVELY into one total % (game code: UITechUp ReduiceTimeByItemBuff,
+  // time = base / (1 + sum/10000)). Guild Tech Brainstorm I-IV (alliance_tech, buff 538) adds up to +10%.
   const speedBonusSum = devSpeedPct
+    + guildDuelSpeedPct
     + (mod.vip || 0)
     + (mod.title || 0)
     + (mod.researchAid || 0)
     + (mod.lifetimePass ? 30 : 0)
-    + (mod.fieldlabSpeedPct1 || 0)
-    + (mod.fieldlabSpeedPct2 || 0)
+    + (mod.researchQueue === 2 ? (mod.fieldlabSpeedPct2 || 0) : (mod.fieldlabSpeedPct1 || 0))
     + (mod.limudroidPct || 0)
-    + (guildDuelMaxed ? 10 : 0);
+    + (mod.guildOfficialPct || 0)
+    + (mod.sanctumPct || 0)
+    + (mod.allianceTechPct || 0)
+    + (mod.desertOfficialPct || 0);
   const baseResFactor = 1 - resourceReductionPct / 100;
   // Electricity is confirmed NOT covered by the Development-maxed reduction, but IS covered
-  // by other resource-cost reductions such as the Builder Class Buff.
+  // by the Builder Class skill "Thrifty Science" (buff 705 TechElectricResRate).
   const materialFactor = baseResFactor;
   const electricityFactor = 1 - (mod.builderClassPct || 0) / 100;
   const timeFactor = 1 / (1 + speedBonusSum / 100);
   const speedBonusPct = Math.round(speedBonusSum * 10) / 10;
-  // Limudroid's per-Star-Level minute bonus is a flat time reduction applied per individual level-up
-  // (not per total), floored at 0 — same mechanic previously used for helpers.
-  const flatSeconds = (mod.limudroidMinuteBonus || 0) * 60;
+  // Flat per-level time reductions, subtracted after the speed factor:
+  // - Builder Class "Scholarly Passion" (buff 709 TechTimeReduce) is already in the upgrade window's time;
+  // - Palmon bonuses (Job bonus + Global Palmon Bonuses) and Development "Adept Academic" (buff 558
+  //   ReduceTechTime, 120 s per level) are only subtracted once the research is started
+  //   (game code BuildData.GetBuffReduceTime).
+  const adeptAcademicMin = (levels[DEV_ADEPT_ACADEMIC_KEY] || 0) * 2;
+  const flatSeconds = ((mod.limudroidMinuteBonus || 0) + (mod.scholarlyPassionMin || 0) + adeptAcademicMin) * 60;
   const grand = { totals: {}, rawTime: 0, adjTime: 0 };
   const treeSubtotals = {};
 
   const infoEl = document.getElementById('dev-guild-computed');
   if (infoEl) {
-    infoEl.textContent = `Auto-detected: Development bonus \u2192 -${devResourcePct.toFixed(1)}% Resource Cost, +${devSpeedPct.toFixed(1)}% Research Speed | Guild Duel tree maxed \u2192 ${guildDuelMaxed ? '+10% Research Speed active' : 'not yet active'}`;
+    infoEl.textContent = `Auto-detected: Development bonus \u2192 -${devResourcePct.toFixed(1)}% Resource Cost, +${devSpeedPct.toFixed(1)}% Research Speed, Adept Academic -${adeptAcademicMin} min per level; Guild Duel tree 100% \u2192 +${guildDuelSpeedPct}% Research Speed`;
   }
 
   document.querySelectorAll('.tile[data-key]').forEach(tile => {
@@ -279,8 +307,9 @@ function recalcAll() {
     treeSubtotals[tl].rawTime += rem.time;
     treeSubtotals[tl].adjTime += adjTime;
 
-    // Squad 4 must be purchased in-game first — exclude it from the grand totals until activated.
-    if (tl === 'Squad 4' && !mod.squad4Active) return;
+    // Opt-in trees (Squad 4 must be purchased in-game) are excluded from the grand totals until their checkbox is ticked.
+    const optInMod = OPT_IN_TREES[tl];
+    if (optInMod && !mod[optInMod]) return;
     for (const [k, v] of Object.entries(rem.totals)) grand.totals[k] = (grand.totals[k] || 0) + v;
     grand.rawTime += rem.time;
     grand.adjTime += adjTime;
@@ -300,7 +329,8 @@ function recalcAll() {
     const rawTime = grand.rawTime;
     const adjTime = grand.adjTime;
     const rawNote = adjTime !== rawTime ? `<span class="raw">raw: ${fmtTime(rawTime)}</span>` : '';
-    return `<div><span class="res-time">${fmtTime(adjTime)}</span><span class="label">Total time (${speedBonusPct}% faster)</span>${rawNote}</div>`;
+    const flatNote = flatSeconds ? `, \u2212${fmtNum(flatSeconds / 60)} min per level` : '';
+    return `<div><span class="res-time">${fmtTime(adjTime)}</span><span class="label">Total time (+${speedBonusPct}% research speed${flatNote})</span>${rawNote}</div>`;
   })();
 
   document.querySelectorAll('.tree-subtotal[data-tree]').forEach(el => {
@@ -326,7 +356,7 @@ function setLevel(key, value, max) {
 
 function stepLevel(key, dir, max) {
   const levels = loadLevels();
-  let v = (levels[key] ?? 0) + dir;
+  let v = (parseInt(levels[key], 10) || 0) + dir;
   if (v < 0) v = 0;
   if (v > max) v = max;
   levels[key] = v;
@@ -400,7 +430,11 @@ function importLevels() {
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        saveLevels(JSON.parse(rd.result));
+        const parsed = JSON.parse(rd.result);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('expected an object of {tech key: level}');
+        const clean = sanitizeLevels(parsed);
+        if (!Object.keys(clean).length && Object.keys(parsed).length) throw new Error('no known tech levels found');
+        saveLevels(clean);
         location.reload();
       } catch(e) { alert('Bad file: ' + e); }
     };
@@ -421,6 +455,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('mod-builder-class').value = mod.builderClassPct;
   document.getElementById('mod-limudroid').value = mod.limudroidPct;
   document.getElementById('mod-limudroid-minutes').value = mod.limudroidMinuteBonus;
+  document.getElementById('mod-scholarly-passion').value = mod.scholarlyPassionMin;
+  document.getElementById('mod-guild-official').value = mod.guildOfficialPct;
+  document.getElementById('mod-sanctum').value = mod.sanctumPct;
+  document.getElementById('mod-alliance-tech').value = mod.allianceTechPct;
+  document.getElementById('mod-desert-official').value = mod.desertOfficialPct;
+  document.getElementById('mod-research-queue').value = mod.researchQueue;
   const squad4El = document.getElementById('tree-squad4-active');
   if (squad4El) squad4El.checked = mod.squad4Active;
   document.querySelectorAll('.mod-input').forEach(el => {
@@ -430,11 +470,17 @@ document.addEventListener('DOMContentLoaded', () => {
       m.researchAid = parseInt(document.getElementById('mod-research-aid').value, 10) || 0;
       m.vip = parseInt(document.getElementById('mod-vip').value, 10) || 0;
       m.lifetimePass = document.getElementById('mod-lifetime-pass').checked;
-      m.fieldlabSpeedPct1 = parseFloat(document.getElementById('mod-fieldlab-speed1').value) || 0;
-      m.fieldlabSpeedPct2 = parseFloat(document.getElementById('mod-fieldlab-speed2').value) || 0;
+      m.fieldlabSpeedPct1 = nonNeg(document.getElementById('mod-fieldlab-speed1').value);
+      m.fieldlabSpeedPct2 = nonNeg(document.getElementById('mod-fieldlab-speed2').value);
       m.builderClassPct = parseInt(document.getElementById('mod-builder-class').value, 10) || 0;
-      m.limudroidPct = parseFloat(document.getElementById('mod-limudroid').value) || 0;
-      m.limudroidMinuteBonus = parseFloat(document.getElementById('mod-limudroid-minutes').value) || 0;
+      m.limudroidPct = nonNeg(document.getElementById('mod-limudroid').value);
+      m.limudroidMinuteBonus = nonNeg(document.getElementById('mod-limudroid-minutes').value);
+      m.scholarlyPassionMin = parseInt(document.getElementById('mod-scholarly-passion').value, 10) || 0;
+      m.guildOfficialPct = parseInt(document.getElementById('mod-guild-official').value, 10) || 0;
+      m.sanctumPct = parseInt(document.getElementById('mod-sanctum').value, 10) || 0;
+      m.allianceTechPct = parseInt(document.getElementById('mod-alliance-tech').value, 10) || 0;
+      m.desertOfficialPct = parseInt(document.getElementById('mod-desert-official').value, 10) || 0;
+      m.researchQueue = parseInt(document.getElementById('mod-research-queue').value, 10) === 2 ? 2 : 1;
       const s4 = document.getElementById('tree-squad4-active');
       m.squad4Active = s4 ? s4.checked : false;
       saveModifiers(m);
@@ -517,6 +563,10 @@ def main():
                         "cost": lvl.get("cost") or {},
                         "up_time_seconds": lvl.get("up_time_seconds", 0),
                         "prerequisite_techs": lvl.get("prerequisite_techs") or [],
+                        "prerequisite_buildings": [
+                            {"display_name": b.get("display_name"), "name_key": b.get("name_key"), "at_level": b.get("at_level")}
+                            for b in (lvl.get("prerequisite_buildings") or [])
+                        ],
                     }
                     for lvl in tech.get("levels", [])
                 ],
@@ -539,8 +589,17 @@ def main():
     parts.append('<div id="dev-guild-computed" class="note" style="margin-bottom:10px;"></div>')
     parts.append('<label>Title: <select id="mod-title" class="mod-input">'
                  '<option value="0">None</option>'
+                 '<option value="60">Scientist / Warden — cross-server win (+60% Research Speed)</option>'
                  '<option value="50">Scientist (+50% Research Speed)</option>'
-                 '<option value="60">Scientist / Warden — Event (+60% Research Speed)</option>'
+                 '<option value="40">Scientist — S3 defence lost (+40% Research Speed)</option>'
+                 '<option value="30">Architect — cross-server win (+30% Research Speed)</option>'
+                 '<option value="25">Architect (+25%) / Consort — cross-server win (+25%)</option>'
+                 '<option value="20">Consort (+20%) / Architect — S3 defence lost (+20%)</option>'
+                 '<option value="15">Consort — S3 defence lost (+15% Research Speed)</option>'
+                 '</select></label>')
+    parts.append('<label>Desert Official (S3): <select id="mod-desert-official" class="mod-input">'
+                 '<option value="0">None</option>'
+                 '<option value="40">Sage of Oasis (+40% Research Speed)</option>'
                  '</select></label>')
     parts.append('<label>Research Aid: <select id="mod-research-aid" class="mod-input">'
                  '<option value="0">None</option>'
@@ -554,24 +613,45 @@ def main():
                  '<option value="15">VIP 11 (+15% Research Speed)</option>'
                  '<option value="20">VIP 12 (+20% Research Speed)</option>'
                  '</select></label>')
-    parts.append('<label>Limudroid Research Speed Bonus % (depends on Skill Level + Star Level, check its skill tooltip in-game): '
+    parts.append('<label>Guild Official (R4 title): <select id="mod-guild-official" class="mod-input">'
+                 '<option value="0">None / other title</option>'
+                 '<option value="2">Polymath (+2% Research Speed)</option>'
+                 '</select></label>')
+    parts.append('<label>Sanctum Buff (Scholar Sacrarium): <select id="mod-sanctum" class="mod-input">'
+                 '<option value="0">None</option>'
+                 '<option value="20">Guild member (+20% Research Speed)</option>'
+                 '<option value="21">Governor (+21% Research Speed)</option>'
+                 '<option value="22">Guardian (+22% Research Speed)</option>'
+                 '</select></label>')
+    parts.append('<label>Guild Tech "Brainstorm I-IV" (total Research Speed): <select id="mod-alliance-tech" class="mod-input">'
+                 + ''.join(f'<option value="{v}">+{v}%</option>' for v in range(0, 11))
+                 + '</select></label>')
+    parts.append('<label>Limudroid "Whiz Kid" Research Speed % (3rd skill, counts globally — check its skill tooltip in-game): '
                  '<input type="number" id="mod-limudroid" class="mod-input" min="0" max="100" step="0.01" style="width:70px"></label>')
-    parts.append('<label>Limudroid Minute Bonus per Star Level (flat time reduction, in minutes): '
+    parts.append('<label>Palmon time bonus per research, in minutes (in-game Palmon assignment: "Job bonus" + "Global Palmon Bonuses", e.g. 2:54 + 1:30 = 264; do NOT add "Tech Bonus", it is auto-detected from Adept Academic): '
                  '<input type="number" id="mod-limudroid-minutes" class="mod-input" min="0" step="0.01" style="width:70px"></label>')
     parts.append('<label><input type="checkbox" id="mod-lifetime-pass" class="mod-input"> Lifetime Pass (+30% Research Speed)</label>')
+    parts.append('<label>Research queue: <select id="mod-research-queue" class="mod-input">'
+                 '<option value="1">Queue 1 (Fieldlab 1)</option>'
+                 '<option value="2">Queue 2 (Fieldlab 2)</option>'
+                 '</select></label>')
     parts.append('<label>Fieldlab 1 speed bonus %: '
                  '<input type="number" id="mod-fieldlab-speed1" class="mod-input" min="0" max="100" step="0.01" style="width:70px"></label>')
     parts.append('<label>Fieldlab 2 speed bonus %: '
                  '<input type="number" id="mod-fieldlab-speed2" class="mod-input" min="0" max="100" step="0.01" style="width:70px"></label>')
-    parts.append('<label>Builder Class Buff: <select id="mod-builder-class" class="mod-input">'
+    parts.append('<label>Builder Class "Thrifty Science": <select id="mod-builder-class" class="mod-input">'
                  '<option value="0">None</option>'
-                 '<option value="1">-1% resource cost</option>'
-                 '<option value="2">-2% resource cost</option>'
-                 '<option value="3">-3% resource cost</option>'
-                 '<option value="4">-4% resource cost</option>'
-                 '<option value="5">-5% resource cost</option>'
+                 '<option value="1">Lv.1 (-1% resource cost)</option>'
+                 '<option value="2">Lv.2 (-2% resource cost)</option>'
+                 '<option value="3">Lv.3 (-3% resource cost)</option>'
+                 '<option value="4">Lv.4 (-4% resource cost)</option>'
+                 '<option value="5">Lv.5 (-5% resource cost)</option>'
                  '</select></label>')
-    parts.append('<div class="note">Research-speed sources sum additively into one total %, then a single time factor is applied (verified against real in-game data; multiplicative per-source compounding overshoots by ~20% and does not fit). Alliance Tech Buff was tested and does NOT measurably contribute here (same as Building), so it is not tracked. Electricity is confirmed NOT covered by the Development resource-cost reduction, but IS covered by other resource-cost discounts like the Builder Class Buff. Both Fieldlab buildings have their own level-dependent speed bonus — enter each in-game value manually. Builder Class Buff is an additional Gold/Lumber/Steel/Electricity cost discount (-1% to -5%) that stacks with the Development resource-cost reduction (on Gold/Lumber/Steel only). Development\'s bonus (Efficient Research + Quick Minds I-IV) and Guild Duel\'s +10% Research Speed are now auto-detected from the levels you enter for those techs instead of manual checkboxes — see the computed values above. Limudroid\'s flat Minute Bonus (per Star Level) is subtracted directly from each individual level\'s upgrade time, floored at 0, in addition to its % Research Speed field. Squad 4 must be unlocked/purchased in-game first — tick its "Include in totals" checkbox once active to have it count toward the grand totals; it always shows its own tree subtotal regardless.</div>')
+    parts.append('<label>Builder Class "Scholarly Passion": <select id="mod-scholarly-passion" class="mod-input">'
+                 '<option value="0">None</option>'
+                 + ''.join(f'<option value="{36 * i}">Lv.{i} (-{36 * i} min per level)</option>' for i in range(1, 6))
+                 + '</select></label>')
+    parts.append('<div class="note">Research-speed sources sum additively into one total %, then a single time factor is applied (game code: time = base / (1 + total%)). Guild Tech "Brainstorm I-IV" gives up to +10% Research Speed in total (2% + 2% + 3% + 3%, game data: alliance_tech) — pick the sum your guild has researched. The Guild Duel techs themselves only increase Guild Duel points, but completing the whole Guild Duel tree (100%) grants +10% Research Speed (game data: tech_reward ID 109) — auto-detected once all Guild Duel techs are at max level. Electricity is confirmed NOT covered by the Development resource-cost reduction, but IS covered by the Builder Class skill "Thrifty Science" (buff 705). Each research queue only gets the speed bonus of its OWN Fieldlab (queue 1 = Fieldlab 1, queue 2 = Fieldlab 2) — pick the queue you research in; the two Fieldlab values are never added together. The in-game upgrade window does NOT include the Fieldlab bonus (game code UITechUp: the Fieldlab has no self_buff_show); it is applied by the server once the research is started (verified in-game), so the calculator shows the real duration. Limudroid\'s "Whiz Kid" skill (3rd skill, "Research Speed": Lv.1 5% ... Lv.30 30%) counts globally for every queue — it does NOT need to be assigned to a Fieldlab (verified in-game). Title values come from federal_officials (normal / cross-server win / S3 defence lost). Desert Official "Sage of Oasis" (+40%, desert_officials) only applies to the few S3 desert title holders. Builder Class "Thrifty Science" (Lv.35 node, buffs 650/651/652/705) is an additional Gold/Lumber/Steel/Electricity cost discount (-1% to -5%) that stacks additively with the Development resource-cost reduction (Efficient Research, buffs 650-652: Gold/Lumber/Steel only). Builder Class "Scholarly Passion" (Lv.10 node, buff 709 TechTimeReduce) subtracts a flat 36-180 min from EVERY research level after the speed bonus (game code UITechUp: max(0, floor(time / (1 + speed%)) - reduction)); per-level times are rounded down to whole seconds like in-game. Builder Class "Instant Research" (one-off skill with cooldown) is not included. Development\'s bonus (Efficient Research + Quick Minds I-IV) is auto-detected from the levels you enter for those techs — see the computed values above. Flat time bonuses are subtracted from EVERY level after the speed factor (floored at 0): the in-game upgrade window already includes Scholarly Passion, while the Palmon bonuses ("Job bonus" of the Palmons assigned to that Fieldlab + "Global Palmon Bonuses", e.g. Limudroid\'s Whiz Kid 90-92 min at 5 stars) and Development "Adept Academic" (2 min per level, buff 558) are only applied once the research is started (game code BuildData.GetBuffReduceTime) — so the calculator shows the real duration, which is that much shorter than the upgrade window. Squad 4 must be unlocked/purchased in-game first — tick its "Include in totals" checkbox once active to have it count toward the grand totals; it always shows its own tree subtotal regardless. Rally Tech has no official English text in the 0.5.541 game data yet (#N/A), so its tech names are provisional translations of the Chinese originals. Guild Official: the R4 title Polymath grants +2% Research Speed (game data: alliance_officials). Sanctum Buff: while your guild holds a Scholar Sacrarium (Lvl 6 Sanctum), every member gets +20% Research Speed; its Governors get +21% and its Guardian +22% (game data: city_function). Sanctum buffs do NOT stack — max 22%. Both are added to the same additive research-speed sum.</div>')
     parts.append('</div>')
     parts.append('<button onclick="exportLevels()">Export levels → JSON</button>')
     parts.append('<button class="secondary" onclick="importLevels()">Import JSON</button>')
@@ -612,7 +692,9 @@ def main():
         parts.append('</div>')
         parts.append('</div>')
 
-    js = JS_TEMPLATE.replace("__DATA__", json.dumps({"techByKey": tech_by_key, "treeTechs": tree_techs}, ensure_ascii=False))
+    js = (JS_TEMPLATE
+          .replace("__OPT_IN_TREES__", json.dumps({"Squad 4": "squad4Active"}))
+          .replace("__DATA__", json.dumps({"techByKey": tech_by_key, "treeTechs": tree_techs}, ensure_ascii=False)))
     parts.append(f"<script>{js}</script></body></html>")
 
     out_path = ROOT / "techtrees_calculator.html"

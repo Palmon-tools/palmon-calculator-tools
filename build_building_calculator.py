@@ -22,6 +22,14 @@ BD = json.loads(SRC.read_text(encoding="utf-8"))
 ICON_DIR = "building_icons"
 EXCLUDED_BUILDINGS = {"Generator", "Brick Kiln", "Super Brick Kiln", "Holy Tower", "Mithril Workshop", "Super Mithril Workshop"}
 BD["buildings"] = [b for b in BD["buildings"] if b.get("display_name") not in EXCLUDED_BUILDINGS]
+# Number of build slots per build_type (game data: home_building rows per build_type_id); every slot is
+# its own building with its own level, so each gets its own tile. Types not listed have exactly one slot.
+SLOT_COUNTS = {3: 4, 4: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 22: 4, 58: 4, 59: 4, 69: 4}
+
+
+def slot_key(name_key: str, idx: int) -> str:
+    # Slot 1 keeps the plain key so levels saved before multi-slot support still load.
+    return name_key if idx == 1 else f"{name_key}#{idx}"
 
 CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
@@ -94,16 +102,37 @@ JS_TEMPLATE = """
 const LS_KEY = 'palmon_building_levels_v1';
 const LS_KEY_MOD = 'palmon_building_modifiers_v1';
 const DATA = __DATA__;
+// Extra build slots (e.g. Armigo Hut 2-4) share the level data of slot 1 but keep their own saved level.
+for (const [slotKey, baseKey] of Object.entries(DATA.instanceOf || {})) DATA.buildingByKey[slotKey] = DATA.buildingByKey[baseKey];
 
+// Snaps a level to the highest level that really exists for this building (e.g. 30.1 on a building
+// without sub-stages becomes 30), so bad input or imports cannot produce phantom levels.
+function snapLevel(key, value) {
+  const building = DATA.buildingByKey[key];
+  let v = parseFloat(value);
+  if (!building || isNaN(v) || v <= 0) return 0;
+  let best = 0;
+  for (const l of building.levels) if (l.level !== 0 && l.level <= v + 1e-9 && l.level > best) best = l.level;
+  return best;
+}
+function sanitizeLevels(raw) {
+  const clean = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return clean;
+  for (const [key, val] of Object.entries(raw)) {
+    if (!DATA.buildingByKey[key]) continue;
+    clean[key] = snapLevel(key, val);
+  }
+  return clean;
+}
 function loadLevels() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); }
+  try { return sanitizeLevels(JSON.parse(localStorage.getItem(LS_KEY) || '{}')); }
   catch(e) { return {}; }
 }
 function saveLevels(store) {
   localStorage.setItem(LS_KEY, JSON.stringify(store));
 }
 function loadModifiers() {
-  const defaults = { title: 0, constructionAid: 0, vip: 0, lifetimePass: false, monthlyPass: false, builderClassPct: 0, masterBuilderPct: 0 };
+  const defaults = { title: 0, constructionAid: 0, vip: 0, lifetimePass: false, monthlyPass: false, builderClassPct: 0, masterBuilderPct: 0, builderPassionMin: 0, palmonBuildMin: 0, guildOfficialPct: 0, sanctumPct: 0, allianceTechPct: 0, desertAdvEng: 0, desertAdvEng2: 0, desertAdvEng3: 0, desertExpansion: 0, desertExpansion2: 0, desertExpansion3: 0, desertSandcraft: 0, desertProspect: 0, desertOracle: 0, desertColossus: 0, desertBarracks: 0, desertCalculus: 0 };
   try { return { ...defaults, ...JSON.parse(localStorage.getItem(LS_KEY_MOD) || '{}') }; }
   catch(e) { return defaults; }
 }
@@ -117,9 +146,15 @@ function saveModifiers(mod) {
 const TECH_LS_KEY = 'palmon_current_levels_v1';
 const DEV_PRECISION_ENGINEERING_KEY = 'tech_name_new_100900_9_title';
 const DEV_EFFICIENT_CONSTRUCTION_KEYS = ['tech_name_new_100100_1_title', 'tech_name_new_101600_16_title', 'tech_name_new_102300_23_title', 'tech_name_new_103000_30_title'];
+const DEV_MASTER_MASON_KEY = 'new_tech_name_000014_name';
 function loadTechLevels() {
   try { return JSON.parse(localStorage.getItem(TECH_LS_KEY) || '{}'); }
   catch(e) { return {}; }
+}
+// Development techs have 5 levels; coerce saved values so strings/null cannot concatenate or NaN.
+function techLevel(techLevels, key) {
+  const v = parseInt(techLevels[key], 10);
+  return isNaN(v) ? 0 : Math.min(Math.max(v, 0), 5);
 }
 function fmtNum(n) { return n ? Math.round(n).toLocaleString('en-US') : '0'; }
 function fmtTime(totalSeconds) {
@@ -143,32 +178,62 @@ const RESOURCE_NAMES = { resource_42: 'Pharaoh Coin' };
 function resLabel(key) { return RESOURCE_NAMES[key] || key; }
 
 // remaining cost from (currentLevel+1) to max_level, inclusive
-function remainingCost(building, currentLevel) {
+function remainingCost(building, currentLevel, fac) {
   const totals = {};
+  const adjTotals = {};
   let time = 0;
   const levelTimes = [];
   for (const lvl of building.levels) {
     if (lvl.level <= currentLevel || lvl.level === 0) continue;
-    for (const [k, v] of Object.entries(lvl.cost || {})) totals[k] = (totals[k] || 0) + v;
+    for (const [k, v] of Object.entries(lvl.cost || {})) {
+      totals[k] = (totals[k] || 0) + v;
+      adjTotals[k] = (adjTotals[k] || 0) + adjustedCost(k, v, fac);
+    }
     time += lvl.up_time_seconds || 0;
     levelTimes.push(lvl.up_time_seconds || 0);
   }
-  return { totals, time, levelTimes };
+  return { totals, adjTotals, time, levelTimes };
 }
 
-function adjustedTimeFromLevels(levelTimes, timeFactor) {
-  return levelTimes.reduce((sum, t) => sum + t * timeFactor, 0);
+// Desert tech "Advanced Engineering" (3 nodes) and "Building Expansion" (3 nodes) give buff 5301
+// (tech_desert, +1% per level each, described as "Desert Building" speed). The client upgrade window (UIBuildUp)
+// adds 5301 for EVERY building, but the server only applies it to desert buildings: verified in-game on Electric
+// Totem 30-1 (window 1d22h31m36s at +264%, real timer after start matches +234%) and Armigo Hut 30-3.
+const DESERT_GENERAL_KEYS = ['desertAdvEng', 'desertAdvEng2', 'desertAdvEng3', 'desertExpansion', 'desertExpansion2', 'desertExpansion3'];
+function desertGeneralPct(mod) {
+  return DESERT_GENERAL_KEYS.reduce((sum, k) => sum + (mod[k] || 0), 0);
+}
+// Each desert building (types 71..75) also has its own desert tech (buffs 5303/5313/5304/5305/5302,
+// tech_desert desc: "Increases <building> upgrade speed").
+const DESERT_SPECIFIC_MOD = { 71: 'desertSandcraft', 72: 'desertProspect', 73: 'desertOracle', 74: 'desertColossus', 75: 'desertBarracks' };
+function desertSpecificPct(buildType, mod) {
+  return DESERT_SPECIFIC_MOD[buildType] ? (mod[DESERT_SPECIFIC_MOD[buildType]] || 0) : 0;
 }
 
-// Gold/Lumber/Steel/Electricity are the only resources ever discounted — pink materials
-// (Mastery Sigil, Totem Essence, Pharaoh Coin, etc.) are never reduced by any modifier.
-const isReducible = (k) => k.startsWith('Gold') || k.startsWith('Lumber') || k.startsWith('Steel') || k.startsWith('Electricity');
-function factorForResource(k, resFactor) { return isReducible(k) ? resFactor : 1; }
+// Game code (UIBuildUp.RushNeedOrBtn): max(0, floor(up_time / (1 + speed%)) - flat reduction), per level.
+function levelTime(t, timeFactor, flatSeconds) {
+  return Math.max(0, Math.floor(t * timeFactor) - flatSeconds);
+}
+function adjustedTimeFromLevels(levelTimes, timeFactor, flatSeconds) {
+  return levelTimes.reduce((sum, t) => sum + levelTime(t, timeFactor, flatSeconds), 0);
+}
 
-function fmtAdjustedResource(k, raw, resFactor) {
-  const factor = factorForResource(k, resFactor);
-  const adj = raw * factor;
-  const suffix = factor !== 1 ? ` <span class="raw">(raw ${fmtNum(raw)})</span>` : '';
+// Game code (BuildData.GetResReduceByDrop): ceil(raw * (1 - discount/10000)) per level. Gold/Lumber/Steel
+// use buffs 644/645/646; Pharaoh Coin (resource_42) only uses buff 5306 (desert tech "Build Calculus").
+// Never applied to Electricity or pink materials (Mastery Sigil, Totem Essence, ...).
+const isReducible = (k) => k.startsWith('Gold') || k.startsWith('Lumber') || k.startsWith('Steel');
+function factorForResource(k, fac) {
+  if (isReducible(k)) return fac.res;
+  if (k === 'resource_42') return fac.coin;
+  return 1;
+}
+function adjustedCost(k, v, fac) {
+  const factor = factorForResource(k, fac);
+  return factor === 1 ? v : Math.ceil(v * factor);
+}
+
+function fmtAdjustedResource(k, raw, adj) {
+  const suffix = adj !== raw ? ` <span class="raw">(raw ${fmtNum(raw)})</span>` : '';
   return `<div class="${resClass(k)}">${resLabel(k)}: ${fmtNum(adj)}${suffix}</div>`;
 }
 function fmtAdjustedTime(raw, adj) {
@@ -176,24 +241,24 @@ function fmtAdjustedTime(raw, adj) {
   return `<div class="res-time">Time: ${fmtTime(adj)}${suffix}</div>`;
 }
 
-function renderTileRemaining(remaining, resFactor, timeFactor) {
+function renderTileRemaining(remaining, timeFactor, flatSeconds) {
   const entries = Object.entries(remaining.totals);
   if (!entries.length && !remaining.time) return '<div class="row0">max level reached</div>';
-  let html = entries.map(([k, v]) => fmtAdjustedResource(k, v, resFactor)).join('');
-  const adjTime = adjustedTimeFromLevels(remaining.levelTimes, timeFactor);
+  let html = entries.map(([k, v]) => fmtAdjustedResource(k, v, remaining.adjTotals[k])).join('');
+  const adjTime = adjustedTimeFromLevels(remaining.levelTimes, timeFactor, flatSeconds);
   html += fmtAdjustedTime(remaining.time, adjTime);
   return html;
 }
 
-function renderLevelBreakdown(building, currentLevel, resFactor, timeFactor) {
+function renderLevelBreakdown(building, currentLevel, fac, timeFactor, flatSeconds) {
   const upcoming = building.levels.filter(lvl => lvl.level > currentLevel && lvl.level !== 0);
   if (!upcoming.length) return '<div class="level-row">max level reached</div>';
   return upcoming.map(lvl => {
     const resLine = Object.entries(lvl.cost || {}).map(([k, v]) => {
-      const adj = v * factorForResource(k, resFactor);
+      const adj = adjustedCost(k, v, fac);
       return `<span class="res-line ${resClass(k)}">${resLabel(k)}: ${fmtNum(adj)}</span>`;
     }).join('');
-    const time = (lvl.up_time_seconds || 0) * timeFactor;
+    const time = levelTime(lvl.up_time_seconds || 0, timeFactor, flatSeconds);
     const reqs = (lvl.prerequisite_buildings || []);
     const reqLine = reqs.length
       ? `<div class="req">Requires: ${reqs.map(r => `${r.display_name || r.name_key || ('build_type ' + r.build_type)} Lv.${r.at_level}`).join(', ')}</div>`
@@ -217,37 +282,50 @@ function recalcAll() {
   // (+1% Building Speed per level each, max 20% total once all 4 are at level 5) instead of a manual
   // "Development maxed" checkbox.
   const techLevels = loadTechLevels();
-  const devResourcePct = (techLevels[DEV_PRECISION_ENGINEERING_KEY] || 0) * 0.5;
-  const devSpeedPct = DEV_EFFICIENT_CONSTRUCTION_KEYS.reduce((sum, k) => sum + (techLevels[k] || 0), 0) * 1;
+  const devResourcePct = techLevel(techLevels, DEV_PRECISION_ENGINEERING_KEY) * 0.5;
+  const devSpeedPct = DEV_EFFICIENT_CONSTRUCTION_KEYS.reduce((sum, k) => sum + techLevel(techLevels, k), 0) * 1;
   const resourceDiscountPct = devResourcePct + (mod.builderClassPct || 0);
-  const resFactor = 1 - resourceDiscountPct / 100;
-  // Verified against real in-game timers (raw 13d21h20m -> buffed 5d9h16m with Dev+VIP9+Lifetime+Monthly):
-  // building-speed sources compound sequentially/multiplicatively (each is its own divisor).
-  const speedSources = [devSpeedPct, mod.title || 0, mod.constructionAid || 0, mod.vip || 0,
-    mod.lifetimePass ? 30 : 0, mod.monthlyPass ? 10 : 0];
-  const speedFactorProduct = speedSources.reduce((p, v) => p * (1 + v / 100), 1);
-  // Master Builder reduces build TIME directly (up to -25%), not resource cost — applied as its own
-  // multiplier on top of the speed-sources factor.
-  const timeFactor = (1 / speedFactorProduct) * (1 - (mod.masterBuilderPct || 0) / 100);
-  const speedBonusPct = Math.round((speedFactorProduct - 1) * 1000) / 10;
-  const grand = { totals: {}, rawTime: 0, adjTime: 0 };
+  // Game: integer buff values (1/10000) summed, then 1 - sum/10000 — mirror that to get identical ceil results.
+  const fac = {
+    res: 1 - Math.round(resourceDiscountPct * 100) / 10000,
+    coin: 1 - Math.round((mod.desertCalculus || 0) * 100) / 10000,
+  };
+  // Game code (UIBuildUp): addPer = buff 537 + Construction Aid (689) + Master Builder (715), summed
+  // ADDITIVELY; time = up_time / (1 + addPer). Master Builder is a speed buff, not a time cut.
+  const speedBonusSum = devSpeedPct + (mod.title || 0) + (mod.constructionAid || 0) + (mod.vip || 0)
+    + (mod.lifetimePass ? 30 : 0) + (mod.monthlyPass ? 10 : 0) + (mod.guildOfficialPct || 0)
+    + (mod.sanctumPct || 0) + (mod.allianceTechPct || 0) + (mod.masterBuilderPct || 0);
+  const timeFactor = 1 / (1 + speedBonusSum / 100);
+  const speedBonusPct = Math.round(speedBonusSum * 10) / 10;
+  // Flat per-level reductions: Builder Class "Builder's Passion" (buff 708 BuildingTimeReduce, already in the
+  // upgrade window) plus the Palmon bonuses and Development "Master Mason" (buff 557 ReduceBuildingTime,
+  // 120 s per level), which the game subtracts on top (BuildData.GetBuffReduceTime).
+  const masterMasonMin = techLevel(techLevels, DEV_MASTER_MASON_KEY) * 2;
+  const flatSeconds = Math.round(((mod.builderPassionMin || 0) + (mod.palmonBuildMin || 0) + masterMasonMin) * 60);
+  const grand = { totals: {}, adjTotals: {}, rawTime: 0, adjTime: 0 };
 
   const infoEl = document.getElementById('dev-computed');
   if (infoEl) {
-    infoEl.textContent = `Auto-detected (from Tech calculator levels): Development bonus \u2192 -${devResourcePct.toFixed(1)}% Resource Cost, +${devSpeedPct.toFixed(1)}% Building Speed`;
+    infoEl.textContent = `Auto-detected (from Tech calculator levels): Development bonus \u2192 -${devResourcePct.toFixed(1)}% Resource Cost, +${devSpeedPct.toFixed(1)}% Building Speed, Master Mason -${masterMasonMin} min per level`;
   }
 
   document.querySelectorAll('.tile[data-key]').forEach(tile => {
     const key = tile.dataset.key;
     const building = DATA.buildingByKey[key];
     const cur = levels[key] ?? 0;
-    const rem = remainingCost(building, cur);
-    const adjTime = adjustedTimeFromLevels(rem.levelTimes, timeFactor);
-    tile.querySelector('.remaining-slot').innerHTML = renderTileRemaining(rem, resFactor, timeFactor);
+    const rem = remainingCost(building, cur, fac);
+    const desertPct = DESERT_SPECIFIC_MOD[building.build_type]
+      ? desertSpecificPct(building.build_type, mod) + desertGeneralPct(mod) : 0;
+    const tf = desertPct ? 1 / (1 + (speedBonusSum + desertPct) / 100) : timeFactor;
+    const adjTime = adjustedTimeFromLevels(rem.levelTimes, tf, flatSeconds);
+    tile.querySelector('.remaining-slot').innerHTML = renderTileRemaining(rem, tf, flatSeconds);
     tile.classList.toggle('done', cur >= building.max_level);
-    tile.querySelector('.level-breakdown').innerHTML = renderLevelBreakdown(building, cur, resFactor, timeFactor);
+    tile.querySelector('.level-breakdown').innerHTML = renderLevelBreakdown(building, cur, fac, tf, flatSeconds);
 
-    for (const [k, v] of Object.entries(rem.totals)) grand.totals[k] = (grand.totals[k] || 0) + v;
+    for (const [k, v] of Object.entries(rem.totals)) {
+      grand.totals[k] = (grand.totals[k] || 0) + v;
+      grand.adjTotals[k] = (grand.adjTotals[k] || 0) + rem.adjTotals[k];
+    }
     grand.rawTime += rem.time;
     grand.adjTime += adjTime;
   });
@@ -258,32 +336,21 @@ function recalcAll() {
   const allKeys = [...order.filter(k => k in grand.totals), ...otherKeys];
   grandEl.innerHTML = allKeys.map(k => {
     const raw = grand.totals[k];
-    const factor = factorForResource(k, resFactor);
-    const adj = raw * factor;
-    const rawNote = (factor !== 1) ? `<span class="raw">raw: ${fmtNum(raw)}</span>` : '';
+    const adj = grand.adjTotals[k];
+    const rawNote = (adj !== raw) ? `<span class="raw">raw: ${fmtNum(raw)}</span>` : '';
     return `<div><span class="${resClass(k)}">${fmtNum(adj)}</span><span class="label">${resLabel(k)}</span>${rawNote}</div>`;
   }).join('') + (() => {
     const rawTime = grand.rawTime;
     const adjTime = grand.adjTime;
     const rawNote = adjTime !== rawTime ? `<span class="raw">raw: ${fmtTime(rawTime)}</span>` : '';
-    return `<div><span class="res-time">${fmtTime(adjTime)}</span><span class="label">Total time (${speedBonusPct}% faster)</span>${rawNote}</div>`;
+    const flatNote = flatSeconds ? `, \u2212${fmtNum(flatSeconds / 60)} min per level` : '';
+    return `<div><span class="res-time">${fmtTime(adjTime)}</span><span class="label">Total time (+${speedBonusPct}% building speed${flatNote})</span>${rawNote}</div>`;
   })();
 }
 
 function setLevel(key, value, max) {
   const levels = loadLevels();
-  let v = Math.round(parseFloat(value) * 10) / 10;
-  if (isNaN(v) || v < 0) v = 0;
-  const base = Math.floor(v);
-  // Below level 30 only whole levels exist; from 30+ only .1-.4 sub-stages exist (no .5+).
-  if (base < 30) {
-    v = Math.round(v);
-  } else {
-    let frac = Math.round((v - base) * 10);
-    if (frac > 4) frac = 4;
-    v = base + frac / 10;
-  }
-  if (v > max) v = max;
+  const v = snapLevel(key, Math.min(parseFloat(value), max));
   levels[key] = v;
   saveLevels(levels);
   return v;
@@ -339,7 +406,11 @@ function importLevels() {
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        saveLevels(JSON.parse(rd.result));
+        const parsed = JSON.parse(rd.result);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('expected an object of {building key: level}');
+        const clean = sanitizeLevels(parsed);
+        if (!Object.keys(clean).length && Object.keys(parsed).length) throw new Error('no known building levels found');
+        saveLevels(clean);
         location.reload();
       } catch(e) { alert('Bad file: ' + e); }
     };
@@ -358,6 +429,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('mod-monthly-pass').checked = mod.monthlyPass;
   document.getElementById('mod-builder-class').value = mod.builderClassPct;
   document.getElementById('mod-master-builder').value = mod.masterBuilderPct;
+  document.getElementById('mod-builder-passion').value = mod.builderPassionMin;
+  document.getElementById('mod-palmon-build').value = mod.palmonBuildMin;
+  document.getElementById('mod-guild-official').value = mod.guildOfficialPct;
+  document.getElementById('mod-sanctum').value = mod.sanctumPct;
+  document.getElementById('mod-alliance-tech').value = mod.allianceTechPct;
+  const DESERT_SELECTS = { 'mod-desert-adv-eng': 'desertAdvEng', 'mod-desert-adv-eng2': 'desertAdvEng2', 'mod-desert-adv-eng3': 'desertAdvEng3', 'mod-desert-expansion': 'desertExpansion', 'mod-desert-expansion2': 'desertExpansion2', 'mod-desert-expansion3': 'desertExpansion3', 'mod-desert-sandcraft': 'desertSandcraft', 'mod-desert-prospect': 'desertProspect', 'mod-desert-oracle': 'desertOracle', 'mod-desert-colossus': 'desertColossus', 'mod-desert-barracks': 'desertBarracks', 'mod-desert-calculus': 'desertCalculus' };
+  for (const [id, key] of Object.entries(DESERT_SELECTS)) document.getElementById(id).value = mod[key];
   document.querySelectorAll('.mod-input').forEach(el => {
     el.addEventListener('input', () => {
       const m = loadModifiers();
@@ -368,6 +446,12 @@ document.addEventListener('DOMContentLoaded', () => {
       m.monthlyPass = document.getElementById('mod-monthly-pass').checked;
       m.builderClassPct = parseInt(document.getElementById('mod-builder-class').value, 10) || 0;
       m.masterBuilderPct = parseInt(document.getElementById('mod-master-builder').value, 10) || 0;
+      m.builderPassionMin = parseInt(document.getElementById('mod-builder-passion').value, 10) || 0;
+      m.palmonBuildMin = Math.max(0, parseFloat(document.getElementById('mod-palmon-build').value) || 0);
+      m.guildOfficialPct = parseInt(document.getElementById('mod-guild-official').value, 10) || 0;
+      m.sanctumPct = parseInt(document.getElementById('mod-sanctum').value, 10) || 0;
+      m.allianceTechPct = parseInt(document.getElementById('mod-alliance-tech').value, 10) || 0;
+      for (const [id, key] of Object.entries(DESERT_SELECTS)) m[key] = parseFloat(document.getElementById(id).value) || 0;
       saveModifiers(m);
       recalcAll();
     });
@@ -398,9 +482,11 @@ document.addEventListener('DOMContentLoaded', () => {
 """
 
 
-def render_tile(b: dict) -> str:
-    name_key = b.get("name_key") or f"build_type_{b['build_type']}"
+def render_tile(b: dict, idx: int = 1, count: int = 1) -> str:
+    name_key = slot_key(b.get("name_key") or f"build_type_{b['build_type']}", idx)
     display = b.get("display_name") or name_key
+    if count > 1:
+        display = f"{display} {idx}"
     icon_path = b.get("icon_sprite_path") or ""
     icon_file = icon_path.split("/")[-1] if icon_path else ""
     img_url = f"{ICON_DIR}/{icon_file}.png" if icon_file else ""
@@ -437,6 +523,7 @@ def main():
     for b in BD["buildings"]:
         nk = b.get("name_key") or f"build_type_{b['build_type']}"
         building_by_key[nk] = {
+            "build_type": b["build_type"],
             "max_level": b.get("max_level", 0),
             "levels": [
                 {
@@ -474,8 +561,13 @@ def main():
     parts.append('<div id="dev-computed" class="note" style="margin-bottom:10px;"></div>')
     parts.append('<label>Title: <select id="mod-title" class="mod-input">'
                  '<option value="0">None</option>'
-                 '<option value="60">Warden (+60% Building Speed)</option>'
+                 '<option value="60">Architect / Warden — cross-server win (+60% Building Speed)</option>'
                  '<option value="50">Architect (+50% Building Speed)</option>'
+                 '<option value="40">Architect — S3 defence lost (+40% Building Speed)</option>'
+                 '<option value="30">Scientist — cross-server win (+30% Building Speed)</option>'
+                 '<option value="25">Scientist (+25%) / Consort — cross-server win (+25%)</option>'
+                 '<option value="20">Consort (+20%) / Scientist — S3 defence lost (+20%)</option>'
+                 '<option value="15">Consort — S3 defence lost (+15% Building Speed)</option>'
                  '</select></label>')
     parts.append('<label>Construction Aid: <select id="mod-construction-aid" class="mod-input">'
                  '<option value="0">None</option>'
@@ -484,31 +576,66 @@ def main():
                  '</select></label>')
     parts.append('<label>VIP Level: <select id="mod-vip" class="mod-input">'
                  '<option value="0">None</option>'
-                 '<option value="5">VIP 3 (+5% Building Speed)</option>'
+                 '<option value="5">VIP 3-4 (+5% Building Speed)</option>'
                  '<option value="10">VIP 5 (+10% Building Speed)</option>'
-                 '<option value="20">VIP 6 (+20% Building Speed)</option>'
+                 '<option value="20">VIP 6-7 (+20% Building Speed)</option>'
                  '<option value="30">VIP 8 (+30% Building Speed)</option>'
-                 '<option value="50">VIP 9 (+50% Building Speed)</option>'
+                 '<option value="50">VIP 9+ (+50% Building Speed)</option>'
                  '</select></label>')
     parts.append('<label><input type="checkbox" id="mod-lifetime-pass" class="mod-input"> Lifetime Pass (+30% Building Speed)</label>')
     parts.append('<label><input type="checkbox" id="mod-monthly-pass" class="mod-input"> Monthly Pass (+10% Building Speed)</label>')
-    parts.append('<label>Builder Class Buff: <select id="mod-builder-class" class="mod-input">'
-                 '<option value="0">None</option>'
-                 '<option value="1">-1% resource cost</option>'
-                 '<option value="2">-2% resource cost</option>'
-                 '<option value="3">-3% resource cost</option>'
-                 '<option value="4">-4% resource cost</option>'
-                 '<option value="5">-5% resource cost</option>'
+    parts.append('<label>Guild Official (R4 title): <select id="mod-guild-official" class="mod-input">'
+                 '<option value="0">None / other title</option>'
+                 '<option value="2">Artisan (+2% Building Speed)</option>'
                  '</select></label>')
-    parts.append('<label>Master Builder: <select id="mod-master-builder" class="mod-input">'
+    parts.append('<label>Sanctum Buff (Craftsman Chancel): <select id="mod-sanctum" class="mod-input">'
                  '<option value="0">None</option>'
-                 '<option value="5">-5% Build Time</option>'
-                 '<option value="10">-10% Build Time</option>'
-                 '<option value="15">-15% Build Time</option>'
-                 '<option value="20">-20% Build Time</option>'
-                 '<option value="25">-25% Build Time</option>'
+                 '<option value="20">Guild member (+20% Building Speed)</option>'
+                 '<option value="21">Governor (+21% Building Speed)</option>'
+                 '<option value="22">Guardian (+22% Building Speed)</option>'
                  '</select></label>')
-    parts.append('<div class="note">Building-speed sources (Development, Title, Construction Aid, VIP, Lifetime Pass, Monthly Pass) compound sequentially/multiplicatively into a single time factor (verified against real in-game timers). Master Builder reduces build time directly (up to -25%) on top of that, it does NOT discount resource cost. Development\'s bonus (Precision Engineering -0.5%/level Resource Cost + Efficient Construction I-IV +1%/level Building Speed each) is auto-detected from the levels you entered in the Tech calculator (same browser, saved automatically there) — no manual checkbox needed; open the Tech calculator once and enter those levels if the computed value above reads 0%. Development and Builder Class Buff discount resource cost and stack additively. Note: Desert-tech research that reduces Desert-building time/resource cost is not yet factored into this calculator.</div>')
+    parts.append('<label>Guild Tech "Team Building I-IV" (total Building Speed): <select id="mod-alliance-tech" class="mod-input">'
+                 + ''.join(f'<option value="{v}">+{v}%</option>' for v in range(0, 11))
+                 + '</select></label>')
+    parts.append('<label>Builder Class "Cost Cutter": <select id="mod-builder-class" class="mod-input">'
+                 '<option value="0">None</option>'
+                 '<option value="1">Lv.1 (-1% Gold/Lumber/Steel)</option>'
+                 '<option value="2">Lv.2 (-2% Gold/Lumber/Steel)</option>'
+                 '<option value="3">Lv.3 (-3% Gold/Lumber/Steel)</option>'
+                 '<option value="4">Lv.4 (-4% Gold/Lumber/Steel)</option>'
+                 '<option value="5">Lv.5 (-5% Gold/Lumber/Steel)</option>'
+                 '</select></label>')
+    parts.append('<label>Builder Class "Master Builder": <select id="mod-master-builder" class="mod-input">'
+                 '<option value="0">None</option>'
+                 '<option value="5">Lv.1 (+5% Building Speed)</option>'
+                 '<option value="10">Lv.2 (+10% Building Speed)</option>'
+                 '<option value="15">Lv.3 (+15% Building Speed)</option>'
+                 '<option value="20">Lv.4 (+20% Building Speed)</option>'
+                 '<option value="25">Lv.5 (+25% Building Speed)</option>'
+                 '</select></label>')
+    parts.append('<label>Builder Class "Builder\'s Passion": <select id="mod-builder-passion" class="mod-input">'
+                 '<option value="0">None</option>'
+                 + ''.join(f'<option value="{36 * i}">Lv.{i} (-{36 * i} min per level)</option>' for i in range(1, 6))
+                 + '</select></label>')
+    parts.append('<label>Palmon time bonus per upgrade, in minutes (HQ → Palmon assignment for building: "Job bonus" + "Global Palmon Bonuses",     converted to minutes, e.g. 5:57:20 = 357.33; do NOT add "Tech Bonus", it is auto-detected from Master Mason): '
+                     '<input type="number" id="mod-palmon-build" class="mod-input" min="0" step="any" style="width:70px"></label>')
+    parts.append('<h3>Desert Tech</h3>')
+
+    def desert_sel(el_id, label, step=1.0, unit='% Speed'):
+        opts = ''.join(f'<option value="{step * i:g}">Lv.{i} (+{step * i:g}{unit})</option>' if i else '<option value="0">Lv.0</option>'
+                       for i in range(0, 6))
+        return f'<label>Desert Tech "{label}": <select id="{el_id}" class="mod-input">{opts}</select></label>'
+    for suffix, roman in (('', 'I'), ('2', 'II'), ('3', 'III')):
+        parts.append(desert_sel(f'mod-desert-adv-eng{suffix}', f'Advanced Engineering {roman}',                 unit='% Desert Building Speed'))
+    for suffix, roman in (('', 'I'), ('2', 'II'), ('3', 'III')):
+                parts.append(desert_sel(f'mod-desert-expansion{suffix}', f'Building Expansion {roman}', unit='% Desert Building Speed'))
+    parts.append(desert_sel('mod-desert-sandcraft', 'Sandcraft', unit='% Minting Center Speed'))
+    parts.append(desert_sel('mod-desert-prospect', 'Prospect Tech', unit='% Archaeological Camp Speed'))
+    parts.append(desert_sel('mod-desert-oracle', 'Oracle Craftsmanship', unit='% Guardian Altar Speed'))
+    parts.append(desert_sel('mod-desert-colossus', 'Colossus Build', unit='% War Colossus Speed'))
+    parts.append(desert_sel('mod-desert-barracks', 'Barracks Fort', unit='% Desert Armigo Hut Speed'))
+    parts.append(desert_sel('mod-desert-calculus', 'Build Calculus', step=0.5, unit='% less Pharaoh Coin'))
+    parts.append('<div class="note">Flat time bonuses are subtracted from EVERY level after the speed factor (floored at 0): Builder\'s Passion is already in the in-game upgrade window, while the Palmon bonuses and Development "Master Mason" (2 min per level, buff 557) are subtracted on top (game code BuildData.GetBuffReduceTime) — so the calculator shows the real duration. All building-speed sources (Development, Title, Construction Aid, VIP, Lifetime Pass, Monthly Pass, Guild Official, Sanctum Buff, Guild Tech, Master Builder) are summed additively into one total %, then time = raw / (1 + total%) — this is the formula in the game code (UIBuildUp). Builder Class skills (season_job_skill): "Master Builder" (Lv.65 node, S2/S3, buff 715) is a +5..25% Building Speed buff in that same sum; "Builder\'s Passion" (Lv.10 node, buff 708 BuildingTimeReduce) then subtracts a flat 36-180 min from EVERY building level (game code: max(0, floor(raw / (1 + total%)) - reduction); per-level times are rounded down to whole seconds like in-game); "Cost Cutter" (Lv.35 node, buffs 644/645/646) discounts Gold/Lumber/Steel by 1-5% and stacks additively with Development\'s Precision Engineering (same buffs). Building cost discounts never apply to Electricity or pink materials (game code BuildData.GetResReduceByDrop). "Instant Build" (one-off skill with cooldown) and "Aid Boost" (extra seconds per guild help) are not included. Guild Tech "Team Building I-IV" gives up to +10% in total (2% + 2% + 3% + 3%, game data: alliance_tech). Title values come from federal_officials: normal / cross-server win / S3 defence lost. Development\'s bonus (Precision Engineering -0.5%/level Resource Cost + Efficient Construction I-IV +1%/level Building Speed each) is auto-detected from the levels you entered in the Tech calculator (same browser, saved automatically there) — no manual checkbox needed; open the Tech calculator once and enter those levels if the computed value above reads 0%. Note: The desert techs "Advanced Engineering" (3 nodes, tree layers 1/7/13) and "Building Expansion" (3 nodes, layers 5/11/17) each give +1% per level (buff 5301, game data: tech_desert, described in-game as Desert Building speed). The in-game upgrade window of EVERY building includes buff 5301, but the server only applies it to desert buildings when the upgrade starts (confirmed in-game: Electric Totem and Armigo Hut timers after start match the speed without the desert techs) — so the calculator only uses them for desert buildings, and the upgrade window of normal buildings shows less time than you really get. The season desert weekly pass lists buff 5301 with value 0, so it adds no speed. Desert buildings additionally add their own desert tech (Sandcraft, Prospect Tech, …) into the same additive sum; the overview "+X% building speed" label does not include those building-specific techs. Build Calculus reduces Pharaoh Coin cost by 0.5% per level (buff 5306, game code BuildData.GetResReduceByDrop). Resource discounts are rounded UP per level like in-game. Guild Official: the R4 title Artisan grants +2% Building Speed (game data: alliance_officials). Sanctum Buff: while your guild holds a Craftsman Chancel (Lvl 6 Sanctum), every member gets +20% Building Speed; its Governors get +21% and its Guardian +22% (game data: city_function). Sanctum buffs do NOT stack — max 22%.</div>')
     parts.append('</div>')
     parts.append('<button onclick="exportLevels()">Export levels → JSON</button>')
     parts.append('<button class="secondary" onclick="importLevels()">Import JSON</button>')
@@ -518,10 +645,18 @@ def main():
 
     parts.append('<div class="grid">')
     for b in sorted(BD["buildings"], key=lambda x: x["build_type"]):
-        parts.append(render_tile(b))
+        count = SLOT_COUNTS.get(b["build_type"], 1)
+        for idx in range(1, count + 1):
+            parts.append(render_tile(b, idx, count))
     parts.append('</div>')
 
-    data_json = json.dumps({"buildingByKey": building_by_key}, ensure_ascii=False)
+    instance_of = {}
+    for b in BD["buildings"]:
+        nk = b.get("name_key") or f"build_type_{b['build_type']}"
+        for idx in range(2, SLOT_COUNTS.get(b["build_type"], 1) + 1):
+            instance_of[slot_key(nk, idx)] = nk
+
+    data_json = json.dumps({"buildingByKey": building_by_key, "instanceOf": instance_of}, ensure_ascii=False)
     js = JS_TEMPLATE.replace("__DATA__", data_json)
     parts.append(f"<script>{js}</script>")
     parts.append("</body></html>")
