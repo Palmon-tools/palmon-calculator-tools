@@ -578,7 +578,7 @@ def main():
     parts.append(f"<style>{CSS}</style></head><body>")
     parts.append('<div class="site-header"><div class="site-brand">'
                  '<img class="site-logo" src="Logo.png" alt="Logo" onerror="this.style.display=&quot;none&quot;">'
-                 '<div class="site-credit">By MewLuy and Tetsu @S35</div>'
+                 '<div class="site-credit">By MewLuy @S35</div>'
                  '</div></div>')
     parts.append('<div class="controls">')
     parts.append('<h1>Palmon Survival — Tech Upgrade Calculator</h1>')

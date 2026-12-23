@@ -217,7 +217,7 @@ def main():
              f"<style>{CSS}</style></head><body>",
              '<div class="site-header"><div class="site-brand">'
              '<img class="site-logo" src="Logo.png" alt="Logo" onerror="this.style.display=&quot;none&quot;">'
-             '<div class="site-credit">By MewLuy and Tetsu @S35</div></div></div>',
+             '<div class="site-credit">By MewLuy @S35</div></div></div>',
              '<div class="controls">',
              '<h1>Palmon Survival — Achievement Calculator</h1>',
              '<div class="meta">Select your CURRENT stage for each achievement (Palmon list → Achievements). '
