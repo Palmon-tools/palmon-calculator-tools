@@ -24,7 +24,9 @@ ICON_DIR = "tech_icons"
 CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
 body { background: #1a1a1e; color: #ddd; padding: 24px; }
-.site-header { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.site-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.back-btn { display: inline-block; padding: 8px 14px; background: #2a2a30; color: #ddd; border: 1px solid #444; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.back-btn:hover { background: #3a3a42; color: #fff; }
 .site-brand { text-align: center; }
 .site-logo { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; opacity: 0.9; }
 .site-credit { font-size: 11px; color: #888; }
@@ -94,7 +96,7 @@ button.secondary { background: #444; color: #ddd; }
   button { padding: 10px 14px; font-size: 14px; margin-bottom: 6px; width: 100%; }
   .tree-max-btn { width: auto; margin-top: 6px; display: block; }
   .toc a { display: inline-block; margin-bottom: 6px; }
-  .site-header { justify-content: center; margin-bottom: 8px; }
+  .site-header { margin-bottom: 8px; }
   .site-logo { width: 40px; height: 40px; }
 }
 """
@@ -576,7 +578,7 @@ def main():
     parts = []
     parts.append('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>Palmon Tech Upgrade Calculator</title>')
     parts.append(f"<style>{CSS}</style></head><body>")
-    parts.append('<div class="site-header"><div class="site-brand">'
+    parts.append('<div class="site-header"><a class="back-btn" href="index.html">&larr; Main menu</a><div class="site-brand">'
                  '<img class="site-logo" src="Logo.png" alt="Logo" onerror="this.style.display=&quot;none&quot;">'
                  '<div class="site-credit">By MewLuy @S35</div>'
                  '</div></div>')

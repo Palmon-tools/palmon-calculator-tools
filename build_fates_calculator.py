@@ -17,7 +17,9 @@ FD = json.loads((ROOT / "fates_final.json").read_text(encoding="utf-8"))
 CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
 body { background: #1a1a1e; color: #ddd; padding: 24px; }
-.site-header { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.site-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.back-btn { display: inline-block; padding: 8px 14px; background: #2a2a30; color: #ddd; border: 1px solid #444; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.back-btn:hover { background: #3a3a42; color: #fff; }
 .site-brand { text-align: center; }
 .site-logo { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; opacity: 0.9; }
 .site-credit { font-size: 11px; color: #888; }
@@ -68,7 +70,7 @@ button.secondary { background: #444; color: #ddd; }
   .totals { font-size: 15px; gap: 10px; }
   .filters label { display: flex; margin-right: 0; margin-bottom: 6px; }
   button { padding: 10px 14px; font-size: 14px; margin-bottom: 6px; width: 100%; }
-  .site-header { justify-content: center; margin-bottom: 8px; }
+  .site-header { margin-bottom: 8px; }
   .site-logo { width: 40px; height: 40px; }
 }
 """
@@ -215,7 +217,7 @@ def main():
     fates = sorted(FD["fates"], key=lambda f: (f["rank"], f["group"]))
     parts = ['<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>Palmon Achievement Calculator</title>',
              f"<style>{CSS}</style></head><body>",
-             '<div class="site-header"><div class="site-brand">'
+             '<div class="site-header"><a class="back-btn" href="index.html">&larr; Main menu</a><div class="site-brand">'
              '<img class="site-logo" src="Logo.png" alt="Logo" onerror="this.style.display=&quot;none&quot;">'
              '<div class="site-credit">By MewLuy @S35</div></div></div>',
              '<div class="controls">',

@@ -34,7 +34,9 @@ def slot_key(name_key: str, idx: int) -> str:
 CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
 body { background: #1a1a1e; color: #ddd; padding: 24px; }
-.site-header { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.site-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.back-btn { display: inline-block; padding: 8px 14px; background: #2a2a30; color: #ddd; border: 1px solid #444; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.back-btn:hover { background: #3a3a42; color: #fff; }
 .site-brand { text-align: center; }
 .site-logo { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; opacity: 0.9; }
 .site-credit { font-size: 11px; color: #888; }
@@ -49,9 +51,10 @@ h1 { color: #fff; margin-bottom: 6px; }
 .tile .meta-line { font-size: 10px; color: #888; }
 .tile .lvl-row { clear: both; padding-top: 8px; display: flex; align-items: center; gap: 6px; }
 .tile .lvl-row label { font-size: 11px; color: #999; }
-.tile .lvl-row input { width: 55px; padding: 4px 6px; background: #16161a; border: 1px solid #444; border-radius: 4px; color: #fff; font-size: 13px; }
-.tile .lvl-step { width: 26px; height: 26px; padding: 0; background: #16161a; border: 1px solid #444; border-radius: 4px; color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
-.tile .lvl-step:hover { background: #2a2a32; }
+.tile .lvl-row.target-row { padding-top: 4px; }
+.tile .lvl-row input, .tile .tgt-input { width: 55px; padding: 4px 6px; background: #16161a; border: 1px solid #444; border-radius: 4px; color: #fff; font-size: 13px; }
+.tile .tgt-step, .tile .lvl-step { width: 26px; height: 26px; padding: 0; background: #16161a; border: 1px solid #444; border-radius: 4px; color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
+.tile .lvl-step:hover, .tile .tgt-step:hover { background: #2a2a32; }
 .tile .remaining { margin-top: 6px; font-size: 11px; line-height: 1.5; }
 .tile .remaining .row0 { color: #6ee7b7; }
 .res-gold { color: #fbbf24; } .res-lumber { color: #a78bfa; } .res-steel { color: #94a3b8; }
@@ -64,7 +67,7 @@ h1 { color: #fff; margin-bottom: 6px; }
 .level-row .lvl-num { color: #fff; font-weight: 700; }
 .level-row .req { color: #f59e0b; font-size: 10px; margin-top: 2px; }
 .level-row .res-line { display: inline-block; margin-right: 8px; }
-.controls { position: sticky; top: 0; background: #1a1a1e; padding: 10px 0; z-index: 10; margin-bottom: 12px; border-bottom: 1px solid #333; }
+.controls { background: #1a1a1e; padding: 10px 0; margin-bottom: 12px; border-bottom: 1px solid #333; }
 button { padding: 8px 16px; background: #6ee7b7; color: #111; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; margin-right: 8px; margin-top: 6px; }
 button:hover { background: #34d399; }
 button.secondary { background: #444; color: #ddd; }
@@ -78,22 +81,21 @@ button.secondary { background: #444; color: #ddd; }
 .modifiers .note { color: #888; font-size: 11px; margin-top: 4px; }
 
 @media (max-width: 640px) {
-  .controls { position: static; }
   body { padding: 10px; }
   h1 { font-size: 18px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .tile { padding: 8px; }
   .tile img { width: 40px; height: 40px; margin-right: 6px; }
   .tile .name { font-size: 12px; }
-  .tile .lvl-row input { width: 44px; font-size: 16px; }
-  .tile .lvl-step { width: 32px; height: 32px; font-size: 18px; }
+  .tile .lvl-row input, .tile .tgt-input { width: 44px; font-size: 16px; }
+  .tile .lvl-step, .tile .tgt-step { width: 32px; height: 32px; font-size: 18px; }
   .totals { font-size: 15px; gap: 10px; }
   .modifiers label { display: flex; margin-right: 0; width: 100%; }
   .modifiers select, .modifiers input[type=number], .modifiers input[type=text] { flex: 1; min-width: 0; font-size: 16px; }
   button { padding: 10px 14px; font-size: 14px; margin-bottom: 6px; width: 100%; }
   .tile .details-toggle { width: 100%; padding: 6px; }
   .tile .level-breakdown { max-height: 200px; }
-  .site-header { justify-content: center; margin-bottom: 8px; }
+  .site-header { margin-bottom: 8px; }
   .site-logo { width: 40px; height: 40px; }
 }
 """
@@ -101,6 +103,7 @@ button.secondary { background: #444; color: #ddd; }
 JS_TEMPLATE = """
 const LS_KEY = 'palmon_building_levels_v1';
 const LS_KEY_MOD = 'palmon_building_modifiers_v1';
+const LS_KEY_TARGETS = 'palmon_building_targets_v1';
 const DATA = __DATA__;
 // Extra build slots (e.g. Armigo Hut 2-4) share the level data of slot 1 but keep their own saved level.
 for (const [slotKey, baseKey] of Object.entries(DATA.instanceOf || {})) DATA.buildingByKey[slotKey] = DATA.buildingByKey[baseKey];
@@ -130,6 +133,31 @@ function loadLevels() {
 }
 function saveLevels(store) {
   localStorage.setItem(LS_KEY, JSON.stringify(store));
+}
+// Per-building target level (default 35, capped at the building's max level) so intermediate goals can be calculated.
+const DEFAULT_TARGET = 35;
+function defaultTarget(key) {
+  const building = DATA.buildingByKey[key];
+  return building ? snapLevel(key, Math.min(DEFAULT_TARGET, building.max_level)) : 0;
+}
+function sanitizeTargets(raw) {
+  const clean = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return clean;
+  for (const [key, val] of Object.entries(raw)) {
+    if (!DATA.buildingByKey[key]) continue;
+    clean[key] = snapLevel(key, Math.min(parseFloat(val), DATA.buildingByKey[key].max_level));
+  }
+  return clean;
+}
+function loadTargets() {
+  try { return sanitizeTargets(JSON.parse(localStorage.getItem(LS_KEY_TARGETS) || '{}')); }
+  catch(e) { return {}; }
+}
+function saveTargets(store) {
+  localStorage.setItem(LS_KEY_TARGETS, JSON.stringify(store));
+}
+function targetFor(targets, key) {
+  return key in targets ? targets[key] : defaultTarget(key);
 }
 function loadModifiers() {
   const defaults = { title: 0, constructionAid: 0, vip: 0, lifetimePass: false, monthlyPass: false, builderClassPct: 0, masterBuilderPct: 0, builderPassionMin: 0, palmonBuildMin: 0, guildOfficialPct: 0, sanctumPct: 0, allianceTechPct: 0, desertAdvEng: 0, desertAdvEng2: 0, desertAdvEng3: 0, desertExpansion: 0, desertExpansion2: 0, desertExpansion3: 0, desertSandcraft: 0, desertProspect: 0, desertOracle: 0, desertColossus: 0, desertBarracks: 0, desertCalculus: 0 };
@@ -177,14 +205,14 @@ const EXCLUDED_OVERVIEW_RESOURCES = [];
 const RESOURCE_NAMES = { resource_42: 'Pharaoh Coin' };
 function resLabel(key) { return RESOURCE_NAMES[key] || key; }
 
-// remaining cost from (currentLevel+1) to max_level, inclusive
-function remainingCost(building, currentLevel, fac) {
+// remaining cost from (currentLevel+1) to targetLevel, inclusive
+function remainingCost(building, currentLevel, targetLevel, fac) {
   const totals = {};
   const adjTotals = {};
   let time = 0;
   const levelTimes = [];
   for (const lvl of building.levels) {
-    if (lvl.level <= currentLevel || lvl.level === 0) continue;
+    if (lvl.level <= currentLevel + 1e-9 || lvl.level > targetLevel + 1e-9 || lvl.level === 0) continue;
     for (const [k, v] of Object.entries(lvl.cost || {})) {
       totals[k] = (totals[k] || 0) + v;
       adjTotals[k] = (adjTotals[k] || 0) + adjustedCost(k, v, fac);
@@ -243,16 +271,16 @@ function fmtAdjustedTime(raw, adj) {
 
 function renderTileRemaining(remaining, timeFactor, flatSeconds) {
   const entries = Object.entries(remaining.totals);
-  if (!entries.length && !remaining.time) return '<div class="row0">max level reached</div>';
+  if (!entries.length && !remaining.time) return   '<div class="row0">target level reached</div>';
   let html = entries.map(([k, v]) => fmtAdjustedResource(k, v, remaining.adjTotals[k])).join('');
   const adjTime = adjustedTimeFromLevels(remaining.levelTimes, timeFactor, flatSeconds);
   html += fmtAdjustedTime(remaining.time, adjTime);
   return html;
 }
 
-function renderLevelBreakdown(building, currentLevel, fac, timeFactor, flatSeconds) {
-  const upcoming = building.levels.filter(lvl => lvl.level > currentLevel && lvl.level !== 0);
-  if (!upcoming.length) return '<div class="level-row">max level reached</div>';
+function renderLevelBreakdown(building, currentLevel, targetLevel, fac, timeFactor, flatSeconds) {
+  const upcoming = building.levels.filter(lvl => lvl.level > currentLevel + 1e-9 && lvl.level <= targetLevel + 1e-9 && lvl.level !== 0);
+  if (!upcoming.length) return '<div class="level-row">target level reached</div>';
   return upcoming.map(lvl => {
     const resLine = Object.entries(lvl.cost || {}).map(([k, v]) => {
       const adj = adjustedCost(k, v, fac);
@@ -276,6 +304,7 @@ function toggleDetails(btn) {
 
 function recalcAll() {
   const levels = loadLevels();
+  const targets = loadTargets();
   const mod = loadModifiers();
   // Development's bonus is auto-detected from the Tech calculator's saved levels for Precision
   // Engineering (-0.5% resource cost per level, max 2.5% at level 5) and Efficient Construction I-IV
@@ -313,14 +342,15 @@ function recalcAll() {
     const key = tile.dataset.key;
     const building = DATA.buildingByKey[key];
     const cur = levels[key] ?? 0;
-    const rem = remainingCost(building, cur, fac);
+    const target = targetFor(targets, key);
+    const rem = remainingCost(building, cur, target, fac);
     const desertPct = DESERT_SPECIFIC_MOD[building.build_type]
       ? desertSpecificPct(building.build_type, mod) + desertGeneralPct(mod) : 0;
     const tf = desertPct ? 1 / (1 + (speedBonusSum + desertPct) / 100) : timeFactor;
     const adjTime = adjustedTimeFromLevels(rem.levelTimes, tf, flatSeconds);
     tile.querySelector('.remaining-slot').innerHTML = renderTileRemaining(rem, tf, flatSeconds);
-    tile.classList.toggle('done', cur >= building.max_level);
-    tile.querySelector('.level-breakdown').innerHTML = renderLevelBreakdown(building, cur, fac, tf, flatSeconds);
+    tile.classList.toggle('done', cur >= target);
+    tile.querySelector('.level-breakdown').innerHTML = renderLevelBreakdown(building, cur, target, fac, tf, flatSeconds);
 
     for (const [k, v] of Object.entries(rem.totals)) {
       grand.totals[k] = (grand.totals[k] || 0) + v;
@@ -358,11 +388,11 @@ function setLevel(key, value, max) {
 
 // Step to the next/prev level that actually exists in this building's real level sequence
 // (handles the 29 -> 30 -> 30.1..30.4 -> 31 stepping correctly across sub-stage boundaries).
-function stepLevel(key, dir) {
+function stepValue(store, key, dir, load, save) {
   const building = DATA.buildingByKey[key];
   const sequence = building.levels.map(l => l.level).filter(l => l !== 0).sort((a, b) => a - b);
-  const levels = loadLevels();
-  const current = levels[key] ?? 0;
+  const levels = load();
+  const current = store === 'target' ? targetFor(levels, key) : (levels[key] ?? 0);
   let next = current;
   if (dir > 0) {
     next = sequence.find(l => l > current + 1e-9);
@@ -372,13 +402,23 @@ function stepLevel(key, dir) {
     next = below.length ? below[below.length - 1] : 0;
   }
   levels[key] = next;
-  saveLevels(levels);
+  save(levels);
   return next;
+}
+function stepLevel(key, dir) { return stepValue('level', key, dir, loadLevels, saveLevels); }
+function stepTarget(key, dir) { return stepValue('target', key, dir, loadTargets, saveTargets); }
+function setTarget(key, value, max) {
+  const targets = loadTargets();
+  const v = snapLevel(key, Math.min(parseFloat(value), max));
+  targets[key] = v;
+  saveTargets(targets);
+  return v;
 }
 
 function resetAll() {
-  if (!confirm('Reset ALL current levels to 0?')) return;
+  if (!confirm('Reset ALL current levels to 0 and all targets to the default?')) return;
   localStorage.removeItem(LS_KEY);
+  localStorage.removeItem(LS_KEY_TARGETS);
   location.reload();
 }
 function maxAll() {
@@ -389,7 +429,7 @@ function maxAll() {
   location.reload();
 }
 function exportLevels() {
-  const data = JSON.stringify(loadLevels(), null, 2);
+  const data = JSON.stringify({ ...loadLevels(), _targets: loadTargets() }, null, 2);
   const blob = new Blob([data], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -409,8 +449,10 @@ function importLevels() {
         const parsed = JSON.parse(rd.result);
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('expected an object of {building key: level}');
         const clean = sanitizeLevels(parsed);
-        if (!Object.keys(clean).length && Object.keys(parsed).length) throw new Error('no known building levels found');
+        const cleanTargets = sanitizeTargets(parsed._targets);
+        if (!Object.keys(clean).length && !Object.keys(cleanTargets).length && Object.keys(parsed).length) throw new Error('no known building levels found');
         saveLevels(clean);
+        saveTargets(cleanTargets);
         location.reload();
       } catch(e) { alert('Bad file: ' + e); }
     };
@@ -421,6 +463,7 @@ function importLevels() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const levels = loadLevels();
+  const targets = loadTargets();
   const mod = loadModifiers();
   document.getElementById('mod-title').value = mod.title;
   document.getElementById('mod-construction-aid').value = mod.constructionAid;
@@ -477,6 +520,26 @@ document.addEventListener('DOMContentLoaded', () => {
       recalcAll();
     });
   });
+
+  document.querySelectorAll('.tgt-input').forEach(el => {
+    const key = el.dataset.key;
+    const max = parseInt(el.dataset.max, 10);
+    el.value = targetFor(targets, key);
+    el.addEventListener('input', () => {
+      el.value = setTarget(key, el.value, max);
+      recalcAll();
+    });
+  });
+
+  document.querySelectorAll('.tgt-step').forEach(el => {
+    el.addEventListener('click', () => {
+      const key = el.dataset.key;
+      const v = stepTarget(key, parseInt(el.dataset.dir, 10));
+      const input = document.querySelector(`.tgt-input[data-key="${key}"]`);
+      if (input) input.value = v;
+      recalcAll();
+    });
+  });
   recalcAll();
 });
 """
@@ -510,6 +573,12 @@ def render_tile(b: dict, idx: int = 1, count: int = 1) -> str:
         <input class="lvl-input" type="number" min="0" max="{max_lv}" step="{step}" data-key="{html.escape(name_key)}" data-max="{max_lv}" />
         <button type="button" class="lvl-step" data-key="{html.escape(name_key)}" data-dir="1">+</button>
         <label>/ {max_lv}</label>
+      </div>
+      <div class="lvl-row target-row">
+        <label>Target:</label>
+        <button type="button" class="tgt-step" data-key="{html.escape(name_key)}" data-dir="-1">−</button>
+        <input class="tgt-input" type="number" min="0" max="{max_lv}" step="{step}" data-key="{html.escape(name_key)}" data-max="{max_lv}" />
+        <button type="button" class="tgt-step" data-key="{html.escape(name_key)}" data-dir="1">+</button>
       </div>
       <div class="remaining remaining-slot"></div>
       <button class="details-toggle" onclick="toggleDetails(this)">Show level-by-level details ▼</button>
@@ -548,13 +617,13 @@ def main():
     parts = []
     parts.append('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>Palmon Building Upgrade Calculator</title>')
     parts.append(f"<style>{CSS}</style></head><body>")
-    parts.append('<div class="site-header"><div class="site-brand">'
+    parts.append('<div class="site-header"><a class="back-btn" href="index.html">&larr; Main menu</a><div class="site-brand">'
                  '<img class="site-logo" src="Logo.png" alt="Logo" onerror="this.style.display=&quot;none&quot;">'
                  '<div class="site-credit">By MewLuy @S35</div>'
                  '</div></div>')
     parts.append('<div class="controls">')
     parts.append('<h1>Palmon Survival — Building Upgrade Calculator</h1>')
-    parts.append('<div class="meta">Enter your CURRENT level for each building. Totals show what\'s still needed to reach max level. Saved automatically in your browser.</div>')
+    parts.append('<div class="meta">Enter your CURRENT level and a TARGET level (default 35, capped at max) for each building. Totals show what\'s still needed to reach the targets. Saved automatically in your browser.</div>')
     parts.append('<div id="grand-totals" class="totals"></div>')
     parts.append('<div class="modifiers">')
     parts.append('<h3>Global Modifiers</h3>')
