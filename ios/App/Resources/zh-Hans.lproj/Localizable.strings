@@ -20,7 +20,7 @@
 "Build" = "构建版本";
 "Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "非官方、非商业的粉丝项目，与游戏发行商无关联。";
 "Privacy" = "隐私";
-"This preview does not use a game account, analytics or a backend." = "此预览不使用游戏账号、分析工具或后端。";
+"This preview does not use a game account, analytics or a backend." = "不使用游戏账号、广告、分析工具或自有后端。档案和设置保存在本机。目录更新只从 GitHub 下载公开游戏数据，GitHub 可能处理技术性连接数据。只有选择导出目标时，备份才会离开应用。";
 "Offline data ready" = "离线数据已就绪";
 "Technologies" = "科技项目";
 "Building types" = "建筑类型";

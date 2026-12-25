@@ -6,6 +6,7 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != --static-only ) ]]; then
   echo "Usage: bash ios/Scripts/qa.sh [--static-only]" >&2; exit 2
 fi
 python3 ios/Scripts/verify_premium_design.py
+python3 ios/Scripts/verify_release.py
 python3 ios/Scripts/verify_input_help.py
 python3 ios/Scripts/validate_canonical_catalogs.py
 python3 ios/Scripts/verify_catalog_presentation.py

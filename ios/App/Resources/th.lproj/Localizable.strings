@@ -20,7 +20,7 @@
 "Build" = "บิลด์";
 "Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "โครงการแฟนเกมที่ไม่เป็นทางการและไม่แสวงหากำไร ไม่ได้มีส่วนเกี่ยวข้องกับผู้จัดจำหน่ายเกม";
 "Privacy" = "ความเป็นส่วนตัว";
-"This preview does not use a game account, analytics or a backend." = "ตัวอย่างนี้ไม่ใช้บัญชีเกม ระบบวิเคราะห์ หรือระบบหลังบ้าน";
+"This preview does not use a game account, analytics or a backend." = "ไม่มีบัญชีเกม โฆษณา เครื่องมือวิเคราะห์ หรือระบบหลังบ้านของผู้พัฒนา โปรไฟล์และการตั้งค่าจัดเก็บในอุปกรณ์ การอัปเดตแค็ตตาล็อกดึงเฉพาะข้อมูลเกมสาธารณะจาก GitHub ซึ่งอาจประมวลผลข้อมูลทางเทคนิคของการเชื่อมต่อ ไฟล์สำรองจะออกจากแอปเมื่อคุณเลือกปลายทางเท่านั้น";
 "Offline data ready" = "ข้อมูลออฟไลน์พร้อมใช้งาน";
 "Technologies" = "รายการวิจัย";
 "Building types" = "ประเภทอาคาร";

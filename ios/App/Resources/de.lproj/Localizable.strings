@@ -20,7 +20,7 @@
 "Build" = "Build";
 "Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "Inoffizielles, nichtkommerzielles Fanprojekt. Keine Verbindung zum Spieleherausgeber.";
 "Privacy" = "Datenschutz";
-"This preview does not use a game account, analytics or a backend." = "Diese Vorschau nutzt weder ein Spielkonto noch Analysen oder ein Backend.";
+"This preview does not use a game account, analytics or a backend." = "Kein Spielkonto, keine Werbung, keine Analyse-Tools und kein eigener Backend-Dienst. Profile und Einstellungen bleiben lokal gespeichert. Katalogaktualisierungen laden ausschließlich öffentliche Spieldaten von GitHub; GitHub kann technische Verbindungsdaten verarbeiten. Exportierte Sicherungen verlassen die App nur, wenn du ein Ziel auswählst.";
 "Offline data ready" = "Offline-Daten bereit";
 "Technologies" = "Technologien";
 "Building types" = "Gebäudetypen";

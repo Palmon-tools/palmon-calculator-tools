@@ -20,7 +20,7 @@
 "Build" = "ビルド";
 "Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "非公式・非商用のファンプロジェクトです。ゲームのパブリッシャーとは関係ありません。";
 "Privacy" = "プライバシー";
-"This preview does not use a game account, analytics or a backend." = "このプレビューはゲームアカウント、分析、バックエンドを使用しません。";
+"This preview does not use a game account, analytics or a backend." = "ゲームアカウント、広告、分析、独自のバックエンドは使用しません。プロフィールと設定は端末内に保存されます。カタログ更新時はGitHubから公開ゲームデータのみを取得します。GitHubは接続に関する技術データを処理する場合があります。バックアップは保存先を選択した場合のみアプリ外に出ます。";
 "Offline data ready" = "オフラインデータの準備完了";
 "Technologies" = "研究項目";
 "Building types" = "建物の種類";
