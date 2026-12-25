@@ -1,6 +1,6 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M4 achievement implementation prepared; native acceptance pending · **App:** 0.5.0 (build 7)
+**Date:** 2026-12-25 · **Milestone:** M4 accepted; M5 next · **App:** 0.5.0 (build 7)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
@@ -60,7 +60,8 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Complete |
 | M2 | Technology parity including modifiers/import/export, UI | Complete (17/17 native tests and manual acceptance) |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Complete (Build 6 accepted by Marcel) |
-| M4 | Fates stages, bonuses, filtering, required Palmon, UI | Implementation prepared; native tests and acceptance pending |
+| M4 | Fates stages, bonuses, filtering, required Palmon, UI | Complete (33/33 tests and manual acceptance) |
+| M4.1 | Existing authorized icons and verified official game-content translations | Planned; Marcel requested M5 first (art rights and official translation sources to verify) |
 | M5 | Profiles, persistence, updates, migration, backup/restore | Open |
 | M5.1 | Home progress dashboard for research and building targets; remaining stages, resources and work time; move catalog diagnostics to Settings | Planned (Marcel approved) |
 | M5.2 | Contextual input help for titles, VIP, guild, skills, modifiers etc.; verified in-game location, value, units, effect, update guidance and optional authorized screenshots; all seven locales | Planned (Marcel approved) |
@@ -210,3 +211,7 @@ Marcel supplied app screenshot: Armigo Hut 31.1 → 35, displayed net 359d 5h 20
 3. Set a known Fate from 0 to I (cost unchanged; current bonus now active); compare stage III, VI and per-stage costs/bonuses with web. Percent and flat stats stay distinct. Stage VI remaining costs empty.
 4. Check Palmon/evolution, Camp/server/season gates and prerequisite status; set required Fate to VI and confirm status changes.
 5. Export stages, edit, import after confirmation; cancel reset/max on real data or test with scratch state; restart offline and confirm saved values. Research/buildings remain intact. Report native build and suite results before accepting M4.
+
+### M4 acceptance
+
+- 2026-12-25: Marcel confirmed Xcode build successful, 33/33 Swift tests and all manual checks passed. M4 accepted. Marcel requested M5 next. Existing Palmon/building/technology images and official translations remain M4.1 follow-up; no new game artwork or unsupported official translation claims.
