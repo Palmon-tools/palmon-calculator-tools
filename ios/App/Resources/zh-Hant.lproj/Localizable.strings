@@ -18,7 +18,7 @@
 "About" = "關於";
 "App version" = "應用程式版本";
 "Build" = "組建版本";
-"Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "非官方、非商業的粉絲專案，與遊戲發行商無關。";
+"Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher." = "獨立的非營利社群專案，與遊戲發行商無關聯，亦未獲其背書。";
 "Privacy" = "隱私權";
 "This preview does not use a game account, analytics or a backend." = "不使用遊戲帳號、廣告、分析工具或自有後端。個人檔案及設定儲存在本機。目錄更新只從 GitHub 下載公開遊戲資料，GitHub 可能處理技術性連線資料。只有選擇匯出目標時，備份才會離開應用程式。";
 "Offline data ready" = "離線資料已就緒";
@@ -1412,7 +1412,7 @@
 "help.guildResearch" = "查看你的R4公會職務。Polymath提供2%研究速度，其他職務或無職務選0。";
 "help.guildBuilding" = "查看你的R4公會職務。Artisan提供2%建造速度，其他職務或無職務選0。";
 "help.sanctumResearch" = "查看公會的 Scholar Sacrarium（6級Sanctum）及角色：成員20%、Governor21%、Guardian22%。無加成選0，不疊加。";
-"help.sanctumBuilding" = "查看公會的 Craftsman Chancel（6級Sanctum）及角色：成員20%、Governor21%、Guardian22%。無加成選0，不疊加。";
+"help.sanctumBuilding" = "查看公會的 Craftsman Chancel（6級Sanctum）及角色：成員20%、Governor21%、Guardian22%。無加成選0，不疊加。 截圖以研究 Sanctum 為例。";
 "help.guildTechResearch" = "查看公會科技 Brainstorm I–IV，合計已解鎖的研究速度加成（全滿2%、2%、3%、3%），最高10%。";
 "help.guildTechBuilding" = "查看公會科技 Team Building I–IV，合計已解鎖的建造速度加成（全滿2%、2%、3%、3%），最高10%。";
 "help.lifetimePass" = "僅在遊戲中的Lifetime Pass生效時開啟。分別增加研究及建造速度30%。";
@@ -1458,3 +1458,5 @@
 "Midnight" = "Midnight（深色）";
 
 "Research speed" = "研究速度";
+
+"Support" = "支援";

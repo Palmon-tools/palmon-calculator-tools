@@ -18,7 +18,7 @@
 "About" = "アプリについて";
 "App version" = "アプリのバージョン";
 "Build" = "ビルド";
-"Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "非公式・非商用のファンプロジェクトです。ゲームのパブリッシャーとは関係ありません。";
+"Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher." = "独立した非営利のコミュニティプロジェクトです。ゲームのパブリッシャーとは提携しておらず、推奨も受けていません。";
 "Privacy" = "プライバシー";
 "This preview does not use a game account, analytics or a backend." = "ゲームアカウント、広告、分析、独自のバックエンドは使用しません。プロフィールと設定は端末内に保存されます。カタログ更新時はGitHubから公開ゲームデータのみを取得します。GitHubは接続に関する技術データを処理する場合があります。バックアップは保存先を選択した場合のみアプリ外に出ます。";
 "Offline data ready" = "オフラインデータの準備完了";
@@ -1412,7 +1412,7 @@
 "help.guildResearch" = "R4ギルド称号を確認します。Polymathは研究速度+2%、その他または称号なしは0です。";
 "help.guildBuilding" = "R4ギルド称号を確認します。Artisanは建設速度+2%、その他または称号なしは0です。";
 "help.sanctumResearch" = "ギルドのScholar Sacrarium（Sanctumレベル6）と役割を確認します。メンバー20%、Governor21%、Guardian22%。効果なしは0。重複しません。";
-"help.sanctumBuilding" = "ギルドのCraftsman Chancel（Sanctumレベル6）と役割を確認します。メンバー20%、Governor21%、Guardian22%。効果なしは0。重複しません。";
+"help.sanctumBuilding" = "ギルドのCraftsman Chancel（Sanctumレベル6）と役割を確認します。メンバー20%、Governor21%、Guardian22%。効果なしは0。重複しません。 画像は研究サンクタムの例です。";
 "help.guildTechResearch" = "ギルド技術のBrainstorm I〜IVを確認し、解放済み研究速度を合計します（完了時2%、2%、3%、3%）。最大10%。";
 "help.guildTechBuilding" = "ギルド技術のTeam Building I〜IVを確認し、解放済み建設速度を合計します（完了時2%、2%、3%、3%）。最大10%。";
 "help.lifetimePass" = "ゲーム内でLifetime Passが有効な場合のみオンにします。研究・建設の各速度に30%が加算されます。";
@@ -1458,3 +1458,5 @@
 "Midnight" = "Midnight（ダーク）";
 
 "Research speed" = "研究速度";
+
+"Support" = "サポート";

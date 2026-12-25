@@ -1,16 +1,16 @@
 # Palmon Tools — iOS
 
-Native, noncommercial iPhone/iPad companion. M4.1 preview (v0.5.1, build 8). All three calculators are implemented and M4.1 awaits native acceptance; multiple profiles remain a future milestone.
+Native, noncommercial iPhone/iPad companion. M7 technical beta preparation (v0.8.0, build 20). All three calculators, local profiles, catalog updates, seven languages and contextual help are implemented. Build 18 accepted; build 20 adds the confirmed permanent bundle identifier, support contact and anonymized S9 to the build 19 release assets and preflight checks. See [TestFlight preparation](../docs/ios/TESTFLIGHT.md).
 
 ## Open in Xcode
 
 1. Clone the existing repository (or use your clean local checkout).
-2. Fetch and check out branch `feature/ios-m4-1-assets-localization`; never copy these files into main directly.
+2. Fetch and check out branch `feature/ios-m6-1-premium-design`; never copy these files into main directly.
 3. Verify that the branch includes `ios/` and `docs/ios/` at the repository root.
 4. Open `ios/PalmonTools.xcodeproj`. Select the shared **PalmonTools** scheme and an installed iOS 17+ simulator. Build/run.
-5. For a real device, select your Apple development team in Signing & Capabilities and use a unique development bundle ID. The checked-in ID `com.example.palmontools` is a placeholder, not a production decision.
+5. Before updating from the old identifier, export all profiles. Select your Apple development team in Signing & Capabilities. The confirmed permanent bundle ID is `com.palmontools.app`; this opens a new app container, so restore the backup into the new installation.
 
-The project uses the iOS 17 deployment target and Swift 5.9 language features; an appropriate Xcode/iOS SDK is required. No external Swift package dependencies. The exact Xcode version must be recorded after a successful build. No production signing or app icon is embedded. Build 8 bundles existing repository icons for development; release rights remain subject to review. The three root catalog JSONs are copied by Xcode as resources; data files are not duplicated in git.
+The project uses the iOS 17 deployment target and Swift 5.9 language features; an appropriate Xcode/iOS SDK is required. No external Swift package dependencies. The exact Xcode version must be recorded after a successful build. An original app icon and privacy manifest are embedded. Production signing is not configured. Build 8 bundles existing repository icons for development; release rights remain subject to review. The three root catalog JSONs are copied by Xcode as resources; data files are not duplicated in git.
 
 ## Checks from repo root
 
@@ -26,7 +26,7 @@ xcodebuild -project ios/PalmonTools.xcodeproj -scheme PalmonTools \
 
 The Python check needs Python 3 and Node.js. It regenerates the website in a temporary directory, compares bytes with the current checkout, and runs isolated JS smoke assertions. It never writes the repository's existing web files. Swift package tests are run separately from the app scheme: that scheme does not have an app test target yet.
 
-See [CURRENT_HANDOVER](../docs/ios/CURRENT_HANDOVER.md) for milestones and acceptance.
+See [TestFlight preparation](../docs/ios/TESTFLIGHT.md) for the current gate and [CURRENT_HANDOVER](../docs/ios/CURRENT_HANDOVER.md) for historical milestones.
 
 ## Build 2 troubleshooting (Xcode 26.2 simulator)
 
@@ -34,7 +34,7 @@ Close the project, fetch the branch with `git pull --ff-only`, reopen Xcode, res
 
 ## M1 languages
 
-English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Thai are selectable via the system app language. Translation review and in-app language preference are deferred to M6. The canonical game catalog retains source names. Build 8 adds provisional display translations and original-name search.
+English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Thai are selectable via the system app language. Translation review and in-app language preference are deferred to M6. The canonical game catalog retains source names. Build 9 uses the repository game-name translations; unknown resource labels retain provisional translations. Original-name search remains available.
 
 ## Technology reference tests
 
@@ -52,4 +52,4 @@ Run `node ios/Scripts/generate_fate_fixtures.cjs` to recreate nine pinned Web sc
 
 ## M4.1 presentation checks
 
-Run `python3 ios/Scripts/verify_catalog_presentation.py` from the repository root. The check verifies the 600 game-name keys per locale and the existing icon references. See the M4.1 manual acceptance section of CURRENT_HANDOVER. The translations are provisional and not official game text.
+Run `python3 ios/Scripts/verify_catalog_presentation.py` from the repository root. The check verifies the 600 game-name keys per locale and the existing icon references. See the M4.1 manual acceptance section of CURRENT_HANDOVER. Build 9 uses the game-provided translation table, including its recorded fallbacks. Resource-name translations not present in the table remain provisional. Run `python3 ios/Scripts/import_game_translations.py` from the repository root whenever translations.json changes, then run the presentation validator.

@@ -1,6 +1,6 @@
 # M6.2 – Deutsche Hilfetexte zur Freigabe
 
-**Freigegebene deutsche Texte · iOS Build 18 (0.7.3) · S1–S17, ohne S9 und S15; S9 wartet auf separate Freigabe**
+**Freigegebene deutsche Texte · iOS Build 20 (0.8.0) · S1–S17, ohne S15; S9 anonymisiert und freigegeben**
 
 Ziel: Ein Spieler soll ohne Kenntnis der Berechnungsformeln wissen, welchen Wert er im Spiel nachschlagen und in der App eintragen soll. Die Namen in Klammern helfen beim Auffinden in anderen Spielsprachen. Die tatsächlichen deutschen Spielmenünamen und Navigationspfade sind durch die angeforderten Screenshots noch zu bestätigen. Angaben zu Bonuswerten und Berechnungen stammen aus den vorhandenen Web-Rechnern und PalmonCore; dies ist keine unabhängige Bestätigung sämtlicher Spielmechaniken.
 
@@ -46,11 +46,11 @@ Prüfe dein persönliches Gildenamt. Wenn dir das Amt Polymath einen Forschungsb
 ### 12 – Gildenamt Bau (`guildBuilding`) · Bild S08
 Prüfe dein persönliches Gildenamt. Wenn dir das Amt Artisan einen Baubonus von +2 % gewährt, wähle diesen Wert. Bei einem anderen Amt oder ohne entsprechenden Bonus wähle 0 %.
 
-### 13 – Sanctum-Bonus Forschung (`sanctumResearch`) · vorerst ohne Screenshot (S09 wartet auf Freigabe)
+### 13 – Sanctum-Bonus Forschung (`sanctumResearch`) · Bild S09
 Prüfe, ob deine Gilde den Forschungs-Sanctum „Scholar Sacrarium“ (Stufe 6) hält und welche Rolle du dort hast. Wähle als normales Mitglied 20 %, als Governor 21 % oder als Guardian 22 %. Ohne wirksamen Bonus wähle 0 %. Die drei Werte stellen Alternativen dar und werden nicht addiert.
 
-### 14 – Sanctum-Bonus Bau (`sanctumBuilding`) · vorerst ohne Screenshot (S09 wartet auf Freigabe)
-Prüfe, ob deine Gilde den Bau-Sanctum „Craftsman Chancel“ (Stufe 6) hält und welche Rolle du dort hast. Wähle als normales Mitglied 20 %, als Governor 21 % oder als Guardian 22 %. Ohne wirksamen Bonus wähle 0 %. Die drei Werte werden nicht addiert.
+### 14 – Sanctum-Bonus Bau (`sanctumBuilding`) · Bild S09
+Prüfe, ob deine Gilde den Bau-Sanctum „Craftsman Chancel“ (Stufe 6) hält und welche Rolle du dort hast. Wähle als normales Mitglied 20 %, als Governor 21 % oder als Guardian 22 %. Ohne wirksamen Bonus wähle 0 %. Die drei Werte werden nicht addiert. Das Bild zeigt als Beispiel das Forschungs-Sanctum.
 
 ### 15 – Gildentechnologie Forschung (`guildTechResearch`) · Bild S10
 Öffne die Gildentechnologie und prüfe Brainstorm I bis IV. Addiere nur die bereits freigeschalteten Forschungsboni: vollständig erforscht ergeben die vier jeweils 2 %, 2 %, 3 % und 3 %. Trage die Summe ein (maximal 10 %). Diesen Gildenbonus bitte nicht mit deiner persönlichen Forschung verwechseln. Das Bild zeigt als Beispiel Team Building IV neben Brainstorm IV.

@@ -18,7 +18,7 @@
 "About" = "เกี่ยวกับแอป";
 "App version" = "เวอร์ชันแอป";
 "Build" = "บิลด์";
-"Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "โครงการแฟนเกมที่ไม่เป็นทางการและไม่แสวงหากำไร ไม่ได้มีส่วนเกี่ยวข้องกับผู้จัดจำหน่ายเกม";
+"Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher." = "โครงการชุมชนอิสระที่ไม่แสวงหากำไร ไม่ได้มีส่วนเกี่ยวข้องกับหรือได้รับการรับรองจากผู้จัดจำหน่ายเกม";
 "Privacy" = "ความเป็นส่วนตัว";
 "This preview does not use a game account, analytics or a backend." = "ไม่มีบัญชีเกม โฆษณา เครื่องมือวิเคราะห์ หรือระบบหลังบ้านของผู้พัฒนา โปรไฟล์และการตั้งค่าจัดเก็บในอุปกรณ์ การอัปเดตแค็ตตาล็อกดึงเฉพาะข้อมูลเกมสาธารณะจาก GitHub ซึ่งอาจประมวลผลข้อมูลทางเทคนิคของการเชื่อมต่อ ไฟล์สำรองจะออกจากแอปเมื่อคุณเลือกปลายทางเท่านั้น";
 "Offline data ready" = "ข้อมูลออฟไลน์พร้อมใช้งาน";
@@ -1412,7 +1412,7 @@
 "help.guildResearch" = "ตรวจสอบตำแหน่ง R4 ของกิลด์ Polymath ให้ความเร็ววิจัย 2% ตำแหน่งอื่นหรือไม่มีตำแหน่งเลือก 0";
 "help.guildBuilding" = "ตรวจสอบตำแหน่ง R4 ของกิลด์ Artisan ให้ความเร็วก่อสร้าง 2% ตำแหน่งอื่นหรือไม่มีตำแหน่งเลือก 0";
 "help.sanctumResearch" = "ตรวจสอบ Scholar Sacrarium ของกิลด์ (Sanctum ระดับ 6) และบทบาท สมาชิก 20%, Governor 21%, Guardian 22% หากไม่มีบัฟเลือก 0 ไม่รวมบัฟซ้ำ";
-"help.sanctumBuilding" = "ตรวจสอบ Craftsman Chancel ของกิลด์ (Sanctum ระดับ 6) และบทบาท สมาชิก 20%, Governor 21%, Guardian 22% หากไม่มีบัฟเลือก 0 ไม่รวมบัฟซ้ำ";
+"help.sanctumBuilding" = "ตรวจสอบ Craftsman Chancel ของกิลด์ (Sanctum ระดับ 6) และบทบาท สมาชิก 20%, Governor 21%, Guardian 22% หากไม่มีบัฟเลือก 0 ไม่รวมบัฟซ้ำ ภาพเป็นตัวอย่าง Sanctum สำหรับการวิจัย";
 "help.guildTechResearch" = "ตรวจสอบเทคโนโลยีกิลด์ Brainstorm I–IV รวมโบนัสความเร็ววิจัยที่ปลดล็อกจริง (ครบคือ 2%, 2%, 3%, 3%) สูงสุด 10%";
 "help.guildTechBuilding" = "ตรวจสอบเทคโนโลยีกิลด์ Team Building I–IV รวมโบนัสความเร็วก่อสร้างที่ปลดล็อกจริง (ครบคือ 2%, 2%, 3%, 3%) สูงสุด 10%";
 "help.lifetimePass" = "เปิดเมื่อ Lifetime Pass ในเกมเปิดใช้งานอยู่เท่านั้น เพิ่มความเร็ววิจัยและก่อสร้าง 30% ในเครื่องคำนวณแต่ละส่วน";
@@ -1458,3 +1458,5 @@
 "Midnight" = "Midnight (มืด)";
 
 "Research speed" = "ความเร็ววิจัย";
+
+"Support" = "ฝ่ายสนับสนุน";

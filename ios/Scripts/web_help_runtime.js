@@ -58,7 +58,10 @@
       for(const path of shots){const img=el('img');img.src='help_screenshots/'+path;img.alt=ui('Game screenshot');img.loading='lazy';img.addEventListener('error',()=>img.remove());body.append(img);}
     }
   }
-  function refresh(){for(const [btn,topic,compact,override] of buttons){const name=topicTitle(topic,override);btn.textContent=compact?'?':name;btn.title=ui('Input help')+': '+name;btn.setAttribute('aria-label',btn.title);}}
+  const disclaimer=el('div','palmon-help-caption');
+  const support=el('a');support.href='mailto:kontakt.yutiforge@gmail.com';support.style.color='#fbbf24';
+  const notice=el('div','palmon-help-bar');notice.append(disclaimer,support);
+  function refresh(){disclaimer.textContent=ui("Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.");support.textContent=ui('Support');for(const [btn,topic,compact,override] of buttons){const name=topicTitle(topic,override);btn.textContent=compact?'?':name;btn.title=ui('Input help')+': '+name;btn.setAttribute('aria-label',btn.title);}}
   picker.addEventListener('change',()=>{lang=picker.value;try{localStorage.setItem(key,lang);}catch(_){}refresh();render();});
   dialog.addEventListener('close',()=>{if(previous)previous.focus();});
   function help(topic,compact=false,override){
@@ -76,7 +79,7 @@
   }
   const levels=el('div','palmon-help-bar');
   for(const topic of tech?['currentResearch']:building?['currentBuilding','targetBuilding']:['currentFate'])levels.append(help(topic));
-  document.querySelector('h1')?.after(levels);
+  document.querySelector('h1')?.after(notice,levels);
   const auto=document.getElementById(tech?'dev-guild-computed':'dev-computed');
   if(auto){
     const bar=el('div','palmon-help-bar');

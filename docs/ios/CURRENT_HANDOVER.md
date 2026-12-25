@@ -232,3 +232,14 @@ Marcel supplied app screenshot: Armigo Hut 31.1 → 35, displayed net 359d 5h 20
 3. In German, check that achievement names, resources and bonus terms are localized. Search a German title and its English source name; both must find the same entry. Switch to English and at least one Asian locale to confirm localized content and layout. The remaining exhaustive locale review belongs to M6.
 4. Restart offline and confirm icons load, existing progress persists, and research/building/Fate totals stay identical to Build 7 for the same values. Check resource formatting M/B remains unchanged.
 5. Approve M4.1 before beginning M5. Final official terminology and image rights validation remain release gates.
+
+## Current release-preparation status — M7, Build 20 (0.8.0)
+
+This section supersedes earlier milestone status and placeholder identifiers in this historical handover.
+
+- Build 18 user-accepted. M6.2 shipped shared seven-language contextual help for app/web; Build 19 added an original calculator app icon, privacy manifest, localized privacy summaries and macOS Release simulator preflight script.
+- Build 20: user selected permanent bundle ID com.palmontools.app and the public support address kontakt.yutiforge@gmail.com; both app configurations use the confirmed identifier. Export profiles from the previous placeholder app before updating, since a changed identifier creates a different app data container. The native app and web help use an independent noncommercial community-project disclaimer and support link.
+- User explicitly approved updating the previously blocked release documentation and publishing anonymized S9. S9 was restored with names, avatars and third-party identifiers covered; metadata stripped. It illustrates the research Sanctum in both Sanctum help topics, with a clarification in the building help. 18 images; 43 help topics; seven languages. Squad 4 and automatic/time bonus topics remain without screenshots.
+- Publisher support confirmation supplied by the user: completely non-profit, community-driven sharing within the community and use of in-game screenshots permitted; avoid wording suggesting the tool is a publisher product. No monetization, IAP, advertising or claims of affiliation. The response is not an explicit confirmation of every existing extracted asset or distribution channel; broader App Store distribution and all other asset categories require clarification before release.
+- User chose first TestFlight test only for themselves. Native Release build and archive, Apple Developer team/identifier registration, App Store Connect record, support/privacy URLs and privacy/export/age-rating declarations are still open. No build uploaded. The live web page and main remain untouched.
+- See TESTFLIGHT.md for current instructions. Run bash ios/Scripts/testflight_preflight.sh on Mac (Xcode 26+ with iOS 26+ SDK). The previous build is preserved in git; no formula, catalog data or progress format changes.

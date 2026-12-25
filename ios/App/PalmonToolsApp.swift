@@ -411,8 +411,13 @@ private struct SettingsView: View {
             Section("About") {
                 LabeledContent("App version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")
                 LabeledContent("Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—")
-                Text("Unofficial, noncommercial fan project. Not affiliated with the game publisher.")
+                Text("Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.")
                     .foregroundStyle(.secondary)
+                if let supportURL = URL(string: "mailto:kontakt.yutiforge@gmail.com") {
+                    LabeledContent {
+                        Link(destination: supportURL) { Text(verbatim: "kontakt.yutiforge@gmail.com") }
+                    } label: { Text("Support") }
+                }
             }.palmonRows()
             Section("Language") {
                 Picker("App language", selection: Binding(

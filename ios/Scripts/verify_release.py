@@ -30,7 +30,7 @@ assert png[:8] == b'\x89PNG\r\n\x1a\n'
 width, height, bits, color = struct.unpack('>IIBB', png[16:26])
 assert (width, height, bits, color) == (1024, 1024, 8, 2), 'App icon must be opaque RGB'
 assert project.count('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;') == 2
-assert project.count('CURRENT_PROJECT_VERSION = 19;') == 2
+assert project.count('CURRENT_PROJECT_VERSION = 20;') == 2
 assert project.count('MARKETING_VERSION = 0.8.0;') == 2
 assert 'path = Assets.xcassets;' in project and 'path = PrivacyInfo.xcprivacy;' in project
 phase = re.search(r'PBXResourcesBuildPhase;[^\n]*', project).group(0)
@@ -39,8 +39,8 @@ for lang in ('de','en','ja','ko','zh-Hans','zh-Hant','th'):
     strings = (app / f'Resources/{lang}.lproj/Localizable.strings').read_text()
     assert re.search(r'^"This preview does not use a game account, analytics or a backend\."\s*=\s*"[^"\n]*GitHub[^"\n]*";', strings,re.M), lang
 ids = re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);', project)
-assert len(ids)==2
+assert ids == ["com.palmontools.app", "com.palmontools.app"]
+assert "mailto:kontakt.yutiforge@gmail.com" in (app / "PalmonToolsApp.swift").read_text()
 print('PASS: original 1024px RGB app icon, privacy manifest, seven privacy descriptions, Xcode wiring and version.')
-if any('com.example.' in bundle for bundle in ids):
-    print('RELEASE GATE: permanent bundle ID and signing team still required.')
+print("PASS: confirmed permanent bundle ID and support contact. Signing team still requires selection in Xcode.")
 print('Release rights, Apple upload/processing, app privacy answers and device validation require separate review.')

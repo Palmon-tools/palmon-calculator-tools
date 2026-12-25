@@ -18,7 +18,7 @@
 "About" = "앱 정보";
 "App version" = "앱 버전";
 "Build" = "빌드";
-"Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "비공식 비상업 팬 프로젝트입니다. 게임 퍼블리셔와 관련이 없습니다.";
+"Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher." = "독립적인 비영리 커뮤니티 프로젝트입니다. 게임 퍼블리셔와 제휴하거나 후원을 받지 않습니다.";
 "Privacy" = "개인정보 보호";
 "This preview does not use a game account, analytics or a backend." = "게임 계정, 광고, 분석 도구 또는 자체 백엔드를 사용하지 않습니다. 프로필과 설정은 기기에 저장됩니다. 카탈로그 업데이트는 GitHub에서 공개 게임 데이터만 다운로드합니다. GitHub는 기술적 연결 정보를 처리할 수 있습니다. 백업은 저장 위치를 직접 선택할 때만 앱 외부로 나갑니다.";
 "Offline data ready" = "오프라인 데이터 준비 완료";
@@ -1412,7 +1412,7 @@
 "help.guildResearch" = "R4 길드 직책을 확인하세요. Polymath는 연구 속도 2%, 다른 직책 또는 직책이 없으면 0입니다.";
 "help.guildBuilding" = "R4 길드 직책을 확인하세요. Artisan은 건설 속도 2%, 다른 직책 또는 직책이 없으면 0입니다.";
 "help.sanctumResearch" = "길드의 Scholar Sacrarium(Sanctum 6레벨)과 역할을 확인하세요. 구성원 20%, Governor 21%, Guardian 22%. 효과가 없으면 0이며 중첩되지 않습니다.";
-"help.sanctumBuilding" = "길드의 Craftsman Chancel(Sanctum 6레벨)과 역할을 확인하세요. 구성원 20%, Governor 21%, Guardian 22%. 효과가 없으면 0이며 중첩되지 않습니다.";
+"help.sanctumBuilding" = "길드의 Craftsman Chancel(Sanctum 6레벨)과 역할을 확인하세요. 구성원 20%, Governor 21%, Guardian 22%. 효과가 없으면 0이며 중첩되지 않습니다. 스크린샷은 연구 Sanctum의 예시입니다.";
 "help.guildTechResearch" = "길드 기술 Brainstorm I–IV에서 실제 해금된 연구 속도 보너스를 합산하세요(완료 시 2%, 2%, 3%, 3%). 최대 10%입니다.";
 "help.guildTechBuilding" = "길드 기술 Team Building I–IV에서 실제 해금된 건설 속도 보너스를 합산하세요(완료 시 2%, 2%, 3%, 3%). 최대 10%입니다.";
 "help.lifetimePass" = "게임에서 Lifetime Pass가 활성 상태일 때만 켜세요. 연구와 건설 속도에 각각 30%가 추가됩니다.";
@@ -1458,3 +1458,5 @@
 "Midnight" = "Midnight (다크)";
 
 "Research speed" = "연구 속도";
+
+"Support" = "지원";

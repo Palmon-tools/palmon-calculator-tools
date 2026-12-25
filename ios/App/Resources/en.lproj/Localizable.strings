@@ -18,7 +18,7 @@
 "About" = "About";
 "App version" = "App version";
 "Build" = "Build";
-"Unofficial, noncommercial fan project. Not affiliated with the game publisher." = "Unofficial, noncommercial fan project. Not affiliated with the game publisher.";
+"Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher." = "Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.";
 "Privacy" = "Privacy";
 "This preview does not use a game account, analytics or a backend." = "No game account, advertising, analytics or developer backend. Profiles and settings are stored locally. Catalog updates connect to GitHub and download public game data only. GitHub may process technical connection data. Exported backups only leave the app when you choose a destination.";
 "Offline data ready" = "Offline data ready";
@@ -1412,7 +1412,7 @@
 "help.guildResearch" = "Check your R4 guild title. Polymath gives 2% research speed; other titles or no title use 0.";
 "help.guildBuilding" = "Check your R4 guild title. Artisan gives 2% building speed; other titles or no title use 0.";
 "help.sanctumResearch" = "Check your guild's Scholar Sacrarium (level 6 Sanctum) and your role: member 20%, Governor 21%, Guardian 22%. Use 0 without this buff; roles do not stack.";
-"help.sanctumBuilding" = "Check your guild’s Craftsman Chancel (level 6 Sanctum) and your role: member 20%, Governor 21%, Guardian 22%. Use 0 without this buff; roles do not stack.";
+"help.sanctumBuilding" = "Check your guild’s Craftsman Chancel (level 6 Sanctum) and your role: member 20%, Governor 21%, Guardian 22%. Use 0 without this buff; roles do not stack. The screenshot shows the research Sanctum as an example.";
 "help.guildTechResearch" = "Open Guild Techs and check Brainstorm I–IV. Add the research speed bonuses actually unlocked (2%, 2%, 3%, 3% when complete); maximum 10%. The image shows Team Building IV beside Brainstorm IV as an example.";
 "help.guildTechBuilding" = "In the guild technology tree, check Team Building I–IV. Add the building speed bonuses actually unlocked (2%, 2%, 3%, 3% when complete); maximum 10%.";
 "help.lifetimePass" = "Enable only if your Lifetime Pass is active in the game. It adds 30% to research and building speed in their respective calculators.";
@@ -1458,3 +1458,5 @@
 "Midnight" = "Midnight";
 
 "Research speed" = "Research speed";
+
+"Support" = "Support";

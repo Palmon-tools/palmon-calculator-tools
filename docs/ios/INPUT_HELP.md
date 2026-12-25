@@ -37,6 +37,6 @@ Next: help wording/screenshot refinement as requested, then M6 QA and M7 release
 
 ## M6.2 — reviewed help in iOS and web (Build 18 / 0.7.3)
 
-The approved 43 German help texts now replace the first pass. English and the existing five Asian language versions retain their coverage and include updated screenshot-derived guidance for aid, Limudroid, Field Lab and Palmon time. The shared manifest references 17 cropped supplied screenshots; Sanctum (S9 pending separate approval), Squad 4 and automatic bonuses have no image. Screenshots are English-language examples, and other game terminology still requires native review.
+The approved 43 German help texts now replace the first pass. English and the existing five Asian language versions retain their coverage and include updated screenshot-derived guidance for aid, Limudroid, Field Lab and Palmon time. The shared manifest references 18 cropped supplied screenshots; Squad 4 and automatic bonuses have no image. Screenshots are English-language examples, and other game terminology still requires native review.
 
 All three web pages load the same help data, seven help locales and screenshot files. Help buttons beside input fields, level guidance and automatic bonus explanations open a dismissible dialog; existing technical notes are collapsible. Web help may be selected independently of the calculator's English UI. No input, profile, formula, data or resource changes. The fixture pin ignores only the exact additional script tag; the original calculator output must otherwise remain byte-identical.

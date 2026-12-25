@@ -33,8 +33,8 @@ assert all(re.search(r"\." + topic + r"\b", app) for topic in topics), "Unused h
 folder = root / "help_screenshots"
 mapping = json.loads((folder / "topics.json").read_text())
 assert set(mapping) <= topics
-assert set(topics)-set(mapping) == {"sanctumResearch", "sanctumBuilding", "squad4", "developmentResearchCost", "developmentResearchSpeed", "guildDuel", "adeptAcademic", "developmentBuildingCost", "developmentBuildingSpeed", "masterMason", "totalSpeed", "flatTime"}
-expected_images = {f"S{i}.jpg" for i in range(1,18) if i not in (9,15)} | {"S4-2.jpg","S5-2.jpg"}
+assert set(topics)-set(mapping) == {"squad4", "developmentResearchCost", "developmentResearchSpeed", "guildDuel", "adeptAcademic", "developmentBuildingCost", "developmentBuildingSpeed", "masterMason", "totalSpeed", "flatTime"}
+expected_images = {f"S{i}.jpg" for i in range(1,18) if i != 15} | {"S4-2.jpg","S5-2.jpg"}
 assert {name for names in mapping.values() for name in names} == expected_images
 assert {p.name for p in folder.glob("*.jpg")} == expected_images
 for name in expected_images:
