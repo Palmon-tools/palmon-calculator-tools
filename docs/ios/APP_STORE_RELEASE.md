@@ -99,3 +99,5 @@ Apple references:
 - https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/
 - https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
 - https://www.gesetze-im-internet.de/ddg/__5.html
+
+Build 22 preflight status: first Mac run reported 264 building parity assertions due to impossible synthetic dropdown values. Corrected test fixtures and validation only; rerun required. Do not archive or upload until the full preflight succeeds.

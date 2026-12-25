@@ -35,6 +35,8 @@ final class BuildingCalculatorTests:XCTestCase {
         XCTAssertEqual(set.sourceBlob,"f3f1b53332e9d73156a44fa46fc290582d7e0a4a")
         XCTAssertEqual(set.cases.count,9)
         for f in set.cases {
+            // Fail explicitly for any fixture that native normalization would change.
+            XCTAssertEqual(f.modifiers, f.modifiers.normalized(), "Invalid web fixture input: \(f.name)")
             let result=try calc.evaluate(.init(levels:f.levels,targets:f.targets,modifiers:f.modifiers),technologyLevels:f.tech)
             XCTAssertEqual(result.instances.count,65,f.name)
             XCTAssertEqual(Set(result.instances.keys),Set(f.instances.keys),f.name)
