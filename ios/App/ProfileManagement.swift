@@ -38,7 +38,7 @@ final class ProfileManager: ObservableObject {
         if recovered { updateStatus = "Recovered offline catalog" }
         do {
             guard let store else { throw CocoaError(.fileNoSuchFile) }
-            let state = try store.loadOrMigrate(defaultName: NSLocalizedString("Default profile", comment: "Initial profile name"), catalog: catalog)
+            let state = try store.loadOrMigrate(defaultName: AppText.string("Default profile"), catalog: catalog)
             library = state
             rebuildSession()
         } catch { errorMessage = error.localizedDescription }

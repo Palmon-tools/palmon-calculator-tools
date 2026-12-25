@@ -166,10 +166,12 @@ private struct FateDetailView:View {
             }
             if let error=model.errorMessage {Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled)}
             Section {
-                Picker("Current stage",selection:Binding(get:{st},set:{model.setStage(fate,$0)})) {
-                    Text("Not activated").tag(0)
-                    ForEach(1...6,id:\.self) { Text(verbatim:stageLabel($0)).tag($0) }
-                }.disabled(model.storageBlocked)
+                InputHelpRow("Current stage", topic: .currentFate) {
+                    Picker("Current stage",selection:Binding(get:{st},set:{model.setStage(fate,$0)})) {
+                        Text("Not activated").tag(0)
+                        ForEach(1...6,id:\.self) { Text(verbatim:stageLabel($0)).tag($0) }
+                    }.disabled(model.storageBlocked)
+                }
                 if st==0 {Text("Activation at stage I is free once all required Palmon and conditions are met.").font(.caption).foregroundStyle(.secondary)}
             }
             Section("Required Palmon") {

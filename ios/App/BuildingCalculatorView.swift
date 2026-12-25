@@ -122,12 +122,12 @@ struct BuildingCalculatorView: View {
                     Text("Building work time, not an estimated completion date.").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("Automatic bonuses") {
-                    LabeledContent("Development resource reduction",value:s.factors.developmentResourcePct.formatted()+"%")
-                    LabeledContent("Development building speed",value:s.factors.developmentSpeedPct.formatted()+"%")
-                    LabeledContent("Master Mason (min)",value:s.factors.masterMasonMinutes.formatted())
-                    LabeledContent("Building speed",value:s.factors.speedBonusPct.formatted()+"%")
-                    LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: s.factors.flatSeconds) }
-                    LabeledContent("Additional desert building speed",value:model.progress.modifiers.desertGeneral.formatted()+"%")
+                    InputHelpRow("Development resource reduction", topic: .developmentBuildingCost) { LabeledContent("Development resource reduction",value:s.factors.developmentResourcePct.formatted()+"%") }
+                    InputHelpRow("Development building speed", topic: .developmentBuildingSpeed) { LabeledContent("Development building speed",value:s.factors.developmentSpeedPct.formatted()+"%") }
+                    InputHelpRow("Master Mason (min)", topic: .masterMason) { LabeledContent("Master Mason (min)",value:s.factors.masterMasonMinutes.formatted()) }
+                    InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:s.factors.speedBonusPct.formatted()+"%") }
+                    InputHelpRow("Flat time reduction per level", topic: .flatTime) { LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: s.factors.flatSeconds) } }
+                    InputHelpRow("Additional desert building speed", topic: .desertGeneral) { LabeledContent("Additional desert building speed",value:model.progress.modifiers.desertGeneral.formatted()+"%") }
                     Button("Building modifiers",systemImage:"slider.horizontal.3") { modifiers=true }.disabled(model.storageBlocked)
                 }
             }
@@ -195,9 +195,11 @@ private struct BuildingDetailView:View {
     @ObservedObject var model:BuildingViewModel
     let item:BuildingInstance
     private func picker(_ label:LocalizedStringKey,target:Bool)->some View {
-        Picker(label,selection:Binding(get:{target ? model.target(item) : model.current(item)},set:{model.set(item,level:$0,target:target)})) {
-            ForEach(model.calculator.sequence(item),id:\.self) { value in Text(verbatim:decimalText(value)).tag(value) }
-        }.disabled(model.storageBlocked)
+        InputHelpRow(label, topic: target ? .targetBuilding : .currentBuilding) {
+            Picker(label,selection:Binding(get:{target ? model.target(item) : model.current(item)},set:{model.set(item,level:$0,target:target)})) {
+                ForEach(model.calculator.sequence(item),id:\.self) { value in Text(verbatim:decimalText(value)).tag(value) }
+            }.disabled(model.storageBlocked)
+        }
     }
     var body:some View {
         List {
@@ -209,7 +211,7 @@ private struct BuildingDetailView:View {
             if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
             if let s=model.snapshot, let totals=s.instances[item.id] {
                 Section("Remaining total") {
-                    LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted()+"%")
+                    InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted()+"%") }
                     BuildingTotalsView(totals:totals)
                 }
                 Section("Level details") {
@@ -257,10 +259,18 @@ private struct BuildingTotalsView:View {
 private struct BuildingModifiersView:View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject var model:BuildingViewModel
-    @State private var draft=BuildingModifiers()
-    private func picker(_ label:LocalizedStringKey,_ key:WritableKeyPath<BuildingModifiers,Double>,_ values:[Double],unit:String="%",names:[Double:String]=[:])->some View {
-        Picker(label,selection:Binding(get:{draft[keyPath:key]},set:{draft[keyPath:key]=$0})) {
-            ForEach(values,id:\.self) { v in Text(verbatim:(names[v].map { $0 + " · " } ?? "") + v.formatted()+unit).tag(v) }
+    @State private var draft: BuildingModifiers
+    init(model: BuildingViewModel) {
+        self.model = model
+        _draft = State(initialValue: model.progress.modifiers)
+    }
+    private func picker(_ label:LocalizedStringKey,topic:InputHelpTopic,_ key:WritableKeyPath<BuildingModifiers,Double>,_ values:[Double],unit:String="%",names:[Double:String]=[:])->some View {
+        InputHelpRow(label, topic: topic) {
+            Picker(label,selection:Binding(get:{draft[keyPath:key]},set:{draft[keyPath:key]=$0})) {
+                ForEach(values,id:\.self) { v in
+                    Text(verbatim:(names[v].map { AppText.string($0) + " · " } ?? "") + v.formatted()+unit).tag(v)
+                }
+            }
         }
     }
     private var five:[Double] { (0...5).map(Double.init) }
@@ -268,37 +278,39 @@ private struct BuildingModifiersView:View {
         NavigationStack {
             Form {
                 Section("Building speed") {
-                    picker("Title",\.title,[0,15,20,25,30,40,50,60],names:[15:"Consort (S3 defence lost)",20:"Consort / Scientist (S3 defence lost)",25:"Scientist / Consort (cross-server win)",30:"Scientist (cross-server win)",40:"Architect (S3 defence lost)",50:"Architect",60:"Architect / Warden (cross-server win)"])
-                    picker("Construction aid",\.constructionAid,[0,10,20])
-                    picker("VIP level",\.vip,[0,5,10,20,30,50],names:[5:"VIP 3–4",10:"VIP 5",20:"VIP 6–7",30:"VIP 8",50:"VIP 9+"])
-                    Toggle("Lifetime pass (+30%)",isOn:$draft.lifetimePass)
-                    Toggle("Monthly pass (+10%)",isOn:$draft.monthlyPass)
-                    picker("Guild official",\.guildOfficialPct,[0,2])
-                    picker("Sanctum buff",\.sanctumPct,[0,20,21,22])
-                    picker("Guild technology",\.allianceTechPct,(0...10).map(Double.init))
+                    picker("Title",topic:.title,\.title,[0,15,20,25,30,40,50,60],names:[15:AppText.title("Consort",condition:"S3 defence lost"),20:AppText.title("Consort")+" / "+AppText.title("Scientist",condition:"S3 defence lost"),25:AppText.title("Scientist")+" / "+AppText.title("Consort",condition:"Cross-server win"),30:AppText.title("Scientist",condition:"Cross-server win"),40:AppText.title("Architect",condition:"S3 defence lost"),50:AppText.title("Architect"),60:AppText.title("Architect / Warden",condition:"Cross-server win")])
+                    picker("Construction aid",topic:.aid,\.constructionAid,[0,10,20])
+                    picker("VIP level",topic:.vip,\.vip,[0,5,10,20,30,50],names:[5:"VIP 3–4",10:"VIP 5",20:"VIP 6–7",30:"VIP 8",50:"VIP 9+"])
+                    InputHelpRow("Lifetime pass (+30%)", topic: .lifetimePass) { Toggle("Lifetime pass (+30%)",isOn:$draft.lifetimePass) }
+                    InputHelpRow("Monthly pass (+10%)", topic: .monthlyPass) { Toggle("Monthly pass (+10%)",isOn:$draft.monthlyPass) }
+                    picker("Guild official",topic:.guildBuilding,\.guildOfficialPct,[0,2])
+                    picker("Sanctum buff",topic:.sanctumBuilding,\.sanctumPct,[0,20,21,22])
+                    picker("Guild technology",topic:.guildTechBuilding,\.allianceTechPct,(0...10).map(Double.init))
                 }
                 Section("Resource and time reductions") {
-                    picker("Cost Cutter",\.builderClassPct,five)
-                    picker("Master Builder",\.masterBuilderPct,five.map{$0*5})
-                    picker("Builder's Passion",\.builderPassionMin,five.map{$0*36},unit:" min")
-                    LabeledContent("Palmon time bonus (min)") {
-                        TextField("0",value:$draft.palmonBuildMin,format:.number.precision(.fractionLength(0...4))).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                    picker("Cost Cutter",topic:.costCutter,\.builderClassPct,five)
+                    picker("Master Builder",topic:.masterBuilder,\.masterBuilderPct,five.map{$0*5})
+                    picker("Builder's Passion",topic:.buildersPassion,\.builderPassionMin,five.map{$0*36},unit:" min")
+                    InputHelpRow("Palmon time bonus (min)", topic: .palmonBuilding) {
+                        LabeledContent("Palmon time bonus (min)") {
+                            TextField("0",value:$draft.palmonBuildMin,format:.number.precision(.fractionLength(0...4)).locale(.current)).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                        }
                     }
                     Text("Do not include the automatic Master Mason bonus in Palmon time.").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("Desert technology") {
-                    picker("Advanced Engineering I",\.desertAdvEng,five)
-                    picker("Advanced Engineering II",\.desertAdvEng2,five)
-                    picker("Advanced Engineering III",\.desertAdvEng3,five)
-                    picker("Building Expansion I",\.desertExpansion,five)
-                    picker("Building Expansion II",\.desertExpansion2,five)
-                    picker("Building Expansion III",\.desertExpansion3,five)
-                    picker("Sandcraft",\.desertSandcraft,five)
-                    picker("Prospect Tech",\.desertProspect,five)
-                    picker("Oracle Craftsmanship",\.desertOracle,five)
-                    picker("Colossus Build",\.desertColossus,five)
-                    picker("Barracks Fort",\.desertBarracks,five)
-                    picker("Build Calculus",\.desertCalculus,five.map{$0*0.5})
+                    picker("Advanced Engineering I",topic:.desertGeneral,\.desertAdvEng,five)
+                    picker("Advanced Engineering II",topic:.desertGeneral,\.desertAdvEng2,five)
+                    picker("Advanced Engineering III",topic:.desertGeneral,\.desertAdvEng3,five)
+                    picker("Building Expansion I",topic:.desertGeneral,\.desertExpansion,five)
+                    picker("Building Expansion II",topic:.desertGeneral,\.desertExpansion2,five)
+                    picker("Building Expansion III",topic:.desertGeneral,\.desertExpansion3,five)
+                    picker("Sandcraft",topic:.sandcraft,\.desertSandcraft,five)
+                    picker("Prospect Tech",topic:.prospect,\.desertProspect,five)
+                    picker("Oracle Craftsmanship",topic:.oracle,\.desertOracle,five)
+                    picker("Colossus Build",topic:.colossus,\.desertColossus,five)
+                    picker("Barracks Fort",topic:.barracks,\.desertBarracks,five)
+                    picker("Build Calculus",topic:.buildCalculus,\.desertCalculus,five.map{$0*0.5})
                 }
                 if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
             }.navigationTitle("Building modifiers")
@@ -306,7 +318,6 @@ private struct BuildingModifiersView:View {
                     ToolbarItem(placement:.cancellationAction) { Button("Cancel") { dismiss() } }
                     ToolbarItem(placement:.confirmationAction) { Button("Save") { if model.setModifiers(draft) { dismiss() } } }
                 }
-                .onAppear { draft=model.progress.modifiers }
         }
     }
 }

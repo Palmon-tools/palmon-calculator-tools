@@ -1,12 +1,36 @@
 import SwiftUI
 import UIKit
+import PalmonCore
+
+/// Explicit app language for non-SwiftUI strings (game catalog names and search).
+/// The system option preserves iOS's normal bundle localization.
+enum AppText {
+    static var language: AppLanguage {
+        AppLanguage.resolve(UserDefaults.standard.string(forKey: AppLanguage.preferenceKey))
+    }
+    static var bundle: Bundle {
+        let choice = language
+        guard choice != .system,
+              let path = Bundle.main.path(forResource: choice.rawValue, ofType: "lproj"),
+              let selected = Bundle(path: path) else { return .main }
+        return selected
+    }
+    static func string(_ key: String, fallback: String? = nil) -> String {
+        bundle.localizedString(forKey: key, value: fallback ?? key, table: nil)
+    }
+    /// Keep source title names discoverable; localize the event qualification separately.
+    static func title(_ names: String, condition: String? = nil) -> String {
+        let translated = names.components(separatedBy: " / ").map { GameText.name($0) }.joined(separator: " / ")
+        return condition.map { translated + " (" + string($0) + ")" } ?? translated
+    }
+}
 
 // Presentation only: canonical source names and all calculation/persistence IDs remain unchanged.
 enum GameText {
     static func name(_ source: String, key: String? = nil) -> String {
-        let fallback = NSLocalizedString("game." + source, tableName: nil, bundle: .main, value: source, comment: "Catalog display name")
+        let fallback = AppText.string("game." + source, fallback: source)
         guard let key else { return fallback }
-        return NSLocalizedString("game.id." + key, tableName: nil, bundle: .main, value: fallback, comment: "Game-provided identifier")
+        return AppText.string("game.id." + key, fallback: fallback)
     }
 
     static func matches(_ source: String, _ query: String, key: String? = nil) -> Bool {
@@ -52,6 +76,90 @@ struct CatalogHeading: View {
                     Text(verbatim: name).font(.caption).foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+}
+
+/// A separate information button leaves the original field behavior and bindings intact.
+struct InputHelpRow<Content: View>: View {
+    let title: LocalizedStringKey
+    let topic: InputHelpTopic
+    let content: Content
+    @State private var showing = false
+    init(_ title: LocalizedStringKey, topic: InputHelpTopic, @ViewBuilder content: () -> Content) {
+        self.title = title; self.topic = topic; self.content = content()
+    }
+    var body: some View {
+        HStack(spacing: 8) {
+            content.frame(maxWidth: .infinity, alignment: .leading)
+            Button { showing = true } label: {
+                Image(systemName: "info.circle")
+                    .font(.body)
+                    .foregroundStyle(Color.teal)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("Input help"))
+            .accessibilityHint(Text(title))
+        }
+        .sheet(isPresented: $showing) {
+            InputHelpSheet(title: title, topic: topic)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+    }
+}
+
+private struct InputHelpSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let title: LocalizedStringKey
+    let topic: InputHelpTopic
+
+    private var screenshots: [UIImage] {
+        let choice = AppText.language
+        let code = choice == .system ? (Bundle.main.preferredLocalizations.first ?? "en") : choice.rawValue
+        return (1...3).compactMap { index in
+            let variants = ["\(topic.rawValue)-\(code)-\(index)", "\(topic.rawValue)-\(index)"]
+            for name in variants {
+                if let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "help_screenshots"),
+                   let image = UIImage(contentsOfFile: url.path) { return image }
+            }
+            return nil
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(title).font(.title2.bold())
+                    Text(LocalizedStringKey(topic.localizationKey))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .textSelection(.enabled)
+                    let examples = screenshots
+                    if !examples.isEmpty {
+                        Text("Game screenshot").font(.headline)
+                        Text("Screenshot language may differ from the app.").font(.caption).foregroundStyle(.secondary)
+                        ForEach(Array(examples.enumerated()), id: \.offset) { _, image in
+                            Image(uiImage: image)
+                                .resizable().scaledToFit()
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .accessibilityLabel(Text("Game screenshot"))
+                        }
+                    }
+                    if topic != .currentResearch && topic != .currentBuilding && topic != .targetBuilding && topic != .currentFate {
+                        Text("Help is based on the web calculator. Exact game menu paths may vary.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .padding()
+                .frame(maxWidth: 620, alignment: .leading)
+                .frame(maxWidth: .infinity)
+            }
+            .navigationTitle("Input help")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
     }
 }

@@ -16,13 +16,15 @@ private enum AppTab: Hashable {
 }
 
 struct RootView: View {
+    @AppStorage(AppLanguage.preferenceKey) private var languagePreference = AppLanguage.system.rawValue
+    @Environment(\.locale) private var systemLocale
     @State private var manager: ProfileManager?
     @State private var loadError: String?
 
     var body: some View {
         Group {
             if let manager {
-                ProfileTabs(manager: manager)
+                ProfileTabs(manager: manager, languagePreference: $languagePreference)
             } else if let loadError {
                 ContentUnavailableView {
                     Label("Catalog could not be loaded", systemImage: "exclamationmark.triangle")
@@ -31,6 +33,7 @@ struct RootView: View {
                 ProgressView("Loading offline data…")
             }
         }
+        .environment(\.locale, AppLanguage.resolve(languagePreference).locale(system: systemLocale))
         .task {
             guard manager == nil, loadError == nil else { return }
             guard let resources = Bundle.main.resourceURL else { loadError = "App resources unavailable"; return }
@@ -51,6 +54,7 @@ struct RootView: View {
 
 private struct ProfileTabs: View {
     @ObservedObject var manager: ProfileManager
+    @Binding var languagePreference: String
     @State private var selection: AppTab = .home
 
     var body: some View {
@@ -77,9 +81,10 @@ private struct ProfileTabs: View {
 
             NavigationStack { ProfilesView(manager: manager) }
                 .tabItem { Label("Profiles", systemImage: "person.crop.circle") }.tag(AppTab.profiles)
-            NavigationStack { SettingsView(manager: manager) }
+            NavigationStack { SettingsView(manager: manager, languagePreference: $languagePreference) }
                 .tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
         }
+        .id(languagePreference)
         .onAppear { if manager.session == nil { selection = .profiles } }
     }
 }
@@ -363,6 +368,7 @@ private struct ToolDetailView: View {
 
 private struct SettingsView: View {
     @ObservedObject var manager: ProfileManager
+    @Binding var languagePreference: String
     @State private var confirmRollback = false
     var body: some View {
         List {
@@ -371,6 +377,19 @@ private struct SettingsView: View {
                 LabeledContent("Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—")
                 Text("Unofficial, noncommercial fan project. Not affiliated with the game publisher.")
                     .foregroundStyle(.secondary)
+            }
+            Section("Language") {
+                Picker("App language", selection: Binding(
+                    get: { AppLanguage.resolve(languagePreference).rawValue },
+                    set: { languagePreference = $0 }
+                )) {
+                    ForEach(AppLanguage.allCases, id: \.rawValue) { language in
+                        if language == .system { Text("System language").tag(language.rawValue) }
+                        else { Text(verbatim: language.nativeName).tag(language.rawValue) }
+                    }
+                }
+                Text("Language changes immediately for all profiles. Number formatting follows your device region.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
             Section("Catalog updates") {
                 LabeledContent("Catalog release", value: String(manager.updateState.current.manifest.release))

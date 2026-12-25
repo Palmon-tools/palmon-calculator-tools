@@ -151,7 +151,7 @@ struct TechnologyCalculatorView: View {
                         }
                     }
                     .disabled(model.storageBlocked)
-                    LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: snapshot.factors.flatSeconds) }
+                    InputHelpRow("Flat time reduction per level", topic: .flatTime) { LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: snapshot.factors.flatSeconds) } }
                 }
             }
             Section {
@@ -248,10 +248,12 @@ private struct TechnologyTreeView: View {
             }
             if tree.label == "Squad 4" {
                 Section {
-                    Toggle("Include Squad 4 in totals", isOn: Binding(
-                        get: { model.progress.modifiers.squad4Active },
-                        set: { value in var m = model.progress.modifiers; m.squad4Active = value; model.setModifiers(m) }
-                    )).disabled(model.storageBlocked)
+                    InputHelpRow("Include Squad 4 in totals", topic: .squad4) {
+                        Toggle("Include Squad 4 in totals", isOn: Binding(
+                            get: { model.progress.modifiers.squad4Active },
+                            set: { value in var m = model.progress.modifiers; m.squad4Active = value; model.setModifiers(m) }
+                        )).disabled(model.storageBlocked)
+                    }
                 }
             }
             Section { Toggle("Hide completed technologies", isOn: $hideMaxed) }
@@ -338,15 +340,17 @@ private struct TechnologyDetailView: View {
             CatalogHeading(name: tech.displayName, key: tech.nameKey, folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask")
             if let error = model.errorMessage { Text(error).font(.footnote).foregroundStyle(.orange) }
             Section {
-                Picker("Current level", selection: Binding(
-                    get: { model.level(tech) },
-                    set: { model.setLevel(tech, $0) }
-                )) {
-                    ForEach(0...tech.maxLevel, id: \.self) { value in
-                        Text(verbatim: String(value)).tag(value)
+                InputHelpRow("Current level", topic: .currentResearch) {
+                    Picker("Current level", selection: Binding(
+                        get: { model.level(tech) },
+                        set: { model.setLevel(tech, $0) }
+                    )) {
+                        ForEach(0...tech.maxLevel, id: \.self) { value in
+                            Text(verbatim: String(value)).tag(value)
+                        }
                     }
+                    .disabled(model.storageBlocked)
                 }
-                .disabled(model.storageBlocked)
             }
             if let totals = model.snapshot?.technologies[tech.id] {
                 Section("Remaining total") { TechnologyTotalsView(totals: totals) }
@@ -448,37 +452,39 @@ private struct TechnologyModifiersView: View {
             Form {
                 if let error = model.errorMessage { Text(error).foregroundStyle(.orange).font(.footnote) }
                 Section("Research bonuses") {
-                    choice("Title", selection: $draft.title, options: [(0,"—"),(60,"Scientist / Warden +60%"),(50,"Scientist +50%"),(40,"Scientist +40%"),(30,"Architect +30%"),(25,"Architect / Consort +25%"),(20,"Consort / Architect +20%"),(15,"Consort +15%")])
-                    choice("Desert official", selection: $draft.desertOfficialPct, options: [(0,"—"),(40,"Sage of Oasis +40%")])
-                    percentage("Research aid", selection: $draft.researchAid, values: [0,10,20])
-                    choice("VIP level", selection: $draft.vip, options: [(0,"—"),(5,"VIP 7 · +5%"),(10,"VIP 10 · +10%"),(15,"VIP 11 · +15%"),(20,"VIP 12 · +20%")])
-                    choice("Guild official", selection: $draft.guildOfficialPct, options: [(0,"—"),(2,"Polymath +2%")])
-                    choice("Sanctum buff", selection: $draft.sanctumPct, options: [(0,"—"),(20,"+20%"),(21,"+21%"),(22,"+22%")])
-                    percentage("Guild technology", selection: $draft.allianceTechPct, values: Array(0...10).map(Double.init))
-                    Toggle("Lifetime pass (+30%)", isOn: $draft.lifetimePass)
-                    numeric("Limudroid research speed (%)", value: $draft.limudroidPct)
+                    choice("Title", topic: .title, selection: $draft.title, options: [(0,"—"),(60,AppText.title("Scientist / Warden",condition:"Cross-server win")+" +60%"),(50,AppText.title("Scientist")+" +50%"),(40,AppText.title("Scientist",condition:"S3 defence lost")+" +40%"),(30,AppText.title("Architect",condition:"Cross-server win")+" +30%"),(25,AppText.title("Architect")+" / "+AppText.title("Consort",condition:"Cross-server win")+" +25%"),(20,AppText.title("Consort")+" / "+AppText.title("Architect",condition:"S3 defence lost")+" +20%"),(15,AppText.title("Consort",condition:"S3 defence lost")+" +15%")])
+                    choice("Desert official", topic: .desertOfficial, selection: $draft.desertOfficialPct, options: [(0,"—"),(40,GameText.name("Sage of Oasis")+" +40%")])
+                    percentage("Research aid", topic: .aid, selection: $draft.researchAid, values: [0,10,20])
+                    choice("VIP level", topic: .vip, selection: $draft.vip, options: [(0,"—"),(5,"VIP 7 · +5%"),(10,"VIP 10 · +10%"),(15,"VIP 11 · +15%"),(20,"VIP 12 · +20%")])
+                    choice("Guild official", topic: .guildResearch, selection: $draft.guildOfficialPct, options: [(0,"—"),(2,GameText.name("Polymath")+" +2%")])
+                    choice("Sanctum buff", topic: .sanctumResearch, selection: $draft.sanctumPct, options: [(0,"—"),(20,"+20%"),(21,"+21%"),(22,"+22%")])
+                    percentage("Guild technology", topic: .guildTechResearch, selection: $draft.allianceTechPct, values: Array(0...10).map(Double.init))
+                    InputHelpRow("Lifetime pass (+30%)", topic: .lifetimePass) { Toggle("Lifetime pass (+30%)", isOn: $draft.lifetimePass) }
+                    numeric("Limudroid research speed (%)", topic: .limudroidSpeed, value: $draft.limudroidPct)
                 }
                 Section("Research queue") {
-                    Picker("Research queue", selection: $draft.researchQueue) {
-                        Text("Queue 1").tag(1)
-                        Text("Queue 2").tag(2)
+                    InputHelpRow("Research queue", topic: .queue) {
+                        Picker("Research queue", selection: $draft.researchQueue) {
+                            Text("Queue 1").tag(1)
+                            Text("Queue 2").tag(2)
+                        }
                     }
-                    numeric("Field Lab 1 speed (%)", value: $draft.fieldlabSpeedPct1)
-                    numeric("Field Lab 2 speed (%)", value: $draft.fieldlabSpeedPct2)
+                    numeric("Field Lab 1 speed (%)", topic: .fieldLab, value: $draft.fieldlabSpeedPct1)
+                    numeric("Field Lab 2 speed (%)", topic: .fieldLab, value: $draft.fieldlabSpeedPct2)
                 }
                 Section("Resource and time reductions") {
-                    percentage("Thrifty Science (%)", selection: $draft.builderClassPct, values: Array(0...5).map(Double.init))
-                    choice("Scholarly Passion", selection: $draft.scholarlyPassionMin, options: [0,36,72,108,144,180].map { (Double($0), timeText(Double($0) * 60)) })
-                    numeric("Palmon time bonus (min)", value: $draft.limudroidMinuteBonus)
+                    percentage("Thrifty Science (%)", topic: .thriftyScience, selection: $draft.builderClassPct, values: Array(0...5).map(Double.init))
+                    choice("Scholarly Passion", topic: .scholarlyPassion, selection: $draft.scholarlyPassionMin, options: [0,36,72,108,144,180].map { (Double($0), timeText(Double($0) * 60)) })
+                    numeric("Palmon time bonus (min)", topic: .palmonResearch, value: $draft.limudroidMinuteBonus)
                     Text("Do not include the automatic Adept Academic bonus in Palmon time.").font(.footnote).foregroundStyle(.secondary)
                 }
-                Section { Toggle("Include Squad 4 in totals", isOn: $draft.squad4Active) }
+                Section { InputHelpRow("Include Squad 4 in totals", topic: .squad4) { Toggle("Include Squad 4 in totals", isOn: $draft.squad4Active) } }
                 if let factors = model.snapshot?.factors {
                     Section("Automatic bonuses") {
-                        LabeledContent("Development resource reduction", value: "\(factors.developmentResourcePct.formatted())%")
-                        LabeledContent("Development research speed", value: "\(factors.developmentSpeedPct.formatted())%")
-                        LabeledContent("Guild Duel research speed", value: "\(factors.guildDuelSpeedPct.formatted())%")
-                        LabeledContent("Adept Academic", value: timeText(factors.adeptAcademicMinutes * 60))
+                        InputHelpRow("Development resource reduction", topic: .developmentResearchCost) { LabeledContent("Development resource reduction", value: "\(factors.developmentResourcePct.formatted())%") }
+                        InputHelpRow("Development research speed", topic: .developmentResearchSpeed) { LabeledContent("Development research speed", value: "\(factors.developmentSpeedPct.formatted())%") }
+                        InputHelpRow("Guild Duel research speed", topic: .guildDuel) { LabeledContent("Guild Duel research speed", value: "\(factors.guildDuelSpeedPct.formatted())%") }
+                        InputHelpRow("Adept Academic", topic: .adeptAcademic) { LabeledContent("Adept Academic", value: timeText(factors.adeptAcademicMinutes * 60)) }
                     }
                 }
             }
@@ -492,18 +498,24 @@ private struct TechnologyModifiersView: View {
         }
     }
 
-    private func choice(_ title: LocalizedStringKey, selection: Binding<Double>, options: [(Double, String)]) -> some View {
-        Picker(title, selection: selection) {
-            ForEach(options.indices, id: \.self) { index in
-                Text(verbatim: options[index].1).tag(options[index].0)
+    private func choice(_ title: LocalizedStringKey, topic: InputHelpTopic, selection: Binding<Double>, options: [(Double, String)]) -> some View {
+        InputHelpRow(title, topic: topic) {
+            Picker(title, selection: selection) {
+                ForEach(options.indices, id: \.self) { index in
+                    Text(verbatim: AppText.string(options[index].1)).tag(options[index].0)
+                }
             }
         }
     }
-    private func percentage(_ title: LocalizedStringKey, selection: Binding<Double>, values: [Double]) -> some View {
-        choice(title, selection: selection, options: values.map { ($0, "\($0.formatted())%") })
+    private func percentage(_ title: LocalizedStringKey, topic: InputHelpTopic, selection: Binding<Double>, values: [Double]) -> some View {
+        choice(title, topic: topic, selection: selection, options: values.map { ($0, "\($0.formatted())%") })
     }
-    private func numeric(_ title: LocalizedStringKey, value: Binding<Double>) -> some View {
-        TextField(title, value: value, format: .number.precision(.fractionLength(0...2)))
-            .keyboardType(.decimalPad)
+    private func numeric(_ title: LocalizedStringKey, topic: InputHelpTopic, value: Binding<Double>) -> some View {
+        InputHelpRow(title, topic: topic) {
+            LabeledContent(title) {
+                TextField("0", value: value, format: .number.precision(.fractionLength(0...2)).locale(.current))
+                    .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+            }
+        }
     }
 }
