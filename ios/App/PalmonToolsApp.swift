@@ -17,11 +17,13 @@ private enum AppTab: Hashable {
 
 struct RootView: View {
     @State private var selection: AppTab = .home
+    @State private var catalog: PalmonCatalog?
+    @State private var loadError: String?
 
     var body: some View {
         TabView(selection: $selection) {
             NavigationStack {
-                HomeView()
+                HomeView(summary: catalog?.summary, loadError: loadError)
             }
             .tabItem { Label("Home", systemImage: "house") }
             .tag(AppTab.home)
@@ -43,6 +45,20 @@ struct RootView: View {
             }
             .tabItem { Label("Settings", systemImage: "gearshape") }
             .tag(AppTab.settings)
+        }
+        .task {
+            guard catalog == nil, loadError == nil else { return }
+            guard let resources = Bundle.main.resourceURL else {
+                loadError = "App resources unavailable"
+                return
+            }
+            do {
+                catalog = try await Task.detached(priority: .userInitiated) {
+                    try CatalogLoader.load(directory: resources)
+                }.value
+            } catch {
+                loadError = error.localizedDescription
+            }
         }
     }
 }
@@ -82,6 +98,9 @@ private extension CalculatorTool {
 }
 
 private struct HomeView: View {
+    let summary: CatalogSummary?
+    let loadError: String?
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -91,6 +110,7 @@ private struct HomeView: View {
                     Text("Development preview — calculations are not yet available.")
                         .foregroundStyle(.secondary)
                 }
+                CatalogStatusView(summary: summary, loadError: loadError)
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(CalculatorTool.allCases) { tool in
                         NavigationLink(value: tool) {
@@ -112,6 +132,41 @@ private struct HomeView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Palmon Tools")
         .navigationDestination(for: CalculatorTool.self) { ToolDetailView(tool: $0) }
+    }
+}
+
+private struct CatalogStatusView: View {
+    let summary: CatalogSummary?
+    let loadError: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let summary {
+                Label("Offline data ready", systemImage: "checkmark.circle.fill")
+                    .font(.headline)
+                    .foregroundStyle(.teal)
+                VStack(alignment: .leading, spacing: 8) {
+                    LabeledContent("Technologies", value: summary.technologyCount.formatted())
+                    LabeledContent("Building types", value: summary.buildingTypeCount.formatted())
+                    LabeledContent("Achievements", value: summary.fateCount.formatted())
+                    if let version = summary.technologyVersion {
+                        LabeledContent("Technology data version", value: version)
+                    }
+                }
+                .font(.subheadline)
+            } else if let loadError {
+                Label("Catalog could not be loaded", systemImage: "exclamationmark.triangle")
+                    .font(.headline)
+                    .foregroundStyle(.orange)
+                Text(loadError).font(.footnote).foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            } else {
+                ProgressView("Loading offline data…")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
     }
 }
 

@@ -1,15 +1,15 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M0 complete; M1 next · **App:** 0.1.0 (build 2)
+**Date:** 2026-12-25 · **Milestone:** M1 implementation prepared; native acceptance pending · **App:** 0.2.0 (build 3)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
-**Intended branch:** `feature/ios-m0-foundation`
-**Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate branch. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
+**Branch:** `feature/ios-m1-data` (based on accepted M0 branch; main untouched)
+**Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate M0 branch. M1 uses a milestone branch based on that accepted commit. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
 
 ## Product decisions
 
-Approved by Marcel: same repository (separate ios directory and branch); app display name **Palmon Tools**, allowing future tools; proposed native architecture, iOS 17+, adaptive iPhone/iPad, multilingual UI (English and German baseline, additional languages requested; target list to confirm), local Codable persistence, GitHub dataset distribution with validated offline fallback, no backend and no monetization. Final bundle ID, signing team, public support contact and distribution rights are open. Placeholder bundle ID is **com.example.palmontools**, not suitable for distribution. No publisher assets copied into the app. User reported noncommercial image permission; written scope must be confirmed for redistribution, data, branding and App Store before release.
+Approved by Marcel: same repository (separate ios directory and branch); app display name **Palmon Tools**, allowing future tools; proposed native architecture, iOS 17+, adaptive iPhone/iPad, multilingual UI (English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, Thai; confirmed initial scope, Vietnamese and Indonesian excluded), local Codable persistence, GitHub dataset distribution with validated offline fallback, no backend and no monetization. Final bundle ID, signing team, public support contact and distribution rights are open. Placeholder bundle ID is **com.example.palmontools**, not suitable for distribution. No publisher assets copied into the app. User reported noncommercial image permission; written scope must be confirmed for redistribution, data, branding and App Store before release.
 
 ## M0 delivered
 
@@ -22,7 +22,7 @@ Approved by Marcel: same repository (separate ios directory and branch); app dis
 
 ## Architecture / decisions
 
-Use a native app target and local Swift packages; no dynamic code, external analytics, accounts, SDK dependencies or game integration. The app is the composition root. Keep calculations framework-independent with deterministic functions; UI does not directly write catalog files. M1 adds typed source adapters and data validation. Add PalmonData, PalmonCalculations, PalmonFeatures and shared UI by feature need rather than empty modules. Store profiles atomically in Application Support as versioned Codable files; UserDefaults only for small preferences. Catalog source remains the root JSON files; bundle through a deterministic build preparation process without duplicate committed catalogs. Dataset release manifest must validate versions, file sizes and hashes; stage and atomically replace catalog only after full schema/reference checks, keep prior valid version, never replace player progress.
+Use a native app target and local Swift packages; no dynamic code, external analytics, accounts, SDK dependencies or game integration. The app is the composition root. Keep calculations framework-independent with deterministic functions; UI does not directly write catalog files. M1 adds typed source adapters and data validation. The app copies the three canonical root JSON files via the native Xcode Copy Bundle Resources phase (no scripts or duplicate committed catalog files). Runtime decoding occurs asynchronously off the UI thread, and the dashboard exposes success, error or loading state. No network is needed for startup. M1 does not implement dataset update or profile persistence. Add PalmonData, PalmonCalculations, PalmonFeatures and shared UI by feature need rather than empty modules. Store profiles atomically in Application Support as versioned Codable files; UserDefaults only for small preferences. Catalog source remains the root JSON files; bundle through a deterministic build preparation process without duplicate committed catalogs. Dataset release manifest must validate versions, file sizes and hashes; stage and atomically replace catalog only after full schema/reference checks, keep prior valid version, never replace player progress.
 
 Use stable IDs from source: tech name_key, building name_key (build_type fallback), first slot unchanged; later slots suffix #n, fate group. Building level representation must preserve authored decimal/Peak labels and ordering; do not model as a simple integer. Quantities must handle big totals, exact source semantics and rounding. Separate raw/net values and per-calculator work time; never imply summed sequential work equals elapsed time with parallel queues.
 
@@ -42,7 +42,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 - Swift package unit tests: screenshot evidence from Marcel's MacBook Air, 2026-12-25 09:16, `swift test --package-path ios/Packages/PalmonCore`: build completed in 9.36 seconds; XCTest executed 3 tests, 0 failures (testRoundTrip, testStableIdentifiersAndOrder, testUnknownIdentifierRejected). The separate Swift Testing runner reported zero tests because these tests use XCTest; this is not a failure. Target platform in output: arm64e-apple-macos14.0 (deployment target, not necessarily installed OS). First user Xcode build failed during Swift module planning for x86_64 on iPhone 17 Pro simulator, SDK iOS 26.2: Unable to find module dependency PalmonCore. After the Build 2 changes, Marcel reported a successful native Xcode build and all eight manual smoke checks passed: launch without crash, Home, Technology, Buildings, Achievements, Profiles, Settings, version/build displayed. No independent access to the build log; exact OS/device of successful run and Xcode/Swift versions not yet recorded. Extended checks remain pending.
 - Manual Xcode project authored; structural checks passed (25 project object IDs resolved, shared scheme XML parsed, 23 matching localization keys), initially not opened by Xcode; subsequent native build confirmed by Marcel. No release icon, provisioning, native catalog loading or calculation engine yet.
 
-## M0 acceptance plan (required before completion)
+## M0 acceptance record (complete)
 
 - Confirm this foundation commit on the development branch and that only ios/ and docs/ios/ changed.
 - Run web baseline command from root; 3 byte comparisons and 13 smoke checks must pass.
@@ -57,7 +57,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
-| M1 | Data schemas, loaders, validation, stable IDs, fixtures | Open |
+| M1 | Data schemas, loaders, validation, stable IDs, fixtures | Implementation prepared; native tests pending |
 | M2 | Technology parity including modifiers/import/export, UI | Open |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Open |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
@@ -83,4 +83,31 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 
 - 2026-12-25: Mac Swift package tests passed, 3/3 XCTest with zero failures (user supplied terminal screenshot). All primary M0 technical checks passed. Extended appearance, localization, iPad and offline checks not yet verified (deferred; see next entry).
 
-- 2026-12-25: Marcel explicitly accepted M0 and deferred extended appearance, iPad, language and accessibility tests to M6. M0 complete; M1 next. Additional UI languages requested. No merge to main.
+- 2026-12-25: Marcel explicitly accepted M0 and deferred extended appearance, iPad, language and accessibility tests to M6. M0 complete. No merge to main.
+
+## M1 implementation and acceptance (Build 3)
+
+### Delivered scope
+
+- `PalmonCore/Catalog`: typed Decodable models for technology, building and fate catalogs, including prerequisites, costs, level sequences, buff rows, unlocks, fate upgrade costs and raw metadata; stable IDs; open-ended Int64 resource keys. Empty buff objects are accepted only in the known empty form; unsupported shapes fail decoding.
+- Building level numeric IDs are not unique in source: use the stable building/slot key plus authored level label. Decimal level values preserve sublevels; raw numeric ID retained for reference. Catalog stores all types; calculator projection excludes the six known web-excluded types and expands the same slot counts as the web (37 included types, 73 instances).
+- Offline catalog loading with per-file 25 MiB limit, all-or-nothing validation, duplicate ID checks, level sequencing, nonnegative time/cost/power and prerequisite references. No runtime network calls. Unknown resource keys retained; no inferred building dataset version.
+- Copy Bundle Resources directly references the three canonical JSONs at the repo root, rather than duplicate data or use a web view. Dashboard shows actual decoded totals and technology data version only after success, with loading and error states. The three calculator UIs remain placeholders until their own milestones.
+- Initial UI localization: en, de, ja, ko, zh-Hans, zh-Hant, th, with 29 keys in all seven languages. User explicitly excluded Vietnamese and Indonesian for now. System iOS app language selects localization; in-app override and review by fluent speakers are future M6 work. Catalog names retain original source text; no fabricated official game translations.
+- Independent Python checker: `python3 ios/Scripts/validate_canonical_catalogs.py` reports counts, hash and structural/data validation. Swift tests use the actual checked-out canonical source files; exact baseline counts become intentional regression checks and should be updated if a verified catalog revision changes.
+
+### Actual validation
+
+- Verified against canonical source commit 9f5875bd8f99fe1b595d5944b5989d973241b4f3: 19 trees / 448 technologies / 3,148 technology levels; 43 building types / 2,620 authored levels; 37 included types / 73 slots; 39 fates / 36 visible / 234 stages. Maximum resource cost 4,300,000,000.
+- Python catalog validator succeeded; three source SHA-256 digests: technology fe8aaa0f62877e2aef1927f1aa7db42244c245e93d7723edb093372995a9a5f3; building 860d7b6983e747a6976ea291cb314de204bd4433ff69f49360cc01823de579a2; fates d9830c6c7a15b499013ed23e43ac2de1b4748787c2549d06f1a3f010fc174b4b.
+- Existing web baseline still 3 byte-identical regenerated pages, 13/13 JS smoke checks passed.
+- Static Xcode project reference and localization checks passed: 37 unique project object IDs resolved; all three canonical files in resources phase; seven locales with identical 29 keys; shared scheme XML valid. Linux cannot compile the Swift models or build the app. No native test results for Build 3 yet.
+- Seven new Swift XCTest cases authored (real catalog counts, economic range and decimal sublevels, slot IDs and exclusions, missing data, corrupted JSON, duplicate fate IDs, buff variants). Including three existing M0 tests, expected total 10 XCTest cases. No new native test claimed passed.
+
+### M1 acceptance checklist
+
+- Check out feature/ios-m1-data; package tests: `swift test --package-path ios/Packages/PalmonCore` (expected 10 tests, no failures).
+- Open project; build/run iPhone simulator. Home must show Offline data ready: Technologies 448, Building types 43, Achievements 39, Technology data version 0.5.541. No error, and tool navigation/settings still functional. Settings version 0.2.0, build 3.
+- Stop and restart app in airplane mode / with network unavailable; same catalog counts. No dependent network requests. If convenient, change app language to one of ja/ko/zh-Hans/zh-Hant/th and verify labels; detailed all-language, layout, iPad and accessibility QA remains M6.
+- M1 is not complete until native verification and Marcel's acceptance. M2 then implements Technology calculation parity and actual calculator screen.
+
