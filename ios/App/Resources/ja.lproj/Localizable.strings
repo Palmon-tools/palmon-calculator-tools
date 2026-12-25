@@ -1367,3 +1367,19 @@
 "Profile name" = "プロフィール名";
 "Replace all local profiles?" = "すべてのローカルプロフィールを置き換えますか？";
 "A recovery copy of the previous profile library is kept on this device before restore." = "復元前のプロフィールのコピーをこの端末に保存します。";
+
+"Catalog updates" = "データ更新";
+"Catalog release" = "データリリース";
+"Automatic catalog updates" = "データの自動更新";
+"Check for updates" = "更新を確認";
+"Checking catalog…" = "データを確認中…";
+"Restore previous catalog" = "以前のデータに戻す";
+"Updates download public catalog data only. Your profiles stay on this device." = "更新では公開データのみ取得します。プロフィールはこの端末に保存されます。";
+"Restore previous catalog?" = "以前のデータに戻しますか？";
+"The previous validated catalog replaces the current one only if all profiles remain compatible." = "すべてのプロフィールに互換性がある場合のみ、検証済みの以前のデータに戻します。";
+"Recovered offline catalog" = "オフラインデータを復旧しました";
+"Newer catalog deferred" = "新しいデータの適用を保留しました";
+"Catalog is up to date" = "データは最新です";
+"Catalog updated" = "データを更新しました";
+"Offline catalog retained" = "オフラインデータを保持しました";
+"Previous catalog restored" = "以前のデータを復元しました";

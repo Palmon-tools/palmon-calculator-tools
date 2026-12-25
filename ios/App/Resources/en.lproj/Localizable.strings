@@ -1367,3 +1367,19 @@
 "Profile name" = "Profile name";
 "Replace all local profiles?" = "Replace all local profiles?";
 "A recovery copy of the previous profile library is kept on this device before restore." = "A recovery copy of the previous profile library is kept on this device before restore.";
+
+"Catalog updates" = "Catalog updates";
+"Catalog release" = "Catalog release";
+"Automatic catalog updates" = "Automatic catalog updates";
+"Check for updates" = "Check for updates";
+"Checking catalog…" = "Checking catalog…";
+"Restore previous catalog" = "Restore previous catalog";
+"Updates download public catalog data only. Your profiles stay on this device." = "Updates download public catalog data only. Your profiles stay on this device.";
+"Restore previous catalog?" = "Restore previous catalog?";
+"The previous validated catalog replaces the current one only if all profiles remain compatible." = "The previous validated catalog replaces the current one only if all profiles remain compatible.";
+"Recovered offline catalog" = "Recovered offline catalog";
+"Newer catalog deferred" = "Newer catalog deferred";
+"Catalog is up to date" = "Catalog is up to date";
+"Catalog updated" = "Catalog updated";
+"Offline catalog retained" = "Offline catalog retained";
+"Previous catalog restored" = "Previous catalog restored";

@@ -1367,3 +1367,19 @@
 "Profile name" = "ชื่อโปรไฟล์";
 "Replace all local profiles?" = "แทนที่โปรไฟล์ในเครื่องทั้งหมดหรือไม่";
 "A recovery copy of the previous profile library is kept on this device before restore." = "ก่อนกู้คืนจะเก็บสำเนาโปรไฟล์เดิมไว้บนอุปกรณ์นี้";
+
+"Catalog updates" = "การอัปเดตข้อมูล";
+"Catalog release" = "รุ่นข้อมูล";
+"Automatic catalog updates" = "อัปเดตข้อมูลอัตโนมัติ";
+"Check for updates" = "ตรวจสอบการอัปเดต";
+"Checking catalog…" = "กำลังตรวจสอบข้อมูล…";
+"Restore previous catalog" = "กู้คืนข้อมูลรุ่นก่อนหน้า";
+"Updates download public catalog data only. Your profiles stay on this device." = "การอัปเดตจะดาวน์โหลดเฉพาะข้อมูลเกมแบบสาธารณะ โปรไฟล์จะอยู่บนอุปกรณ์นี้";
+"Restore previous catalog?" = "กู้คืนข้อมูลรุ่นก่อนหน้าหรือไม่";
+"The previous validated catalog replaces the current one only if all profiles remain compatible." = "จะกู้คืนข้อมูลที่ผ่านการตรวจสอบรุ่นก่อนหน้าก็ต่อเมื่อโปรไฟล์ทั้งหมดเข้ากันได้";
+"Recovered offline catalog" = "กู้คืนข้อมูลออฟไลน์แล้ว";
+"Newer catalog deferred" = "เลื่อนการใช้ข้อมูลรุ่นใหม่";
+"Catalog is up to date" = "ข้อมูลเป็นรุ่นล่าสุดแล้ว";
+"Catalog updated" = "อัปเดตข้อมูลแล้ว";
+"Offline catalog retained" = "เก็บข้อมูลออฟไลน์ไว้";
+"Previous catalog restored" = "กู้คืนข้อมูลรุ่นก่อนหน้าแล้ว";

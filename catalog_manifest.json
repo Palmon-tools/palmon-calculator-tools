@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "release": 1,
+  "sourceCommit": "e5516d69eb71f2a9e458d9e95bde4e5c2b73968b",
+  "files": [
+    {
+      "name": "techtrees_final.json",
+      "bytes": 5085821,
+      "sha256": "fe8aaa0f62877e2aef1927f1aa7db42244c245e93d7723edb093372995a9a5f3"
+    },
+    {
+      "name": "buildings_final.json",
+      "bytes": 1645488,
+      "sha256": "860d7b6983e747a6976ea291cb314de204bd4433ff69f49360cc01823de579a2"
+    },
+    {
+      "name": "fates_final.json",
+      "bytes": 125873,
+      "sha256": "2b9780a212b1eeafefdfaa1983203ee6cfd500911d0e132bcd65a67e86c9a163"
+    }
+  ]
+}

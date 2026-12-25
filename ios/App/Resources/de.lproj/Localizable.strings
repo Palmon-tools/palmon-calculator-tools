@@ -1367,3 +1367,19 @@
 "Profile name" = "Profilname";
 "Replace all local profiles?" = "Alle lokalen Profile ersetzen?";
 "A recovery copy of the previous profile library is kept on this device before restore." = "Vor der Wiederherstellung bleibt eine Kopie der bisherigen Profilsammlung auf diesem Gerät erhalten.";
+
+"Catalog updates" = "Datenaktualisierung";
+"Catalog release" = "Datenrelease";
+"Automatic catalog updates" = "Automatische Datenaktualisierung";
+"Check for updates" = "Nach Updates suchen";
+"Checking catalog…" = "Spieldaten werden geprüft …";
+"Restore previous catalog" = "Vorherige Daten wiederherstellen";
+"Updates download public catalog data only. Your profiles stay on this device." = "Updates laden nur öffentliche Spieldaten. Deine Profile bleiben auf diesem Gerät.";
+"Restore previous catalog?" = "Vorherige Daten wiederherstellen?";
+"The previous validated catalog replaces the current one only if all profiles remain compatible." = "Die zuvor geprüften Daten werden nur wiederhergestellt, wenn alle Profile kompatibel bleiben.";
+"Recovered offline catalog" = "Offline-Daten wiederhergestellt";
+"Newer catalog deferred" = "Neueres Datenrelease zurückgestellt";
+"Catalog is up to date" = "Spieldaten sind aktuell";
+"Catalog updated" = "Spieldaten aktualisiert";
+"Offline catalog retained" = "Offline-Daten beibehalten";
+"Previous catalog restored" = "Vorherige Daten wiederhergestellt";

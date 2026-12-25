@@ -35,10 +35,15 @@ struct RootView: View {
             guard manager == nil, loadError == nil else { return }
             guard let resources = Bundle.main.resourceURL else { loadError = "App resources unavailable"; return }
             do {
+                let folder = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("PalmonTools", isDirectory: true)
+                let updateStore = CatalogUpdateStore(directory: folder)
                 let loaded = try await Task.detached(priority: .userInitiated) {
-                    try CatalogLoader.load(directory: resources)
+                    let bundled = try CatalogSnapshot.bundled(directory: resources)
+                    return try updateStore.startup(bundled: bundled)
                 }.value
-                manager = ProfileManager(catalog: loaded)
+                let newManager = ProfileManager(catalog: loaded.catalog, updateState: loaded.state, updateStore: updateStore, recovered: loaded.recovered)
+                manager = newManager
+                if newManager.automaticUpdates { await newManager.checkForCatalogUpdate(manual: false) }
             } catch { loadError = error.localizedDescription }
         }
     }
@@ -72,7 +77,7 @@ private struct ProfileTabs: View {
 
             NavigationStack { ProfilesView(manager: manager) }
                 .tabItem { Label("Profiles", systemImage: "person.crop.circle") }.tag(AppTab.profiles)
-            NavigationStack { SettingsView() }
+            NavigationStack { SettingsView(manager: manager) }
                 .tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
         }
         .onAppear { if manager.session == nil { selection = .profiles } }
@@ -270,6 +275,8 @@ private struct ToolDetailView: View {
 }
 
 private struct SettingsView: View {
+    @ObservedObject var manager: ProfileManager
+    @State private var confirmRollback = false
     var body: some View {
         List {
             Section("About") {
@@ -277,6 +284,26 @@ private struct SettingsView: View {
                 LabeledContent("Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—")
                 Text("Unofficial, noncommercial fan project. Not affiliated with the game publisher.")
                     .foregroundStyle(.secondary)
+            }
+            Section("Catalog updates") {
+                LabeledContent("Catalog release", value: String(manager.updateState.current.manifest.release))
+                if let version = manager.catalog.summary.technologyVersion {
+                    LabeledContent("Technology data version", value: version)
+                }
+                Toggle("Automatic catalog updates", isOn: $manager.automaticUpdates)
+                Button("Check for updates", systemImage: "arrow.clockwise") {
+                    Task { await manager.checkForCatalogUpdate(manual: true) }
+                }.disabled(manager.updateBusy)
+                if manager.updateBusy { ProgressView("Checking catalog…") }
+                if let status = manager.updateStatus { Text(status).font(.footnote).foregroundStyle(.secondary) }
+                if let error = manager.updateError {
+                    Text(verbatim: error).font(.footnote).foregroundStyle(.orange).textSelection(.enabled)
+                }
+                if let previous = manager.updateState.previous, previous.manifest.release < manager.updateState.current.manifest.release {
+                    Button("Restore previous catalog", role: .destructive) { confirmRollback = true }
+                        .disabled(manager.updateBusy)
+                }
+                Text("Updates download public catalog data only. Your profiles stay on this device.").font(.caption).foregroundStyle(.secondary)
             }
             Section("Game names") {
                 Text("Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison.").foregroundStyle(.secondary)
@@ -286,5 +313,9 @@ private struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
+        .confirmationDialog("Restore previous catalog?", isPresented: $confirmRollback, titleVisibility: .visible) {
+            Button("Restore previous catalog", role: .destructive) { manager.rollbackCatalog() }
+            Button("Cancel", role: .cancel) {}
+        } message: { Text("The previous validated catalog replaces the current one only if all profiles remain compatible.") }
     }
 }

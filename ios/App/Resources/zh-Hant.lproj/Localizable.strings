@@ -1367,3 +1367,19 @@
 "Profile name" = "檔案名稱";
 "Replace all local profiles?" = "取代所有本機檔案？";
 "A recovery copy of the previous profile library is kept on this device before restore." = "還原前將在此裝置保留原檔案庫的復原副本。";
+
+"Catalog updates" = "資料更新";
+"Catalog release" = "資料發行版本";
+"Automatic catalog updates" = "自動更新資料";
+"Check for updates" = "檢查更新";
+"Checking catalog…" = "正在檢查資料…";
+"Restore previous catalog" = "還原上一個資料版本";
+"Updates download public catalog data only. Your profiles stay on this device." = "更新僅下載公開遊戲資料。個人檔案保留在此裝置。";
+"Restore previous catalog?" = "還原上一個資料版本？";
+"The previous validated catalog replaces the current one only if all profiles remain compatible." = "僅在所有個人檔案仍相容時，才還原已驗證的上一個資料版本。";
+"Recovered offline catalog" = "已恢復離線資料";
+"Newer catalog deferred" = "已暫緩新版資料";
+"Catalog is up to date" = "資料已是最新版本";
+"Catalog updated" = "資料已更新";
+"Offline catalog retained" = "已保留離線資料";
+"Previous catalog restored" = "已還原上一個資料版本";

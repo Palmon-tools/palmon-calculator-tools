@@ -1367,3 +1367,19 @@
 "Profile name" = "档案名称";
 "Replace all local profiles?" = "替换所有本地档案？";
 "A recovery copy of the previous profile library is kept on this device before restore." = "恢复前将在此设备保留原档案库的恢复副本。";
+
+"Catalog updates" = "数据更新";
+"Catalog release" = "数据发布版本";
+"Automatic catalog updates" = "自动更新数据";
+"Check for updates" = "检查更新";
+"Checking catalog…" = "正在检查数据…";
+"Restore previous catalog" = "恢复上一个数据版本";
+"Updates download public catalog data only. Your profiles stay on this device." = "更新仅下载公开游戏数据。个人档案保留在此设备。";
+"Restore previous catalog?" = "恢复上一个数据版本？";
+"The previous validated catalog replaces the current one only if all profiles remain compatible." = "仅在所有个人档案仍兼容时，才恢复已验证的上一个数据版本。";
+"Recovered offline catalog" = "已恢复离线数据";
+"Newer catalog deferred" = "已暂缓新版数据";
+"Catalog is up to date" = "数据已是最新版本";
+"Catalog updated" = "数据已更新";
+"Offline catalog retained" = "已保留离线数据";
+"Previous catalog restored" = "已恢复上一个数据版本";
