@@ -1,6 +1,6 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M3 duration parity follow-up; native acceptance pending · **App:** 0.4.1 (build 6)
+**Date:** 2026-12-25 · **Milestone:** M3 accepted; M4 next · **App:** 0.4.1 (build 6)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
@@ -59,7 +59,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Complete |
 | M2 | Technology parity including modifiers/import/export, UI | Complete (17/17 native tests and manual acceptance) |
-| M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Implementation prepared; native tests and acceptance pending |
+| M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Complete (Build 6 accepted by Marcel) |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
 | M5 | Profiles, persistence, updates, migration, backup/restore | Open |
 | M5.1 | Home progress dashboard for research and building targets; remaining stages, resources and work time; move catalog diagnostics to Settings | Planned (Marcel approved) |
@@ -184,3 +184,7 @@ Confirmed presentation difference: web fmtTime drops minutes whenever days > 0 a
 ### Exact Armigo Hut screenshot received during follow-up
 
 Marcel supplied app screenshot: Armigo Hut 31.1 → 35, displayed net 359d 5h 20min and raw 971d 2h 33min; stage 31-2 net 9d 5h 29min. Exact actual web JS isolated case (ninth scenario): 19 stages, raw 83,900,000 s = 971d 1h 33m 20s, adjusted 31,036,785 s = 359d 5h 19m 45s. Compact web 971d 1h / 359d 5h. Stage 31.2 raw 2,200,000 s, adjusted 797,368 s = 9d 5h 29m 28s. This confirms the old app was rounding net time to minutes and displayed raw time one hour too high; calendar-based formatter is the confirmed presentation path, exact calendar offset cause is not instrumented on device. No numerical formula change is warranted on the available evidence. Native dedicated regression test added; expected suite 26. Nine web cases / 657 slot comparisons; screenshot case isolated all other targets at zero for exact subtotal. User authorized continuation once this case has been checked; native acceptance still requires user validation.
+
+### M3 final acceptance
+
+- 2026-12-25: Marcel confirmed Build 6 looks good and explicitly accepted M3, including the Armigo Hut duration comparison. Requested M4. Native Swift/Xcode test-count evidence for Build 6 was not separately supplied; acceptance recorded as user-confirmed, not an independently witnessed 26/26 run.
