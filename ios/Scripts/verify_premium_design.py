@@ -14,9 +14,20 @@ for name in ('technology', 'buildings', 'achievements'):
 pbx = (root / 'ios/PalmonTools.xcodeproj/project.pbxproj').read_text()
 assert 'path = DesignArt;' in pbx
 assert re.search(r'PBXResourcesBuildPhase;[^\n]*A00000000000000000000040', pbx)
-assert 'CURRENT_PROJECT_VERSION = 15;' in pbx
+assert 'CURRENT_PROJECT_VERSION = 16;' in pbx
 for language in ('en', 'de', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'th'):
     text = (app / 'Resources' / (language + '.lproj') / 'Localizable.strings').read_text()
     for key in ('Appearance', 'System appearance', 'Daylight', 'Midnight'):
         assert len(re.findall(r'^"' + key + r'"\s*=', text, re.M)) == 1, (language, key)
-print('PASS: 3 bundled illustrations, 7 appearance localizations, Build 15 resource wiring')
+print('PASS: 3 bundled illustrations, 7 appearance localizations, Build 16 resource wiring')
+
+resources = app / 'ResourceArt'
+expected = {'gold', 'lumber', 'steel', 'electricity', 'pharaoh-coin', 'mastery-sigil', 'electric-totem', 'earth-totem', 'fire-totem', 'water-totem'}
+assert {p.stem for p in resources.glob('*.png')} == expected
+for name in expected:
+    data = (resources / (name + '.png')).read_bytes()
+    assert data[:8] == b'\x89PNG\r\n\x1a\n'
+    assert struct.unpack('>II', data[16:24]) == (96, 96)
+assert 'path = ResourceArt;' in pbx
+assert re.search(r'PBXResourcesBuildPhase;[^\n]*A00000000000000000000042', pbx)
+print(f'PASS: {len(expected)} resource artwork files and Xcode bundle wiring')

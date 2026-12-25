@@ -53,24 +53,52 @@ extension View {
     }
 }
 
+/// Canonical resource keys remain independent of localization and the presentation artwork.
 struct ResourceLabel: View {
     let key: String
+    private var displayKey: String { key == "resource_42" ? "Pharaoh Coin" : key }
+    private var asset: String? {
+        switch displayKey {
+        case "Gold": "gold"
+        case "Lumber": "lumber"
+        case "Steel": "steel"
+        case "Electricity": "electricity"
+        case "Pharaoh Coin": "pharaoh-coin"
+        case "Mastery Sigil": "mastery-sigil"
+        case "Electric Totem Essence": "electric-totem"
+        case "Earth Totem Essence": "earth-totem"
+        case "Fire Totem Essence": "fire-totem"
+        case "Water Totem Essence": "water-totem"
+        default: nil
+        }
+    }
     private var style: (String, Color) {
-        switch key {
-        case "Gold": ("circle.hexagongrid.fill", PalmonTheme.gold)
+        switch displayKey {
+        case "Gold", "Pharaoh Coin": ("circle.hexagongrid.fill", PalmonTheme.gold)
         case "Lumber": ("tree.fill", PalmonTheme.accent)
         case "Steel": ("cube.fill", PalmonTheme.blue)
-        case "Electricity": ("bolt.fill", PalmonTheme.amber)
+        case "Electricity", "Electric Totem Essence": ("bolt.fill", PalmonTheme.amber)
+        case "Earth Totem Essence": ("mountain.2.fill", PalmonTheme.amber)
+        case "Fire Totem Essence": ("flame.fill", PalmonTheme.amber)
+        case "Water Totem Essence": ("drop.fill", PalmonTheme.blue)
         default: ("seal.fill", PalmonTheme.violet)
         }
     }
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: style.0).font(.subheadline.weight(.semibold))
-                .foregroundStyle(style.1).frame(width: 24, height: 24)
-                .background(style.1.opacity(0.10), in: RoundedRectangle(cornerRadius: 7))
-                .accessibilityHidden(true)
-            Text(verbatim: GameText.name(key))
+            Group {
+                if let asset, let url = Bundle.main.url(forResource: asset, withExtension: "png", subdirectory: "ResourceArt"),
+                   let image = CatalogImageCache.image(at: url) {
+                    Image(uiImage: image).resizable().scaledToFit()
+                        .frame(width: 24, height: 24)
+                        .clipShape(RoundedRectangle(cornerRadius: 5))
+                } else {
+                    Image(systemName: style.0).font(.subheadline.weight(.semibold))
+                        .foregroundStyle(style.1).frame(width: 24, height: 24)
+                        .background(style.1.opacity(0.10), in: RoundedRectangle(cornerRadius: 7))
+                }
+            }.accessibilityHidden(true)
+            Text(verbatim: GameText.name(displayKey))
         }
     }
 }
