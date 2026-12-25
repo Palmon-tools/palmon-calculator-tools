@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "總計包含所選範圍內所有成就，不受搜尋及完成篩選影響。";
 "Total bonuses" = "總加成";
 "No achievement activated yet." = "尚未啟用任何成就。";
-"Show achievements hidden in source data" = "顯示來源資料中隱藏的成就";
 "Hide stage VI" = "隱藏VI階";
 "No matching achievements" = "沒有符合的成就";
-"Hidden in source data" = "來源資料中隱藏";
 "Not activated" = "未啟用";
 "Import stages" = "匯入階段";
 "Export stages" = "匯出階段";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "全部設為VI階";
 "Replace saved stages" = "取代已儲存階段";
 "Search achievements, Palmon or bonuses" = "搜尋成就、Palmon或加成";
-"This changes all saved achievement stages, including achievements hidden in source data." = "這將更改所有已儲存的成就階段，包括來源資料中隱藏的成就。";
-"Hidden in source data; in-game availability unverified" = "來源資料中隱藏；遊戲內可用性尚未確認";
+"This changes all saved achievement stages." = "這將更改所有已儲存的成就階段。";
 "Current stage" = "目前階段";
 "Activation at stage I is free once all required Palmon and conditions are met." = "符合所需Palmon及條件後，可免費啟用I階。";
 "Required Palmon" = "所需Palmon";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "遊戲名稱使用提供的翻譯檔案。缺失名稱使用其備用文字；資源名稱可能為暫定譯名。保留原名以供核對。";
 "game.5★ UR Palmon Shards (any selected)" = "5★ UR Palmon碎片（任選）";
 "game.A Mon of Ice and Fire" = "冰火之歌";
-"game.A Whole New World" = "新世界與新夥伴！";
 "game.Ace" = "巔峰獎勵";
 "game.Adept Academic" = "熟練研究";
 "game.Advance Drive I" = "奔襲本能 Ⅰ";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "全體火屬性帕萌攻擊力";
 "game.All Fire Palmon Defense" = "全體火屬性帕萌防禦力";
 "game.All Fire Palmon HP" = "全體火屬性帕萌生命值";
-"game.All Palmon Accuracy" = "全體帕萌命中";
 "game.All Palmon Armigo Capacity" = "全體帕萌攜帶阿米哥數";
 "game.All Palmon Attack" = "全體帕萌攻擊力";
 "game.All Palmon Crit Damage" = "全體帕萌暴擊傷害";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "衝破陣線III";
 "game.Breakthrough IV" = "衝破陣線IV";
 "game.Brick Kiln" = "磚塊廠";
-"game.Bullseye!" = "精準出擊！";
 "game.Burn! My Cosmos!" = "燃燒吧！小宇宙！";
 "game.Call of the Earth" = "大地召喚";
 "game.Camel Post" = "駱駝驛站";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "基地改造 Ⅰ";
 "game.Hut Expansion II" = "基地改造 Ⅱ";
 "game.Hut Expansion III" = "基地改造 Ⅲ";
-"game.I Can Do This All Day" = "我可以陪你耗上一整天";
 "game.Ignore Damage Boost" = "Ignore Damage Boost";
 "game.Ignore Damage Reduction" = "Ignore Damage Reduction";
 "game.Ingenuity I" = "匠心獨運I";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "營救保障 Ⅲ";
 "game.Riptide I" = "激流強攻Ⅰ";
 "game.Riptide II" = "激流強攻Ⅱ";
-"game.SR Palmon Omni-Token" = "SR Palmon萬能代幣";
-"game.SSR Palmon Omni-Token" = "SSR Palmon萬能代幣";
 "game.Scout Squads I" = "探勘小隊Ⅰ";
 "game.Scout Squads II" = "探勘小隊Ⅱ";
 "game.Scout Squads III" = "探勘小隊III";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "IV";
 "game.id.common_stage_5_title" = "V";
 "game.id.common_stage_6_title" = "VI";
-"game.id.fate_group_1" = "新世界與新夥伴！";
 "game.id.fate_group_10" = "不動如山";
 "game.id.fate_group_11" = "喵星人大作戰";
 "game.id.fate_group_12" = "明日的健美之星";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "帕萌運動員";
 "game.id.fate_group_18" = "蠻荒巨獸";
 "game.id.fate_group_19" = "冰火之歌";
-"game.id.fate_group_2" = "我可以陪你耗上一整天";
 "game.id.fate_group_20" = "怒濤終焉";
 "game.id.fate_group_21" = "百萬伏特";
 "game.id.fate_group_22" = "大地召喚";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "神話見證者";
 "game.id.fate_group_28" = "暗流與甘霖";
 "game.id.fate_group_29" = "電光呼嘯時";
-"game.id.fate_group_3" = "精準出擊！";
 "game.id.fate_group_30" = "亙古之迴響";
 "game.id.fate_group_31" = "幻焰與赤日";
 "game.id.fate_group_32" = "滄瀾之約";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "燃燒吧！小宇宙！";
 "game.id.fate_group_8" = "戰力已破表！";
 "game.id.fate_group_9" = "暴擊殺手！";
-"game.id.hero_203201" = "塗鴉喵";
-"game.id.hero_203203" = "萌絨娜";
-"game.id.hero_203206" = "企鵝帝";
 "game.id.hero_204005" = "雷雲獸";
-"game.id.hero_204006" = "鑽旋龜";
-"game.id.hero_204007" = "火翎鷹";
-"game.id.hero_204009" = "暴怒莓";
-"game.id.hero_204012" = "森角鹿";
-"game.id.hero_204013" = "熾烈犬";
 "game.id.hero_205001" = "柯吉羅";
 "game.id.hero_205002" = "破浪蛙";
 "game.id.hero_205003" = "幻夢薇拉";

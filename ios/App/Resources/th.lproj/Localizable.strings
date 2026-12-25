@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "ยอดรวมรวมความสำเร็จทั้งหมดที่เลือกโดยไม่ขึ้นกับการค้นหาหรือตัวกรอง";
 "Total bonuses" = "โบนัสรวม";
 "No achievement activated yet." = "ยังไม่มีความสำเร็จที่เปิดใช้งาน";
-"Show achievements hidden in source data" = "แสดงความสำเร็จที่ซ่อนในข้อมูลต้นฉบับ";
 "Hide stage VI" = "ซ่อนขั้น VI";
 "No matching achievements" = "ไม่พบความสำเร็จที่ตรงกัน";
-"Hidden in source data" = "ซ่อนในข้อมูลต้นฉบับ";
 "Not activated" = "ยังไม่เปิดใช้งาน";
 "Import stages" = "นำเข้าขั้น";
 "Export stages" = "ส่งออกขั้น";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "ตั้งทุกความสำเร็จเป็นขั้น VI";
 "Replace saved stages" = "แทนที่ขั้นที่บันทึก";
 "Search achievements, Palmon or bonuses" = "ค้นหาความสำเร็จ Palmon หรือโบนัส";
-"This changes all saved achievement stages, including achievements hidden in source data." = "การดำเนินการนี้เปลี่ยนขั้นความสำเร็จที่บันทึกทั้งหมด รวมถึงรายการที่ซ่อนในข้อมูลต้นฉบับ";
-"Hidden in source data; in-game availability unverified" = "ซ่อนในข้อมูลต้นฉบับ ยังไม่ได้ยืนยันว่าใช้ได้ในเกม";
+"This changes all saved achievement stages." = "การดำเนินการนี้เปลี่ยนขั้นความสำเร็จที่บันทึกทั้งหมด";
 "Current stage" = "ขั้นปัจจุบัน";
 "Activation at stage I is free once all required Palmon and conditions are met." = "เปิดใช้ขั้น I ฟรีเมื่อมี Palmon และครบเงื่อนไข";
 "Required Palmon" = "Palmon ที่ต้องใช้";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "ชื่อในเกมใช้ไฟล์แปลที่ให้มา ชื่อที่ขาดใช้ข้อความสำรอง ชื่อทรัพยากรอาจเป็นคำแปลชั่วคราว และยังคงชื่อเดิมไว้เพื่อเปรียบเทียบ";
 "game.5★ UR Palmon Shards (any selected)" = "ชิ้นส่วน Palmon UR 5★ (เลือกได้)";
 "game.A Mon of Ice and Fire" = "เพลงแห่งน้ำแข็งและไฟ";
-"game.A Whole New World" = "โลกใบใหม่ที่ไม่เคยเห็น";
 "game.Ace" = "ยอดเยี่ยม";
 "game.Adept Academic" = "นักวิชาการผู้เชี่ยวชาญ";
 "game.Advance Drive I" = "การบุกฉับพลัน I";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "พลังโจมตีพัลมอนไฟทั้งหมด";
 "game.All Fire Palmon Defense" = "พลังป้องกันพัลมอนไฟทั้งหมด";
 "game.All Fire Palmon HP" = "HP พัลมอนไฟทั้งหมด";
-"game.All Palmon Accuracy" = "ความแม่นยำพัลมอนทั้งหมด";
 "game.All Palmon Armigo Capacity" = "ความจุอาร์มิโก้พัลมอนทั้งหมด";
 "game.All Palmon Attack" = "พลังโจมตีพัลมอนทั้งหมด";
 "game.All Palmon Crit Damage" = "ดาเมจคริติคอลพัลมอนทั้งหมด";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "การทะลุผ่าน III";
 "game.Breakthrough IV" = "การทะลุผ่าน IV";
 "game.Brick Kiln" = "เตาเผาอิฐ";
-"game.Bullseye!" = "เข้าเป้าเป๊ะ!";
 "game.Burn! My Cosmos!" = "เผามัน! จักรวาลของฉัน!";
 "game.Call of the Earth" = "เสียงเพรียกแห่งปฐพี";
 "game.Camel Post" = "สถานีอูฐ";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "ปรับปรุงฐานทัพ I";
 "game.Hut Expansion II" = "ปรับปรุงฐานทัพ II";
 "game.Hut Expansion III" = "ปรับปรุงฐานทัพ III";
-"game.I Can Do This All Day" = "ฉันทำแบบนี้ได้ทั้งวัน";
 "game.Ignore Damage Boost" = "Ignore Damage Boost";
 "game.Ignore Damage Reduction" = "Ignore Damage Reduction";
 "game.Ingenuity I" = "ไหวพริบ I";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "ความจุการช่วยเหลือ III";
 "game.Riptide I" = "กระแสน้ำวน I";
 "game.Riptide II" = "กระแสน้ำวน II";
-"game.SR Palmon Omni-Token" = "โทเคนสากล Palmon SR";
-"game.SSR Palmon Omni-Token" = "โทเคนสากล Palmon SSR";
 "game.Scout Squads I" = "ทีมสอดแนม I";
 "game.Scout Squads II" = "ทีมสอดแนม II";
 "game.Scout Squads III" = "ทีมสอดแนม III";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "IV";
 "game.id.common_stage_5_title" = "V";
 "game.id.common_stage_6_title" = "VI";
-"game.id.fate_group_1" = "โลกใบใหม่ที่ไม่เคยเห็น";
 "game.id.fate_group_10" = "ภูผาที่ไม่ไหวเอน";
 "game.id.fate_group_11" = "เมี๊ยวรวมร่าง";
 "game.id.fate_group_12" = "ดาวเด่นแห่งสุขภาพ";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "เพื่อนสองขา";
 "game.id.fate_group_18" = "ปาร์ตี้ดึกดำบรรพ์";
 "game.id.fate_group_19" = "เพลงแห่งน้ำแข็งและไฟ";
-"game.id.fate_group_2" = "ฉันทำแบบนี้ได้ทั้งวัน";
 "game.id.fate_group_20" = "ผู้ทำลายพายุ";
 "game.id.fate_group_21" = "สายฟ้าล้านโวลต์";
 "game.id.fate_group_22" = "เสียงเพรียกแห่งปฐพี";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "ผู้สืบทอดตำนาน";
 "game.id.fate_group_28" = "กระแสน้ำคุกรุ่นและสายฝนชโลมใจ";
 "game.id.fate_group_29" = "ยามสายฟ้าคำราม";
-"game.id.fate_group_3" = "เข้าเป้าเป๊ะ!";
 "game.id.fate_group_30" = "เสียงสะท้อนแห่งนิรันดร์";
 "game.id.fate_group_31" = "เพลิงมายาและสุริยันสีชาด";
 "game.id.fate_group_32" = "พันธสัญญาคลื่นคราม";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "เผามัน! จักรวาลของฉัน!";
 "game.id.fate_group_8" = "เกินเก้าพันไปแล้ว!";
 "game.id.fate_group_9" = "โจมตีคริติคอล";
-"game.id.hero_203201" = "กราฟฟิตตี้";
-"game.id.hero_203203" = "ฟลัฟฟองต์";
-"game.id.hero_203206" = "อ็อกติก";
 "game.id.hero_204005" = "ธันเดอร์คลอว์ด";
-"game.id.hero_204006" = "เทอร์ราสตูโด้";
-"game.id.hero_204007" = "อินซิเนอแรพเตอร์";
-"game.id.hero_204009" = "บรูซเบอร์รี่";
-"game.id.hero_204012" = "เซอร์เวอร์แดนท์";
-"game.id.hero_204013" = "วัลแคนิด";
 "game.id.hero_205001" = "บาร์กปลั๊ก";
 "game.id.hero_205002" = "นินจัมป์";
 "game.id.hero_205003" = "ลูซิดิน่า";

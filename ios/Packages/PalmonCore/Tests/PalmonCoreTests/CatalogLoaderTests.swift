@@ -30,7 +30,7 @@ final class CatalogLoaderTests: XCTestCase {
         XCTAssertEqual(s.enabledBuildingTypeCount, 37)
         XCTAssertEqual(s.buildingInstanceCount, 73)
         XCTAssertEqual(s.buildingLevelCount, 2620)
-        XCTAssertEqual(s.fateCount, 39)
+        XCTAssertEqual(s.fateCount, 36)
         XCTAssertEqual(s.visibleFateCount, 36)
         XCTAssertEqual(s.technologyVersion, "0.5.541")
         XCTAssertNil(s.buildingVersion)

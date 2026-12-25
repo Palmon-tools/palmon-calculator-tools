@@ -28,6 +28,8 @@ check('building: default target does not exceed cap',()=>assert.ok(defaultTarget
 run('fates_calculator.html',`
 check('fates: stage 0 to I is free',()=>{let f=DATA.fates[0];assert.equal(JSON.stringify(remainingCost(f,0)),JSON.stringify(remainingCost(f,1)))});
 check('fates: stage VI has no remaining upgrade cost',()=>assert.equal(Object.keys(remainingCost(DATA.fates[0],6)).length,0));
+check('fates: only 36 supported IDs',()=>{assert.equal(DATA.fates.length,36);assert.ok(DATA.fates.every(f=>f.group>=4 && f.group<=39 && !f.hidden))});
+check('fates: removed progress ignored, retained progress preserved',()=>{const clean=normalizeState({1:6,2:5,3:4,4:3,39:6});assert.equal(JSON.stringify(clean),JSON.stringify({4:3,39:6}))});
 check('fates: percent basis conversion',()=>assert.equal(fmtStat({pct:true,value:125}),'1.25%'));
 `,true);
 console.log('PASS total',pass);

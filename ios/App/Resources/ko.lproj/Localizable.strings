@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "합계는 검색 및 완료 필터와 관계없이 포함된 모든 업적을 반영합니다.";
 "Total bonuses" = "전체 보너스";
 "No achievement activated yet." = "아직 활성화된 업적이 없습니다.";
-"Show achievements hidden in source data" = "원본 데이터에서 숨겨진 업적 표시";
 "Hide stage VI" = "VI 단계 숨기기";
 "No matching achievements" = "일치하는 업적 없음";
-"Hidden in source data" = "원본 데이터에서 숨김";
 "Not activated" = "미활성화";
 "Import stages" = "단계 가져오기";
 "Export stages" = "단계 내보내기";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "모두 VI 단계로 설정";
 "Replace saved stages" = "저장 단계 바꾸기";
 "Search achievements, Palmon or bonuses" = "업적, Palmon 또는 보너스 검색";
-"This changes all saved achievement stages, including achievements hidden in source data." = "원본 데이터에서 숨겨진 업적을 포함하여 저장된 모든 업적 단계가 변경됩니다.";
-"Hidden in source data; in-game availability unverified" = "원본 데이터에서 숨김; 게임 내 이용 가능 여부 미확인";
+"This changes all saved achievement stages." = "저장된 모든 업적 단계가 변경됩니다.";
 "Current stage" = "현재 단계";
 "Activation at stage I is free once all required Palmon and conditions are met." = "필요한 Palmon 및 조건을 충족하면 I 단계 활성화는 무료입니다.";
 "Required Palmon" = "필요한 Palmon";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "게임 명칭은 제공된 번역 파일을 사용합니다. 누락된 이름은 대체값을 사용하며 자원 명칭은 임시일 수 있습니다. 비교용 원문을 유지합니다.";
 "game.5★ UR Palmon Shards (any selected)" = "5★ UR Palmon 조각 (선택)";
 "game.A Mon of Ice and Fire" = "얼음과 불";
-"game.A Whole New World" = "새로운 월드, 새로운 동료!";
 "game.Ace" = "에이스 보상";
 "game.Adept Academic" = "능숙한 연구가";
 "game.Advance Drive I" = "기습 본능Ⅰ";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "전체 불속성 팰몬 공격력";
 "game.All Fire Palmon Defense" = "전체 불속성 팰몬 방어력";
 "game.All Fire Palmon HP" = "전체 불속성 팰몬 HP";
-"game.All Palmon Accuracy" = "전체 팰몬 명중률";
 "game.All Palmon Armigo Capacity" = "전체 팰몬의 아미고 수용량";
 "game.All Palmon Attack" = "전체 팰몬 공격력";
 "game.All Palmon Crit Damage" = "전체 팰몬 치명타 대미지";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "적진 돌파 Ⅲ";
 "game.Breakthrough IV" = "적진 돌파 Ⅳ";
 "game.Brick Kiln" = "벽돌 공장";
-"game.Bullseye!" = "정확한 타격!";
 "game.Burn! My Cosmos!" = "타올라라, 소우주!";
 "game.Call of the Earth" = "대지의 부름";
 "game.Camel Post" = "낙타 역참";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "기지 확장Ⅰ";
 "game.Hut Expansion II" = "기지 확장Ⅱ";
 "game.Hut Expansion III" = "기지 확장Ⅲ";
-"game.I Can Do This All Day" = "하루 종일도 함께 있을 수 있어!";
 "game.Ignore Damage Boost" = "Ignore Damage Boost";
 "game.Ignore Damage Reduction" = "Ignore Damage Reduction";
 "game.Ingenuity I" = "독창성 Ⅰ";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "구조 보장Ⅲ";
 "game.Riptide I" = "급류 강타 Ⅰ";
 "game.Riptide II" = "급류 강타 Ⅱ";
-"game.SR Palmon Omni-Token" = "SR Palmon 만능 토큰";
-"game.SSR Palmon Omni-Token" = "SSR Palmon 만능 토큰";
 "game.Scout Squads I" = "탐사 파티 Ⅰ";
 "game.Scout Squads II" = "탐사 파티 Ⅱ";
 "game.Scout Squads III" = "탐사 파티 Ⅲ";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "Ⅳ";
 "game.id.common_stage_5_title" = "Ⅴ";
 "game.id.common_stage_6_title" = "Ⅵ";
-"game.id.fate_group_1" = "새로운 월드, 새로운 동료!";
 "game.id.fate_group_10" = "굳건함!";
 "game.id.fate_group_11" = "야옹별 대작전";
 "game.id.fate_group_12" = "내일의 보디빌더";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "이족보행 친구들";
 "game.id.fate_group_18" = "황야의 파이터";
 "game.id.fate_group_19" = "얼음과 불";
-"game.id.fate_group_2" = "하루 종일도 함께 있을 수 있어!";
 "game.id.fate_group_20" = "분노의 파도";
 "game.id.fate_group_21" = "백만볼트";
 "game.id.fate_group_22" = "대지의 부름";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "신화 강림";
 "game.id.fate_group_28" = "암류와 단비";
 "game.id.fate_group_29" = "번개 포효";
-"game.id.fate_group_3" = "정확한 타격!";
 "game.id.fate_group_30" = "영원의 메아리";
 "game.id.fate_group_31" = "환영의 불꽃";
 "game.id.fate_group_32" = "푸른 파도의 맹약";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "타올라라, 소우주!";
 "game.id.fate_group_8" = "9,000 돌파!";
 "game.id.fate_group_9" = "크리티컬 킬러!";
-"game.id.hero_203201" = "그래키티";
-"game.id.hero_203203" = "플루팡";
-"game.id.hero_203206" = "아우타이크";
 "game.id.hero_204005" = "썬더클로";
-"game.id.hero_204006" = "테라스투도";
-"game.id.hero_204007" = "인시너랩터";
-"game.id.hero_204009" = "브루즈베리";
-"game.id.hero_204012" = "서버던트";
-"game.id.hero_204013" = "불카니드";
 "game.id.hero_205001" = "바크플러그";
 "game.id.hero_205002" = "닌점프";
 "game.id.hero_205003" = "루시디아";

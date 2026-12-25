@@ -29,6 +29,7 @@ unique(x["name_key"] for x in techs)
 unique(l["id"] for l in tech_levels)
 unique(x["name_key"] for x in buildings)
 unique(x["build_type"] for x in buildings)
+assert {x["group"] for x in fates} == set(range(4,40)) and all(not x["hidden"] for x in fates), "Expected exactly the 36 available achievements"
 unique(x["group"] for x in fates)
 unique(x["name"] for x in fates)
 tech_by_key = {x["name_key"]: {l["level"] for l in x["levels"]} for x in techs}

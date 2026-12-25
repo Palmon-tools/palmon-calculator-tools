@@ -4,13 +4,12 @@ import XCTest
 
 final class FateCalculatorTests:XCTestCase {
     private struct FixtureSet:Decodable {
-        let sourceCommit:String
+        let sourceBlob:String
         let cases:[Fixture]
     }
     private struct Fixture:Decodable {
         let name:String
         let stages:[String:Int]
-        let showHidden:Bool
         let hideDone:Bool
         let query:String
         let totals:FateTotals
@@ -22,18 +21,18 @@ final class FateCalculatorTests:XCTestCase {
         for _ in 0..<6 {url.deleteLastPathComponent()}
         return FateCalculator(catalog:try CatalogLoader.load(directory:url).fates)
     }
-    func testNineActualWebGoldensForAll39Fates()throws {
+    func testNineActualWebGoldensForAll36Fates()throws {
         let c=try calculator()
         let url=try XCTUnwrap(Bundle.module.url(forResource:"fate_reference",withExtension:"json"))
         let set=try JSONDecoder().decode(FixtureSet.self,from:Data(contentsOf:url))
-        XCTAssertEqual(set.sourceCommit,"9f5875bd8f99fe1b595d5944b5989d973241b4f3")
+        XCTAssertEqual(set.sourceBlob,"6b6bb63982cfac2dd691ac5d6c6abcb3d92171a7")
         XCTAssertEqual(set.cases.count,9)
         for f in set.cases {
             let p=FateProgress(stages:f.stages)
-            let actual=try c.evaluate(p,showHidden:f.showHidden)
+            let actual=try c.evaluate(p)
             XCTAssertEqual(actual.totals,f.totals,f.name)
             XCTAssertEqual(actual.fates,f.perFate,f.name)
-            XCTAssertEqual(c.filtered(p,showHidden:f.showHidden,hideDone:f.hideDone,query:f.query).map(\.group),f.visible,f.name)
+            XCTAssertEqual(c.filtered(p,hideDone:f.hideDone,query:f.query).map(\.group),f.visible,f.name)
         }
     }
     func testStageZeroFreeActivationAndFinalStage()throws {
@@ -47,20 +46,23 @@ final class FateCalculatorTests:XCTestCase {
         XCTAssertTrue(try c.result(f,progress:six).remaining.isEmpty)
         XCTAssertNil(c.nextCost(f,six))
     }
-    func testHiddenOnlyIncludedWhenEnabled()throws {
+    func testRemovedFatesExcludedFromAllCalculations()throws {
         let c=try calculator()
-        let p=FateProgress(stages:Dictionary(uniqueKeysWithValues:c.fates.map { (String($0.group),6) }))
-        let visible=try c.evaluate(p),full=try c.evaluate(p,showHidden:true)
-        XCTAssertEqual(visible.totals.count,36)
-        XCTAssertEqual(full.totals.count,39)
-        XCTAssertEqual(visible.totals.maxed,36)
-        XCTAssertEqual(full.totals.maxed,39)
-        XCTAssertTrue(full.totals.remaining.isEmpty)
+        let p=FateProgress(stages:Dictionary(uniqueKeysWithValues:c.fates.map { (String($0.group),6) } + [("1",6),("2",6),("3",6)]))
+        let totals=try c.evaluate(p)
+        XCTAssertEqual(Set(c.fates.map(\.group)),Set(4...39))
+        XCTAssertEqual(totals.totals.count,36)
+        XCTAssertEqual(totals.totals.maxed,36)
+        XCTAssertTrue(totals.totals.remaining.isEmpty)
+        for id in ["1","2","3"] {
+            XCTAssertNil(totals.fates[id])
+            XCTAssertNil(c.normalized(p).stages[id])
+        }
     }
     func testStageAbsoluteNotCumulativeAndPercentSeparate()throws {
         let c=try calculator()
         let p=FateProgress(stages:Dictionary(uniqueKeysWithValues:c.fates.map { (String($0.group),6) }))
-        let actual=try c.evaluate(p,showHidden:true)
+        let actual=try c.evaluate(p)
         XCTAssertEqual(actual.totals.power,c.fates.reduce(0) { $0 + ($1.levels.last?.power ?? 0) })
         XCTAssertNotNil(actual.totals.stats["All Palmon Attack"])
         XCTAssertNotNil(actual.totals.stats["All Palmon Attack|%"])
@@ -78,8 +80,8 @@ final class FateCalculatorTests:XCTestCase {
     }
     func testImportLimitsAndUnknownKeys()throws {
         let c=try calculator()
-        let p=try FateLegacyFormat.importStages(Data("{\"1\":99,\"2\":-5,\"3\":\"4junk\",\"99999\":6}".utf8),calculator:c)
-        XCTAssertEqual(p.stages,["1":6,"2":0,"3":4])
+        let p=try FateLegacyFormat.importStages(Data("{\"1\":6,\"2\":6,\"3\":6,\"4\":99,\"5\":-5,\"6\":\"4junk\",\"99999\":6}".utf8),calculator:c)
+        XCTAssertEqual(p.stages,["4":6,"5":0,"6":4])
         XCTAssertEqual(try FateLegacyFormat.importStages(FateLegacyFormat.exportStages(p,calculator:c),calculator:c),p)
         XCTAssertThrowsError(try FateLegacyFormat.importStages(Data("{\"99999\":6}".utf8),calculator:c))
         XCTAssertThrowsError(try FateLegacyFormat.importStages(Data("[]".utf8),calculator:c))

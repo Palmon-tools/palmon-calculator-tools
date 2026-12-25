@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "合計は検索や完了フィルタに関係なく、対象の実績すべてを含みます。";
 "Total bonuses" = "合計ボーナス";
 "No achievement activated yet." = "有効化された実績はまだありません。";
-"Show achievements hidden in source data" = "元データで非表示の実績を表示";
 "Hide stage VI" = "段階VIを非表示";
 "No matching achievements" = "該当する実績がありません";
-"Hidden in source data" = "元データで非表示";
 "Not activated" = "未有効化";
 "Import stages" = "段階をインポート";
 "Export stages" = "段階をエクスポート";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "全実績を段階VIに設定";
 "Replace saved stages" = "保存した段階を置換";
 "Search achievements, Palmon or bonuses" = "実績、Palmon、ボーナスを検索";
-"This changes all saved achievement stages, including achievements hidden in source data." = "元データで非表示の実績を含む、保存済みの全実績段階が変更されます。";
-"Hidden in source data; in-game availability unverified" = "元データで非表示。ゲーム内での利用可否は未確認";
+"This changes all saved achievement stages." = "保存済みの全実績段階が変更されます。";
 "Current stage" = "現在の段階";
 "Activation at stage I is free once all required Palmon and conditions are met." = "必要なPalmonと条件を満たすと段階Iは無料で有効化できます。";
 "Required Palmon" = "必要なPalmon";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "ゲーム名は提供された翻訳ファイルを使用します。欠落名は代替値を使用し、資源名は暫定の場合があります。比較用に原文を表示します。";
 "game.5★ UR Palmon Shards (any selected)" = "5★ UR Palmonの欠片（任意選択）";
 "game.A Mon of Ice and Fire" = "A Mon of Ice and Fire";
-"game.A Whole New World" = "A Whole New World";
 "game.Ace" = "最高峰の報酬";
 "game.Adept Academic" = "Adept Academic";
 "game.Advance Drive I" = "Advance Drive I";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "All Fire Palmon Attack";
 "game.All Fire Palmon Defense" = "All Fire Palmon Defense";
 "game.All Fire Palmon HP" = "All Fire Palmon HP";
-"game.All Palmon Accuracy" = "All Palmon Accuracy";
 "game.All Palmon Armigo Capacity" = "All Palmon Armigo Capacity";
 "game.All Palmon Attack" = "All Palmon Attack";
 "game.All Palmon Crit Damage" = "All Palmon Crit Damage";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "戦線突破III";
 "game.Breakthrough IV" = "戦線突破IV";
 "game.Brick Kiln" = "Brick Kiln";
-"game.Bullseye!" = "Bullseye!";
 "game.Burn! My Cosmos!" = "Burn! My Cosmos!";
 "game.Call of the Earth" = "Call of the Earth";
 "game.Camel Post" = "Camel Post";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "Hut Expansion I";
 "game.Hut Expansion II" = "Hut Expansion II";
 "game.Hut Expansion III" = "Hut Expansion III";
-"game.I Can Do This All Day" = "I Can Do This All Day";
 "game.Ignore Damage Boost" = "Ignore Damage Boost";
 "game.Ignore Damage Reduction" = "Ignore Damage Reduction";
 "game.Ingenuity I" = "Ingenuity I";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "Rescue Capacity III";
 "game.Riptide I" = "激流の猛攻Ⅰ";
 "game.Riptide II" = "激流の猛攻Ⅱ";
-"game.SR Palmon Omni-Token" = "SR Palmon万能トークン";
-"game.SSR Palmon Omni-Token" = "SSR Palmon万能トークン";
 "game.Scout Squads I" = "偵察隊Ⅰ";
 "game.Scout Squads II" = "偵察隊Ⅱ";
 "game.Scout Squads III" = "偵察隊III";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "IV";
 "game.id.common_stage_5_title" = "V";
 "game.id.common_stage_6_title" = "VI";
-"game.id.fate_group_1" = "A Whole New World";
 "game.id.fate_group_10" = "Unmovable Mountain";
 "game.id.fate_group_11" = "Meow Mashup";
 "game.id.fate_group_12" = "Fitness Icons";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "Bipedal Buddies";
 "game.id.fate_group_18" = "Prehistoric Party";
 "game.id.fate_group_19" = "A Mon of Ice and Fire";
-"game.id.fate_group_2" = "I Can Do This All Day";
 "game.id.fate_group_20" = "Tempest Breaker";
 "game.id.fate_group_21" = "Million Volts";
 "game.id.fate_group_22" = "Call of the Earth";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "Mythbearer";
 "game.id.fate_group_28" = "Undercurrents and Blessed Rain";
 "game.id.fate_group_29" = "When Lightning Howls";
-"game.id.fate_group_3" = "Bullseye!";
 "game.id.fate_group_30" = "Echoes of Eternity";
 "game.id.fate_group_31" = "Phantom Flames and the Crimson Sun";
 "game.id.fate_group_32" = "Pact of the Azure Waves";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "Burn! My Cosmos!";
 "game.id.fate_group_8" = "It's Over 9000!";
 "game.id.fate_group_9" = "Critical Hit";
-"game.id.hero_203201" = "グラフィッティ";
-"game.id.hero_203203" = "モフモナ";
-"game.id.hero_203206" = "ペンテイ";
 "game.id.hero_204005" = "ライウーン";
-"game.id.hero_204006" = "ドリルガメ";
-"game.id.hero_204007" = "カレイダカ";
-"game.id.hero_204009" = "オコベリー";
-"game.id.hero_204012" = "モリシカ";
-"game.id.hero_204013" = "ヴォルケイヌ";
 "game.id.hero_205001" = "コジロ";
 "game.id.hero_205002" = "ハロケロ";
 "game.id.hero_205003" = "ファヴィラ";

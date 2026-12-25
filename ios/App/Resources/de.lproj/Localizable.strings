@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "Die Gesamtsummen berücksichtigen alle einbezogenen Erfolge, unabhängig von Such- und Abschlussfiltern.";
 "Total bonuses" = "Gesamtboni";
 "No achievement activated yet." = "Noch kein Erfolg aktiviert.";
-"Show achievements hidden in source data" = "In Quelldaten ausgeblendete Erfolge anzeigen";
 "Hide stage VI" = "Stufe VI ausblenden";
 "No matching achievements" = "Keine passenden Erfolge";
-"Hidden in source data" = "In Quelldaten ausgeblendet";
 "Not activated" = "Nicht aktiviert";
 "Import stages" = "Stufen importieren";
 "Export stages" = "Stufen exportieren";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "Alle auf Stufe VI setzen";
 "Replace saved stages" = "Gespeicherte Stufen ersetzen";
 "Search achievements, Palmon or bonuses" = "Erfolge, Palmon oder Boni suchen";
-"This changes all saved achievement stages, including achievements hidden in source data." = "Dies ändert alle gespeicherten Erfolgsstufen einschließlich der in Quelldaten ausgeblendeten Erfolge.";
-"Hidden in source data; in-game availability unverified" = "In Quelldaten ausgeblendet; Verfügbarkeit im Spiel nicht bestätigt";
+"This changes all saved achievement stages." = "Dies ändert alle gespeicherten Erfolgsstufen.";
 "Current stage" = "Aktuelle Stufe";
 "Activation at stage I is free once all required Palmon and conditions are met." = "Stufe I ist kostenlos, sobald alle benötigten Palmon und Bedingungen erfüllt sind.";
 "Required Palmon" = "Benötigte Palmon";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "Die Spielnamen stammen aus der bereitgestellten Übersetzungsdatei. Fehlende Namen verwenden deren Ersatzwerte; Ressourcenbezeichnungen können vorläufig sein. Originalnamen bleiben zum Abgleich verfügbar.";
 "game.5★ UR Palmon Shards (any selected)" = "5★ UR-Palmon-Fragmente (freie Wahl)";
 "game.A Mon of Ice and Fire" = "Ein Mon von Eis und Feuer";
-"game.A Whole New World" = "Eine ganz neue Welt";
 "game.Ace" = "Ass";
 "game.Adept Academic" = "Gelehrter Akademiker";
 "game.Advance Drive I" = "Vorpresch-Trieb I";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "Angriff aller Feuer-Palmon";
 "game.All Fire Palmon Defense" = "Verteidigung aller Feuer-Palmon";
 "game.All Fire Palmon HP" = "HP aller Feuer-Palmon";
-"game.All Palmon Accuracy" = "Zielgenauigkeit aller Palmon";
 "game.All Palmon Armigo Capacity" = "Armigo-Kapazität aller Palmon";
 "game.All Palmon Attack" = "Angriff aller Palmon";
 "game.All Palmon Crit Damage" = "KRIT-Schaden aller Palmon";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "Durchbruch III";
 "game.Breakthrough IV" = "Durchbruch IV";
 "game.Brick Kiln" = "Ziegelofen";
-"game.Bullseye!" = "Genau ins Schwarze!";
 "game.Burn! My Cosmos!" = "Brenne! Mein Kosmos!";
 "game.Call of the Earth" = "Ruf der Erde";
 "game.Camel Post" = "Kamelpost";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "Hütten-Erweiterung I";
 "game.Hut Expansion II" = "Hütten-Erweiterung II";
 "game.Hut Expansion III" = "Hütten-Erweiterung III";
-"game.I Can Do This All Day" = "Das kann ich den ganzen Tag machen";
 "game.Ignore Damage Boost" = "Ignore Damage Boost";
 "game.Ignore Damage Reduction" = "Ignore Damage Reduction";
 "game.Ingenuity I" = "Findigkeit I";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "Rettungs-Kapazität III";
 "game.Riptide I" = "Unterströmung I";
 "game.Riptide II" = "Unterströmung II";
-"game.SR Palmon Omni-Token" = "SR Palmon-Universalmarke";
-"game.SSR Palmon Omni-Token" = "SSR Palmon-Universalmarke";
 "game.Scout Squads I" = "Späher-Trupps I";
 "game.Scout Squads II" = "Späher-Trupps II";
 "game.Scout Squads III" = "Späher-Trupps III";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "IV";
 "game.id.common_stage_5_title" = "V";
 "game.id.common_stage_6_title" = "VI";
-"game.id.fate_group_1" = "Eine ganz neue Welt";
 "game.id.fate_group_10" = "Unbeweglicher Berg";
 "game.id.fate_group_11" = "Miau-Mix";
 "game.id.fate_group_12" = "Fitness-Ikone";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "Zweibeiner-Kumpels";
 "game.id.fate_group_18" = "Prähistorische Party";
 "game.id.fate_group_19" = "Ein Mon von Eis und Feuer";
-"game.id.fate_group_2" = "Das kann ich den ganzen Tag machen";
 "game.id.fate_group_20" = "Sturmbrecher";
 "game.id.fate_group_21" = "Millionen Volt";
 "game.id.fate_group_22" = "Ruf der Erde";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "Mythenträger";
 "game.id.fate_group_28" = "Unterströmungen und gesegneter Regen";
 "game.id.fate_group_29" = "Wenn der Blitz heult";
-"game.id.fate_group_3" = "Genau ins Schwarze!";
 "game.id.fate_group_30" = "Echos der Ewigkeit";
 "game.id.fate_group_31" = "Phantomflammen und die blutrote Sonne";
 "game.id.fate_group_32" = "Pakt der Azurwellen";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "Brenne! Mein Kosmos!";
 "game.id.fate_group_8" = "Über 9000!";
 "game.id.fate_group_9" = "Kritischer Treffer";
-"game.id.hero_203201" = "Graffitty";
-"game.id.hero_203203" = "Flouffant";
-"game.id.hero_203206" = "Auktyke";
 "game.id.hero_204005" = "Thunderclawd";
-"game.id.hero_204006" = "Terrastudo";
-"game.id.hero_204007" = "Incineraptor";
-"game.id.hero_204009" = "Bruiseberry";
-"game.id.hero_204012" = "Cerverdant";
-"game.id.hero_204013" = "Vulcanid";
 "game.id.hero_205001" = "Barkplug";
 "game.id.hero_205002" = "Ninjump";
 "game.id.hero_205003" = "Lucidina";

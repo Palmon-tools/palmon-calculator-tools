@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "Totals include all selected available achievements, independent of search and completion filters.";
 "Total bonuses" = "Total bonuses";
 "No achievement activated yet." = "No achievement activated yet.";
-"Show achievements hidden in source data" = "Show achievements hidden in source data";
 "Hide stage VI" = "Hide stage VI";
 "No matching achievements" = "No matching achievements";
-"Hidden in source data" = "Hidden in source data";
 "Not activated" = "Not activated";
 "Import stages" = "Import stages";
 "Export stages" = "Export stages";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "Set all to stage VI";
 "Replace saved stages" = "Replace saved stages";
 "Search achievements, Palmon or bonuses" = "Search achievements, Palmon or bonuses";
-"This changes all saved achievement stages, including achievements hidden in source data." = "This changes all saved achievement stages, including achievements hidden in source data.";
-"Hidden in source data; in-game availability unverified" = "Hidden in source data; in-game availability unverified";
+"This changes all saved achievement stages." = "This changes all saved achievement stages.";
 "Current stage" = "Current stage";
 "Activation at stage I is free once all required Palmon and conditions are met." = "Activation at stage I is free once all required Palmon and conditions are met.";
 "Required Palmon" = "Required Palmon";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison.";
 "game.5★ UR Palmon Shards (any selected)" = "5★ UR Palmon Shards (any selected)";
 "game.A Mon of Ice and Fire" = "A Mon of Ice and Fire";
-"game.A Whole New World" = "A Whole New World";
 "game.Ace" = "Ace";
 "game.Adept Academic" = "Adept Academic";
 "game.Advance Drive I" = "Advance Drive I";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "All Fire Palmon Attack";
 "game.All Fire Palmon Defense" = "All Fire Palmon Defense";
 "game.All Fire Palmon HP" = "All Fire Palmon HP";
-"game.All Palmon Accuracy" = "All Palmon Accuracy";
 "game.All Palmon Armigo Capacity" = "All Palmon Armigo Capacity";
 "game.All Palmon Attack" = "All Palmon Attack";
 "game.All Palmon Crit Damage" = "All Palmon Crit Damage";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "Breakthrough III";
 "game.Breakthrough IV" = "Breakthrough IV";
 "game.Brick Kiln" = "Brick Kiln";
-"game.Bullseye!" = "Bullseye!";
 "game.Burn! My Cosmos!" = "Burn! My Cosmos!";
 "game.Call of the Earth" = "Call of the Earth";
 "game.Camel Post" = "Camel Post";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "Hut Expansion I";
 "game.Hut Expansion II" = "Hut Expansion II";
 "game.Hut Expansion III" = "Hut Expansion III";
-"game.I Can Do This All Day" = "I Can Do This All Day";
 "game.Ignore Damage Boost" = "Ignore Damage Boost";
 "game.Ignore Damage Reduction" = "Ignore Damage Reduction";
 "game.Ingenuity I" = "Ingenuity I";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "Rescue Capacity III";
 "game.Riptide I" = "Riptide I";
 "game.Riptide II" = "Riptide II";
-"game.SR Palmon Omni-Token" = "SR Palmon Omni-Token";
-"game.SSR Palmon Omni-Token" = "SSR Palmon Omni-Token";
 "game.Scout Squads I" = "Scout Squads I";
 "game.Scout Squads II" = "Scout Squads II";
 "game.Scout Squads III" = "Scout Squads III";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "IV";
 "game.id.common_stage_5_title" = "V";
 "game.id.common_stage_6_title" = "VI";
-"game.id.fate_group_1" = "A Whole New World";
 "game.id.fate_group_10" = "Unmovable Mountain";
 "game.id.fate_group_11" = "Meow Mashup";
 "game.id.fate_group_12" = "Fitness Icons";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "Bipedal Buddies";
 "game.id.fate_group_18" = "Prehistoric Party";
 "game.id.fate_group_19" = "A Mon of Ice and Fire";
-"game.id.fate_group_2" = "I Can Do This All Day";
 "game.id.fate_group_20" = "Tempest Breaker";
 "game.id.fate_group_21" = "Million Volts";
 "game.id.fate_group_22" = "Call of the Earth";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "Mythbearer";
 "game.id.fate_group_28" = "Undercurrents and Blessed Rain";
 "game.id.fate_group_29" = "When Lightning Howls";
-"game.id.fate_group_3" = "Bullseye!";
 "game.id.fate_group_30" = "Echoes of Eternity";
 "game.id.fate_group_31" = "Phantom Flames and the Crimson Sun";
 "game.id.fate_group_32" = "Pact of the Azure Waves";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "Burn! My Cosmos!";
 "game.id.fate_group_8" = "It's Over 9000!";
 "game.id.fate_group_9" = "Critical Hit";
-"game.id.hero_203201" = "Graffitty";
-"game.id.hero_203203" = "Flouffant";
-"game.id.hero_203206" = "Auktyke";
 "game.id.hero_204005" = "Thunderclawd";
-"game.id.hero_204006" = "Terrastudo";
-"game.id.hero_204007" = "Incineraptor";
-"game.id.hero_204009" = "Bruiseberry";
-"game.id.hero_204012" = "Cerverdant";
-"game.id.hero_204013" = "Vulcanid";
 "game.id.hero_205001" = "Barkplug";
 "game.id.hero_205002" = "Ninjump";
 "game.id.hero_205003" = "Lucidina";

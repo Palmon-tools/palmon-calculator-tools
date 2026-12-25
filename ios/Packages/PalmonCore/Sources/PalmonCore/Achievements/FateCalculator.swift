@@ -40,7 +40,7 @@ public enum FateCalculationError: LocalizedError {
 public struct FateCalculator: Sendable {
     public let fates: [Fate]
     public init(catalog: FateCatalog) {
-        fates = catalog.fates.sorted { $0.rank == $1.rank ? $0.group < $1.group : $0.rank < $1.rank }
+        fates = catalog.fates.filter { !$0.hidden && ![1, 2, 3].contains($0.group) }.sorted { $0.rank == $1.rank ? $0.group < $1.group : $0.rank < $1.rank }
     }
     public static let roman = ["0","I","II","III","IV","V","VI"]
     public func stage(_ fate:Fate, _ progress:FateProgress) -> Int {
@@ -68,10 +68,10 @@ public struct FateCalculator: Sendable {
               let target=Self.roman.firstIndex(of:requirement.stage) else { return false }
         return stage(required,progress)>=target
     }
-    public func filtered(_ progress:FateProgress, showHidden:Bool, hideDone:Bool, query:String)->[Fate] {
+    public func filtered(_ progress:FateProgress, hideDone:Bool, query:String)->[Fate] {
         let q=query.trimmingCharacters(in:.whitespacesAndNewlines).lowercased()
         return fates.filter { f in
-            (showHidden || !f.hidden) && (!hideDone || stage(f,progress)<6) &&
+            (!hideDone || stage(f,progress)<6) &&
             (q.isEmpty || f.name.lowercased().contains(q) ||
              f.heroes.contains(where: { $0.name.lowercased().contains(q) }) ||
              (f.levels.first?.stats.contains(where: { $0.name.lowercased().contains(q) }) ?? false))
@@ -102,13 +102,12 @@ public struct FateCalculator: Sendable {
         }
         return FateResult(stage:st,remaining:remaining,stats:stats,power:current?.power ?? 0)
     }
-    public func evaluate(_ progress:FateProgress, showHidden:Bool=false)throws->FateSnapshot {
+    public func evaluate(_ progress:FateProgress)throws->FateSnapshot {
         var perFate:[String:FateResult]=[:], remaining:ResourceAmounts=[:], stats:ResourceAmounts=[:]
         var power:Int64=0, active=0, maxed=0, count=0
         for fate in fates {
             let r=try result(fate,progress:progress)
             perFate[String(fate.group)]=r
-            if !showHidden && fate.hidden { continue }
             count += 1
             if r.stage>0 { active += 1 }
             if r.stage==6 { maxed += 1 }

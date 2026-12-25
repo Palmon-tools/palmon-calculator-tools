@@ -134,10 +134,8 @@
 "Totals include all selected available achievements, independent of search and completion filters." = "总计包含所选范围内所有成就，不受搜索及完成筛选影响。";
 "Total bonuses" = "总加成";
 "No achievement activated yet." = "尚未激活任何成就。";
-"Show achievements hidden in source data" = "显示源数据中隐藏的成就";
 "Hide stage VI" = "隐藏VI阶";
 "No matching achievements" = "没有匹配的成就";
-"Hidden in source data" = "源数据中隐藏";
 "Not activated" = "未激活";
 "Import stages" = "导入阶段";
 "Export stages" = "导出阶段";
@@ -145,8 +143,7 @@
 "Set all to stage VI" = "全部设为VI阶";
 "Replace saved stages" = "替换已保存阶段";
 "Search achievements, Palmon or bonuses" = "搜索成就、Palmon或加成";
-"This changes all saved achievement stages, including achievements hidden in source data." = "这将更改所有已保存的成就阶段，包括源数据中隐藏的成就。";
-"Hidden in source data; in-game availability unverified" = "源数据中隐藏；游戏内可用性尚未确认";
+"This changes all saved achievement stages." = "这将更改所有已保存的成就阶段。";
 "Current stage" = "当前阶段";
 "Activation at stage I is free once all required Palmon and conditions are met." = "满足所需Palmon及条件后，可免费激活I阶。";
 "Required Palmon" = "所需Palmon";
@@ -171,7 +168,6 @@
 "Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison." = "游戏名称使用提供的翻译文件。缺失名称使用其备用文本；资源名称可能为暂定译名。保留原名以供核对。";
 "game.5★ UR Palmon Shards (any selected)" = "5★ UR Palmon碎片（任选）";
 "game.A Mon of Ice and Fire" = "冰与火之歌";
-"game.A Whole New World" = "新世界与新伙伴！";
 "game.Ace" = "巅峰奖励";
 "game.Adept Academic" = "熟练研究";
 "game.Advance Drive I" = "奔袭本能 Ⅰ";
@@ -206,7 +202,6 @@
 "game.All Fire Palmon Attack" = "全体火系帕萌攻击力";
 "game.All Fire Palmon Defense" = "全体火系帕萌防御力";
 "game.All Fire Palmon HP" = "全体火系帕萌生命";
-"game.All Palmon Accuracy" = "全体帕萌命中";
 "game.All Palmon Armigo Capacity" = "全体帕萌携带阿米哥士兵数";
 "game.All Palmon Attack" = "全体帕萌攻击力";
 "game.All Palmon Crit Damage" = "全体帕萌暴击伤害";
@@ -266,7 +261,6 @@
 "game.Breakthrough III" = "冲破阵线III";
 "game.Breakthrough IV" = "冲破阵线IV";
 "game.Brick Kiln" = "砖块厂";
-"game.Bullseye!" = "精准出击！";
 "game.Burn! My Cosmos!" = "燃烧吧！小宇宙！";
 "game.Call of the Earth" = "大地呼唤";
 "game.Camel Post" = "骆驼驿站";
@@ -504,7 +498,6 @@
 "game.Hut Expansion I" = "基地改造 Ⅰ";
 "game.Hut Expansion II" = "基地改造 Ⅱ";
 "game.Hut Expansion III" = "基地改造 Ⅲ";
-"game.I Can Do This All Day" = "我可以和你耗上一整天";
 "game.Ignore Damage Boost" = "忽视增伤";
 "game.Ignore Damage Reduction" = "忽视减伤";
 "game.Ingenuity I" = "匠心独运I";
@@ -644,8 +637,6 @@
 "game.Rescue Capacity III" = "营救保障 Ⅲ";
 "game.Riptide I" = "激流强攻Ⅰ";
 "game.Riptide II" = "激流强攻Ⅱ";
-"game.SR Palmon Omni-Token" = "SR Palmon万能代币";
-"game.SSR Palmon Omni-Token" = "SSR Palmon万能代币";
 "game.Scout Squads I" = "勘探小队Ⅰ";
 "game.Scout Squads II" = "勘探小队Ⅱ";
 "game.Scout Squads III" = "勘探小队III";
@@ -798,7 +789,6 @@
 "game.id.common_stage_4_title" = "IV";
 "game.id.common_stage_5_title" = "V";
 "game.id.common_stage_6_title" = "VI";
-"game.id.fate_group_1" = "新世界与新伙伴！";
 "game.id.fate_group_10" = "不动如山";
 "game.id.fate_group_11" = "喵星人大作战";
 "game.id.fate_group_12" = "明日的健美之星";
@@ -809,7 +799,6 @@
 "game.id.fate_group_17" = "帕萌运动员";
 "game.id.fate_group_18" = "蛮荒巨兽";
 "game.id.fate_group_19" = "冰与火之歌";
-"game.id.fate_group_2" = "我可以和你耗上一整天";
 "game.id.fate_group_20" = "怒涛之终";
 "game.id.fate_group_21" = "百万伏特";
 "game.id.fate_group_22" = "大地呼唤";
@@ -820,7 +809,6 @@
 "game.id.fate_group_27" = "神话的见证者";
 "game.id.fate_group_28" = "暗流与甘霖";
 "game.id.fate_group_29" = "电光呼啸时";
-"game.id.fate_group_3" = "精准出击！";
 "game.id.fate_group_30" = "亘古之回响";
 "game.id.fate_group_31" = "幻焰与赤日";
 "game.id.fate_group_32" = "沧澜之约";
@@ -837,15 +825,7 @@
 "game.id.fate_group_7" = "燃烧吧！小宇宙！";
 "game.id.fate_group_8" = "战力已爆表！";
 "game.id.fate_group_9" = "暴击杀手！";
-"game.id.hero_203201" = "涂鸦喵";
-"game.id.hero_203203" = "萌绒娜";
-"game.id.hero_203206" = "企鹅帝";
 "game.id.hero_204005" = "雷云兽";
-"game.id.hero_204006" = "钻旋龟";
-"game.id.hero_204007" = "火翎鹰";
-"game.id.hero_204009" = "暴怒莓";
-"game.id.hero_204012" = "森角鹿";
-"game.id.hero_204013" = "炽烈犬";
 "game.id.hero_205001" = "柯吉罗";
 "game.id.hero_205002" = "破浪蛙";
 "game.id.hero_205003" = "幻梦薇拉";

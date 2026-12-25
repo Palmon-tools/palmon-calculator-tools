@@ -6,7 +6,6 @@ import PalmonCore
 final class FateViewModel: ObservableObject {
     @Published private(set) var progress=FateProgress()
     @Published private(set) var visibleSnapshot:FateSnapshot?
-    @Published private(set) var fullSnapshot:FateSnapshot?
     @Published private(set) var storageBlocked=false
     @Published var errorMessage:String?
     let calculator:FateCalculator
@@ -22,16 +21,15 @@ final class FateViewModel: ObservableObject {
         } catch { storageBlocked=true;errorMessage=error.localizedDescription }
         do {
             visibleSnapshot=try calculator.evaluate(progress)
-            fullSnapshot=try calculator.evaluate(progress,showHidden:true)
         } catch { errorMessage=error.localizedDescription }
     }
     @discardableResult func commit(_ candidate:FateProgress)->Bool {
         guard !storageBlocked,let store else { return false }
         do {
             let p=calculator.normalized(candidate)
-            let visible=try calculator.evaluate(p),full=try calculator.evaluate(p,showHidden:true)
+            let visible=try calculator.evaluate(p)
             try store.save(p)
-            progress=p;visibleSnapshot=visible;fullSnapshot=full;errorMessage=nil
+            progress=p;visibleSnapshot=visible;errorMessage=nil
             return true
         } catch { errorMessage=error.localizedDescription;return false }
     }
@@ -70,7 +68,6 @@ private func stageLabel(_ stage:Int)->String {
 
 struct FateCalculatorView:View {
     @ObservedObject var model:FateViewModel
-    @State private var showHidden=false
     @State private var hideDone=false
     @State private var query=""
     @State private var action:FateAction?
@@ -79,13 +76,13 @@ struct FateCalculatorView:View {
     @State private var exporting=false
     @State private var document=FateDocument()
     private var rows:[Fate] {
-        model.calculator.filtered(model.progress,showHidden:showHidden,hideDone:hideDone,query:"").filter { fate in
+        model.calculator.filtered(model.progress,hideDone:hideDone,query:"").filter { fate in
             GameText.matches(fate.name, query, key: "fate_group_\(fate.group)") ||
             fate.heroes.contains { GameText.matches($0.name, query, key: "hero_\($0.id)") } ||
             fate.levels.contains { level in level.stats.contains { GameText.matches($0.name, query) } }
         }
     }
-    private var snapshot:FateSnapshot? { showHidden ? model.fullSnapshot : model.visibleSnapshot }
+    private var snapshot:FateSnapshot? { model.visibleSnapshot }
     var body:some View {
         List {
             if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled) }
@@ -104,7 +101,6 @@ struct FateCalculatorView:View {
                 }
             }
             Section("Achievements") {
-                Toggle("Show achievements hidden in source data",isOn:$showHidden)
                 Toggle("Hide stage VI",isOn:$hideDone)
                 if rows.isEmpty { Text("No matching achievements").foregroundStyle(.secondary) }
                 ForEach(rows) { fate in
@@ -119,7 +115,6 @@ struct FateCalculatorView:View {
                                         CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 32, fallback: "pawprint")
                                     }
                                 }
-                                if fate.hidden { Text("Hidden in source data").font(.caption).foregroundStyle(.orange) }
                                 Text(verbatim:fate.heroes.map { GameText.name($0.name, key: "hero_\($0.id)") }.joined(separator:" · ")).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                             }
                             Spacer(minLength:8)
@@ -162,7 +157,7 @@ struct FateCalculatorView:View {
                 case .imported(let p):model.commit(p)
                 }
             }
-        } message:{_ in Text("This changes all saved achievement stages, including achievements hidden in source data.")}
+        } message:{_ in Text("This changes all saved achievement stages.")}
     }
 }
 
@@ -176,7 +171,6 @@ private struct FateDetailView:View {
                 Text(verbatim:fate.name).font(.caption).foregroundStyle(.secondary)
             }
             if let error=model.errorMessage {Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled)}
-            if fate.hidden {Text("Hidden in source data; in-game availability unverified").foregroundStyle(.orange)}
             Section {
                 Picker("Current stage",selection:Binding(get:{st},set:{model.setStage(fate,$0)})) {
                     Text("Not activated").tag(0)
@@ -208,7 +202,7 @@ private struct FateDetailView:View {
                 if fate.baseLevel==0 && !(fate.openDay>0 && fate.openDay<9999) && fate.seasonDay.count<2 && fate.requiresFate==nil && !fate.hidden {Text("Available from start")}
                 Text("Requirements are planning information, not a restriction on editing your saved progress.").font(.caption).foregroundStyle(.secondary)
             }
-            if let r=model.fullSnapshot?.fates[String(fate.group)] {
+            if let r=model.visibleSnapshot?.fates[String(fate.group)] {
                 Section("Current bonus") {
                     LabeledContent("Achievement power") {ResourceAmountText(amount:r.power)}
                     if r.stats.isEmpty {Text("No achievement activated yet.").foregroundStyle(.secondary)}
