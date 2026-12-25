@@ -1,0 +1,101 @@
+# M8 — App Store release preparation (draft, 0.8.0 / build 22)
+
+Internal-only Build 21 is the current beta. Keep it installed while testing. Build 22 is a technical follow-up, not a released binary. No external group, main merge, GitHub Pages deployment or store submission is authorized by this preparation alone.
+
+## Confirmed product information
+
+- Name: Palmon Tools; bundle ID: com.palmontools.app.
+- Operator name supplied by Marcel: Marcel Luy – Yutiforge. Address supplied privately with conditional publication only if required; do not put it into Git history until publication necessity/approval resolved.
+- Support email: kontakt.yutiforge@gmail.com.
+- Website confirmed by owner: https://palmon-tools.github.io/palmon-calculator-tools/index.html
+- Intended Support URL: https://palmon-tools.github.io/palmon-calculator-tools/support.html
+- Intended Privacy URL: https://palmon-tools.github.io/palmon-calculator-tools/privacy.html
+- These new URLs remain pending deployment and testing. Do not enter the privacy URL in App Store Connect as final until the draft is finalized, available publicly, and accessible in app settings.
+- Pricing: free, entirely noncommercial; no ads, subscription, IAP, donations, affiliate links.
+- Primary category proposal: Utilities. No claim of official game affiliation.
+
+## Proposed localized product metadata
+
+Drafts for review, not official game terminology. Use language-appropriate app store locale variants; verify exact field limits and local copy in App Store Connect. Keep name Palmon Tools.
+
+| Locale | Subtitle | Keywords |
+|---|---|---|
+| en | Research & upgrade planner | research,buildings,achievements,calculator,resources,upgrade,planner |
+| de | Forschung & Upgrade-Planer | Forschung,Gebäude,Erfolge,Ressourcen,Rechner,Planer |
+| ja | 研究・建設の計画ツール | 研究,建設,実績,計算 |
+| ko | 연구 및 건설 계획 도구 | 연구,건설,업적,계산 |
+| zh-Hans | 研究与建造规划工具 | 研究,建造,成就,计算 |
+| zh-Hant | 研究與建造規劃工具 | 研究,建造,成就,計算 |
+| th | วางแผนวิจัยและอัปเกรด | วิจัย,อาคาร,คำนวณ |
+
+### English
+
+Plan your next upgrades with Palmon Tools, an independent, noncommercial community calculator.
+
+- Research: calculate remaining resource requirements and research work time using your progress and bonuses.
+- Buildings: select building levels and targets, and calculate the remaining resources and construction work time.
+- Achievements: plan stages, view requirements, costs and bonuses.
+- Dashboard: see remaining research and building upgrades at a glance.
+- Profiles: keep progress for different setups locally and export a backup.
+- Help: find explanations next to inputs, including screenshots where available.
+
+The bundled catalog works offline; catalog updates require an internet connection. No game login is required. Choose from English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese or Thai. This independent, noncommercial community project is not affiliated with or endorsed by the game publisher. Results are planning estimates, not live game values or calendar completion dates.
+
+### Deutsch
+
+Plane deine nächsten Upgrades mit Palmon Tools, einem unabhängigen, nichtkommerziellen Community-Rechner.
+
+- Forschung: verbleibende Ressourcen und Forschungsdauer anhand deiner Stufen und Boni berechnen.
+- Gebäude: aktuelle Stufen und Ziele festlegen, Restbedarf und Bauzeit ermitteln.
+- Erfolge: Stufen, Voraussetzungen, Kosten und Boni einsehen.
+- Dashboard: offene Forschungs- und Gebäude-Upgrades im Überblick.
+- Profile: unterschiedliche Spielstände lokal verwalten und eine Sicherung exportieren.
+- Hilfe: Erklärungen direkt an den Eingaben, bei Bedarf mit Screenshots.
+
+Die mitgelieferten Katalogdaten funktionieren offline; Aktualisierungen benötigen Internet. Kein Spielkonto erforderlich. Sprachen: Deutsch, Englisch, Japanisch, Koreanisch, vereinfachtes und traditionelles Chinesisch sowie Thai. Unabhängiges, nichtkommerzielles Community-Projekt ohne Verbindung oder Empfehlung durch den Spieleherausgeber. Berechnungen dienen der Planung; summierte Arbeitszeiten sind keine kalendarischen Fertigstellungstermine.
+
+### Japanese
+研究、建設、実績のアップグレード計画に役立つコミュニティ向け計算ツールです。現在の進捗、目標、ボーナスを入力し、必要な資源や作業時間を確認できます。プロフィールは端末内に保存され、入力ヘルプも利用できます。ゲームアカウントは不要です。内蔵データはオフラインでも利用できます。データ更新にはインターネット接続が必要です。ゲーム運営元とは関係のない非営利の独立プロジェクトです。
+
+### Korean
+연구, 건설, 업적 업그레이드를 계획하는 커뮤니티 계산 도구입니다. 현재 진행 상황과 목표, 보너스를 입력해 필요한 자원과 작업 시간을 확인하세요. 프로필은 기기에 저장되며 입력 도움말을 제공합니다. 게임 계정이 필요하지 않습니다. 기본 데이터는 오프라인에서도 사용할 수 있으며 데이터 업데이트에는 인터넷 연결이 필요합니다. 게임 운영사와 무관한 독립 비영리 프로젝트입니다.
+
+### Simplified Chinese
+用于规划研究、建筑和成就升级的社区计算工具。输入当前进度、目标和加成，即可查看所需资源和工作时间。可在设备上保存多个档案，并查看输入帮助。无需游戏账号。内置数据支持离线使用，更新数据需要网络连接。本工具为独立的非营利社区项目，与游戏发行商无关联。
+
+### Traditional Chinese
+用於規劃研究、建築和成就升級的社群計算工具。輸入目前進度、目標和加成，即可查看所需資源和工作時間。可在裝置上儲存多個設定檔，並查看輸入說明。無需遊戲帳號。內建資料支援離線使用，更新資料需要網路連線。本工具為獨立的非營利社群專案，與遊戲發行商無關。
+
+### Thai
+เครื่องมือคำนวณจากชุมชนเพื่อวางแผนการวิจัย อาคาร และความสำเร็จ ระบุความคืบหน้า เป้าหมาย และโบนัสเพื่อดูทรัพยากรและเวลาทำงานที่ต้องใช้ จัดเก็บโปรไฟล์บนอุปกรณ์และดูคำแนะนำการกรอกข้อมูลได้ ไม่ต้องใช้บัญชีเกม ข้อมูลในแอปใช้งานแบบออฟไลน์ได้ การอัปเดตข้อมูลต้องเชื่อมต่ออินเทอร์เน็ต โครงการชุมชนอิสระที่ไม่แสวงหากำไรและไม่มีความเกี่ยวข้องกับผู้เผยแพร่เกม
+
+## Screenshots to capture from actual app (no mock gameplay)
+
+1. Home dashboard with realistic anonymous progress.
+2. Technology tree and selected upgrade.
+3. Buildings current/target levels and compact resource amounts.
+4. Achievement stage and required Palmon.
+5. Bonus input help (authorized, anonymous screenshots only).
+6. Profiles or Settings with language selector.
+
+Capture from actual supported iPhone and iPad simulators in the currently accepted App Store Connect sizes. No real player identifiers or private profiles. Capture after final design/metadata acceptance and rights clarification. No generated gameplay or artificial UI screenshots.
+
+## Review checklist
+
+- [ ] Internal beta QA: iPhone device, offline restart, web parity, resources M/B, profiles, backup/restore, language picker, help screenshots, catalog update, scrolling.
+- [ ] Build 22 native preflight and inspect archive Info.plist for ITSAppUsesNonExemptEncryption=false. App currently uses Apple OS HTTPS and integrity hashes, not custom encryption; re-evaluate if functionality changes.
+- [ ] Legal: clarify broader App Store and external TestFlight rights, as publisher response specifically addresses nonprofit community sharing and screenshots. Data, extracted icons and translations also need confirmation.
+- [ ] Operator/website: check whether address publication is required, complete GitHub Pages/provider processing, privacy law and legal notice requirements, determine EU trader status based on actual activity (not merely free price).
+- [ ] Complete actual privacy policy, approve and deploy pages; verify live URLs and add in-app privacy policy link.
+- [ ] App Privacy questionnaire: inspect actual data flows and hosting provider logs; no tracking or app analytics does not automatically settle every disclosure. Review email support, OS backups, data updates and all dependencies; do not submit unverified answers.
+- [ ] Age-rating questionnaire: answer actual utility content and screenshots; do not assume rating.
+- [ ] Review metadata, translations, screenshot sizes and app review notes. No game credentials or demo account required.
+- [ ] Separate owner approval for external beta; upload with a distribution method that permits external testing, then complete applicable beta review. Internal-only Build 21 cannot be reused for external beta.
+- [ ] Separate owner approval for public release and main merge/live site publishing.
+
+Apple references:
+- https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/
+- https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-external-testers/
+- https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/
+- https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
+- https://www.gesetze-im-internet.de/ddg/__5.html

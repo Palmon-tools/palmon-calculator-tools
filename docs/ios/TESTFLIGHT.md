@@ -53,3 +53,7 @@ Apple references:
 - https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype
 - https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/
 - https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/
+
+## Build 22 preparation update
+
+Build 21 is the current internal test. Build 22 is prepared in source only and adds the no-non-exempt-encryption Info.plist declaration. Test on Mac using the same preflight; it additionally inspects the compiled app Info.plist. Review Apple export compliance again if encryption behavior changes. For proposed store metadata, seven locales, website URLs, privacy review and later distribution gates see APP_STORE_RELEASE.md. Do not upload or switch the current test build until the owner is ready. Do not merge main or publish the draft privacy page.

@@ -11,6 +11,7 @@ python3 ios/Scripts/verify_input_help.py
 python3 ios/Scripts/validate_canonical_catalogs.py
 python3 ios/Scripts/verify_catalog_presentation.py
 python3 ios/Scripts/verify_web_baseline.py
+python3 ios/Scripts/verify_web_release.py
 if [[ ${1:-} == --static-only ]]; then
   echo 'Static checks complete; Swift tests and Xcode build not run.'
   exit 0

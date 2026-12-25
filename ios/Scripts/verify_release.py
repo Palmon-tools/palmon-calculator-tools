@@ -30,7 +30,9 @@ assert png[:8] == b'\x89PNG\r\n\x1a\n'
 width, height, bits, color = struct.unpack('>IIBB', png[16:26])
 assert (width, height, bits, color) == (1024, 1024, 8, 2), 'App icon must be opaque RGB'
 assert project.count('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;') == 2
-assert project.count('CURRENT_PROJECT_VERSION = 21;') == 2
+assert project.count('CURRENT_PROJECT_VERSION = 22;') == 2
+assert plistlib.loads((app / 'Info.plist').read_bytes()) == {'ITSAppUsesNonExemptEncryption': False}
+assert project.count('INFOPLIST_FILE = App/Info.plist;') == 2
 assert project.count('MARKETING_VERSION = 0.8.0;') == 2
 assert 'path = Assets.xcassets;' in project and 'path = PrivacyInfo.xcprivacy;' in project
 phase = re.search(r'PBXResourcesBuildPhase;[^\n]*', project).group(0)

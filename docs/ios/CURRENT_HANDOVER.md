@@ -247,3 +247,11 @@ This section supersedes earlier milestone status and placeholder identifiers in 
 ## Build 21 — app icon refinement before first TestFlight upload
 - User selected option D, an independent friendly mascot for the brand. Replaced only the original app icon with newly generated teal/gold botanical dragon holding a calculator with an ascending chart, no existing game character or logo used. Final bundled image is fully opaque RGB PNG, 1024×1024, full bleed.
 - Marketing version 0.8.0 retained; build number incremented to 21. Build 20 archive was created successfully on the user's Mac, but must be superseded by a newly built Build 21 archive for the desired icon. Build 21 native archive and upload remain pending. No changes to app screens, web, catalog data, formulas, profile storage, bundle ID or signing configuration.
+
+## M8 — parallel release preparation (Build 22)
+
+- User reported Build 21 upload and progressed through the export compliance dialog; selected internal-only test for themselves. Device installation and full native beta acceptance are not yet confirmed. Keep Build 21 for current testing.
+- Build 22 retains version 0.8.0 and adds a partial source Info.plist declaring no non-exempt encryption, with verification of the compiled app plist in macOS preflight. Existing calculation, app UI and catalog content are unchanged.
+- New responsive web landing, original mascot/favicon and DE/EN support and draft privacy pages, linked from calculators via shared localized help runtime. Calculator HTML and formulas are untouched. Web landing is initially English; shared calculator help retains seven languages. No live deployment.
+- Confirmed GitHub Pages base URL, operator name and conditional address disclosure preference. Street address intentionally not committed; privacy draft is not final. APP_STORE_RELEASE.md contains proposed seven-language metadata, screenshot plan and release gates.
+- Pending: native QA, live deployment and verification, operator/privacy/rights review, public privacy link within app, external beta and release approval.

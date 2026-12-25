@@ -22,4 +22,5 @@ app="$work/Build/Products/Release-iphonesimulator/PalmonTools.app"
 test -f "$app/PrivacyInfo.xcprivacy"
 plutil -lint "$app/PrivacyInfo.xcprivacy"
 test -f "$app/Assets.car"
+[[ "$(plutil -extract ITSAppUsesNonExemptEncryption raw -o - "$app/Info.plist")" == false ]]
 echo 'Release simulator build + compiled resources passed. Next: confirm signing, archive and distribution approval with the project owner.'

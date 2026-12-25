@@ -59,9 +59,12 @@
     }
   }
   const disclaimer=el('div','palmon-help-caption');
-  const support=el('a');support.href='mailto:kontakt.yutiforge@gmail.com';support.style.color='#fbbf24';
-  const notice=el('div','palmon-help-bar');notice.append(disclaimer,support);
-  function refresh(){disclaimer.textContent=ui("Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.");support.textContent=ui('Support');for(const [btn,topic,compact,override] of buttons){const name=topicTitle(topic,override);btn.textContent=compact?'?':name;btn.title=ui('Input help')+': '+name;btn.setAttribute('aria-label',btn.title);}}
+  const home=el('a');home.href='index.html';
+  const support=el('a');support.href='support.html';
+  const privacy=el('a');privacy.href='privacy.html';
+  for(const item of [home,support,privacy])item.style.color='#fbbf24';
+  const notice=el('div','palmon-help-bar');notice.append(disclaimer,home,support,privacy);
+  function refresh(){disclaimer.textContent=ui("Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.");home.textContent=ui('Home');support.textContent=ui('Support');privacy.textContent=ui('Privacy');for(const [btn,topic,compact,override] of buttons){const name=topicTitle(topic,override);btn.textContent=compact?'?':name;btn.title=ui('Input help')+': '+name;btn.setAttribute('aria-label',btn.title);}}
   picker.addEventListener('change',()=>{lang=picker.value;try{localStorage.setItem(key,lang);}catch(_){}refresh();render();});
   dialog.addEventListener('close',()=>{if(previous)previous.focus();});
   function help(topic,compact=false,override){
