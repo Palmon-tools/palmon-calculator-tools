@@ -1352,3 +1352,18 @@
 "game.id.tech_rally_19_22_name" = "Swift Departure";
 "game.id.tech_rally_19_title" = "Rally Tech";
 "game.id.union_pk_title" = "Guild Duel";
+
+/* Local profile management. */
+"Default profile" = "Default profile";
+"Active profile" = "Active profile";
+"Rename profile" = "Rename profile";
+"Delete profile" = "Delete profile";
+"Profile actions" = "Profile actions";
+"Create profile" = "Create profile";
+"Backup" = "Backup";
+"Export profile backup" = "Export profile backup";
+"Restore profile backup" = "Restore profile backup";
+"A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library." = "A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library.";
+"Profile name" = "Profile name";
+"Replace all local profiles?" = "Replace all local profiles?";
+"A recovery copy of the previous profile library is kept on this device before restore." = "A recovery copy of the previous profile library is kept on this device before restore.";

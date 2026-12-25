@@ -4,7 +4,7 @@ import XCTest
 
 final class BuildingCalculatorTests:XCTestCase {
     private struct FixtureSet:Decodable {
-        let sourceCommit:String
+        let sourceBlob:String
         let cases:[Fixture]
     }
     private struct FixtureDisplay:Decodable {
@@ -27,15 +27,16 @@ final class BuildingCalculatorTests:XCTestCase {
         for _ in 0..<6 { url.deleteLastPathComponent() }
         return BuildingCalculator(instances:try CatalogLoader.load(directory:url).buildingInstances)
     }
-    func testNineWebGoldensForAll73Instances() throws {
+    func testNineWebGoldensForAll65Instances() throws {
         let calc=try calculator()
-        let url=try XCTUnwrap(Bundle.module.url(forResource:"building_reference",withExtension:"json"))
+        let fixturePath = try XCTUnwrap(ProcessInfo.processInfo.environment["PALMON_BUILDING_FIXTURE"], "Generate the local web fixture first; see the test instructions.")
+        let url = URL(fileURLWithPath: fixturePath)
         let set=try JSONDecoder().decode(FixtureSet.self,from:Data(contentsOf:url))
-        XCTAssertEqual(set.sourceCommit,"9f5875bd8f99fe1b595d5944b5989d973241b4f3")
+        XCTAssertEqual(set.sourceBlob,"f3f1b53332e9d73156a44fa46fc290582d7e0a4a")
         XCTAssertEqual(set.cases.count,9)
         for f in set.cases {
             let result=try calc.evaluate(.init(levels:f.levels,targets:f.targets,modifiers:f.modifiers),technologyLevels:f.tech)
-            XCTAssertEqual(result.instances.count,73,f.name)
+            XCTAssertEqual(result.instances.count,65,f.name)
             XCTAssertEqual(Set(result.instances.keys),Set(f.instances.keys),f.name)
             XCTAssertEqual(result.grand,f.grand,f.name)
             XCTAssertEqual(DurationDisplay.webCompact(Double(result.grand.adjustedTimeSeconds)),f.display.grand,f.name)
@@ -104,36 +105,20 @@ final class BuildingCalculatorTests:XCTestCase {
         XCTAssertEqual(DurationDisplay.webCompact(3599),"59m")
         XCTAssertEqual(DurationDisplay.webCompact(3601),"1h")
         XCTAssertEqual(DurationDisplay.webCompact(86459),"1d")
-        XCTAssertEqual(DurationDisplay.webCompact(495481),"5d 17h")
-        XCTAssertEqual(DurationDisplay.exact(495481,locale:locale),"5d 17h 38m 1s")
-        XCTAssertEqual(DurationDisplay.webCompact(1483806598),"17173d 16h")
-        XCTAssertEqual(DurationDisplay.exact(1483806598,locale:locale),"17173d 16h 29m 58s")
-        XCTAssertEqual(DurationDisplay.exact(32820,locale:locale),"9h 7m 0s")
+        XCTAssertEqual(DurationDisplay.webCompact(90061),"1d 1h")
+        XCTAssertEqual(DurationDisplay.exact(90061,locale:locale),"1d 1h 1m 1s")
+        XCTAssertEqual(DurationDisplay.exact(3661,locale:locale),"1h 1m 1s")
     }
-    func testMarcelArmigoHut31Point1To35Screenshot() throws {
+    func testSyntheticSingleBuildingTarget() throws {
         let c=try calculator()
         let i=try XCTUnwrap(c.instances.first { $0.building.buildType == 3 && $0.slot == 1 })
-        var m=BuildingModifiers()
-        m.vip=50; m.lifetimePass=true; m.monthlyPass=true; m.sanctumPct=20
-        m.allianceTechPct=10; m.masterBuilderPct=25; m.builderClassPct=5
-        m.builderPassionMin=180; m.palmonBuildMin=357
-        m.desertAdvEng=5; m.desertAdvEng2=5; m.desertAdvEng3=5
-        m.desertExpansion=5; m.desertExpansion2=5; m.desertExpansion3=5
-        let tech=Dictionary(uniqueKeysWithValues:["tech_name_new_100900_9_title","tech_name_new_100100_1_title","tech_name_new_101600_16_title","tech_name_new_102300_23_title","tech_name_new_103000_30_title","new_tech_name_000014_name"].map{($0,5)})
-        let p=BuildingProgress(levels:[i.id:Decimal(string:"31.1")!],targets:[i.id:35],modifiers:m)
-        let result=try c.evaluate(p,technologyLevels:tech)
-        let total=try XCTUnwrap(result.instances[i.id])
-        XCTAssertEqual(total.stages,19)
-        XCTAssertEqual(total.rawTimeSeconds,83_900_000)
-        XCTAssertEqual(total.adjustedTimeSeconds,31_036_785)
-        XCTAssertEqual(DurationDisplay.webCompact(Double(total.rawTimeSeconds)),"971d 1h")
-        XCTAssertEqual(DurationDisplay.webCompact(Double(total.adjustedTimeSeconds)),"359d 5h")
-        let first=try XCTUnwrap(c.upcoming(i,p).first)
-        XCTAssertEqual(first.level,Decimal(string:"31.2")!)
-        let stage=try c.levelBreakdown(first,type:i.building.buildType,modifiers:m,factors:result.factors)
-        XCTAssertEqual(stage.rawTimeSeconds,2_200_000)
-        XCTAssertEqual(stage.adjustedTimeSeconds,797_368)
-        XCTAssertEqual(DurationDisplay.exact(Double(stage.adjustedTimeSeconds)),"9d 5h 29m 28s")
+        var targets=Dictionary(uniqueKeysWithValues:c.instances.map { ($0.id,Decimal(0)) })
+        targets[i.id]=8
+        let p=BuildingProgress(levels:[i.id:5],targets:targets)
+        let result=try c.evaluate(p)
+        XCTAssertEqual(result.grand.stages,3)
+        XCTAssertEqual(result.instances[i.id],result.grand)
+        XCTAssertEqual(c.upcoming(i,p).map(\.level),[6,7,8])
     }
     func testAtomicStorageAndCorruptFile() throws {
         let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

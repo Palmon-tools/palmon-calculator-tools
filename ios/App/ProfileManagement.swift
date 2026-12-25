@@ -1,0 +1,210 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import PalmonCore
+
+/// A generation token binds calculator writes to one loaded session, even
+/// when switching back to the same profile or restoring the same UUID.
+@MainActor
+final class ProfileManager: ObservableObject {
+    struct Session {
+        let id: UUID
+        let technology: TechnologyViewModel
+        let buildings: BuildingViewModel
+        let achievements: FateViewModel
+    }
+
+    let catalog: PalmonCatalog
+    private let store: ProfileLibraryStore?
+    @Published private(set) var library: ProfileLibrary?
+    @Published private(set) var session: Session?
+    @Published var errorMessage: String?
+
+    init(catalog: PalmonCatalog) {
+        self.catalog = catalog
+        store = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first.map {
+            ProfileLibraryStore(directory: $0.appendingPathComponent("PalmonTools", isDirectory: true))
+        }
+        do {
+            guard let store else { throw CocoaError(.fileNoSuchFile) }
+            let state = try store.loadOrMigrate(defaultName: NSLocalizedString("Default profile", comment: "Initial profile name"), catalog: catalog)
+            library = state
+            rebuildSession()
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    private func rebuildSession() {
+        guard let profile = library?.active else { session = nil; return }
+        let generation = UUID()
+        let technology = TechnologyViewModel(catalog: catalog.technology, initial: profile.technology) { [weak self] value in
+            guard let self else { throw ProfileError.staleSession }
+            try self.persist(generation) { $0.technology = value }
+        }
+        let buildings = BuildingViewModel(instances: catalog.buildingInstances, technologyLevels: profile.technology.levels, initial: profile.buildings) { [weak self] value in
+            guard let self else { throw ProfileError.staleSession }
+            try self.persist(generation) { $0.buildings = value }
+        }
+        let achievements = FateViewModel(catalog: catalog.fates, initial: profile.achievements) { [weak self] value in
+            guard let self else { throw ProfileError.staleSession }
+            try self.persist(generation) { $0.achievements = value }
+        }
+        session = Session(id: generation, technology: technology, buildings: buildings, achievements: achievements)
+    }
+
+    private func persist(_ generation: UUID, update: (inout PlayerProfile) -> Void) throws {
+        guard session?.id == generation, var state = library, let store,
+              let index = state.profiles.firstIndex(where: { $0.id == state.activeID }) else { throw ProfileError.staleSession }
+        update(&state.profiles[index])
+        try store.save(state)
+        library = state
+    }
+
+    private func change(rebuild: Bool = false, _ update: (inout ProfileLibrary) throws -> Void) {
+        do {
+            guard var state = library, let store else { throw ProfileError.invalidLibrary }
+            try update(&state)
+            try store.save(state)
+            let changed = state.activeID != library?.activeID
+            library = state
+            if rebuild || changed { rebuildSession() }
+            errorMessage = nil
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    func create(_ name: String) { change { try $0.create(name: name) } }
+    func rename(_ id: UUID, name: String) { change { try $0.rename(id, name: name) } }
+    func activate(_ id: UUID) { change { try $0.activate(id) } }
+    func delete(_ id: UUID) { change { try $0.delete(id) } }
+
+    func exportBackup() throws -> Data {
+        guard let library, let store else { throw ProfileError.invalidLibrary }
+        return try store.encodeBackup(library)
+    }
+
+    func readBackup(_ url: URL) throws -> ProfileLibrary {
+        guard let store else { throw ProfileError.invalidLibrary }
+        let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        guard size <= ProfileLibraryStore.maxBytes else { throw ProfileError.oversizedBackup }
+        let state = try store.decodeBackup(Data(contentsOf: url))
+        try state.verifyCompatibility(with: catalog)
+        return state
+    }
+
+    func restore(_ state: ProfileLibrary) {
+        do {
+            guard let store else { throw ProfileError.invalidLibrary }
+            try state.verifyCompatibility(with: catalog)
+            try store.restore(state)
+            library = state
+            rebuildSession()
+            errorMessage = nil
+        } catch { errorMessage = error.localizedDescription }
+    }
+}
+
+private struct ProfileBackupDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    var data: Data
+    init(data: Data = Data()) { self.data = data }
+    init(configuration: ReadConfiguration) throws {
+        guard let bytes = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
+        data = bytes
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
+}
+
+struct ProfilesView: View {
+    @ObservedObject var manager: ProfileManager
+    @State private var draft = ""
+    @State private var renaming: UUID?
+    @State private var naming = false
+    @State private var deleting: PlayerProfile?
+    @State private var confirmDelete = false
+    @State private var importing = false
+    @State private var exporting = false
+    @State private var document = ProfileBackupDocument()
+    @State private var pendingBackup: ProfileLibrary?
+    @State private var confirmRestore = false
+
+    var body: some View {
+        List {
+            if let error = manager.errorMessage {
+                Section { Text(verbatim: error).foregroundStyle(.orange).textSelection(.enabled) }
+            }
+            if let library = manager.library {
+                Section("Local profiles") {
+                    ForEach(library.profiles) { profile in
+                        HStack {
+                            Button {
+                                manager.activate(profile.id)
+                            } label: {
+                                HStack {
+                                    Text(verbatim: profile.name).foregroundStyle(.primary)
+                                    Spacer()
+                                    if library.activeID == profile.id {
+                                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.teal)
+                                            .accessibilityLabel(Text("Active profile"))
+                                    }
+                                }
+                            }.buttonStyle(.plain)
+                            Menu {
+                                Button("Rename profile", systemImage: "pencil") {
+                                    draft = profile.name; renaming = profile.id; naming = true
+                                }
+                                Button(role: .destructive) {
+                                    deleting = profile; confirmDelete = true
+                                } label: { Label("Delete profile", systemImage: "trash") }.disabled(library.profiles.count <= 1)
+                            } label: {
+                                Image(systemName: "ellipsis.circle").accessibilityLabel(Text("Profile actions"))
+                            }
+                        }
+                    }
+                    Button("Create profile", systemImage: "plus.circle") {
+                        draft = ""; renaming = nil; naming = true
+                    }.disabled(library.profiles.count >= 100)
+                }
+            }
+            Section("Backup") {
+                Button("Export profile backup", systemImage: "square.and.arrow.up") {
+                    do { document = ProfileBackupDocument(data: try manager.exportBackup()); exporting = true }
+                    catch { manager.errorMessage = error.localizedDescription }
+                }.disabled(manager.library == nil)
+                Button("Restore profile backup", systemImage: "square.and.arrow.down") { importing = true }
+                Text("A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library.").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Profiles")
+        .alert(renaming == nil ? Text("Create profile") : Text("Rename profile"), isPresented: $naming) {
+            TextField("Profile name", text: $draft)
+            Button("Cancel", role: .cancel) {}
+            Button("Save") {
+                if let renaming { manager.rename(renaming, name: draft) }
+                else { manager.create(draft) }
+            }.disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft.count > 80)
+        }
+        .confirmationDialog("Delete profile", isPresented: $confirmDelete, titleVisibility: .visible, presenting: deleting) { profile in
+            Button("Delete profile", role: .destructive) { manager.delete(profile.id) }
+            Button("Cancel", role: .cancel) {}
+        } message: { profile in Text(verbatim: profile.name) }
+        .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "palmontools-profiles") { result in
+            if case .failure(let error) = result { manager.errorMessage = error.localizedDescription }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+            do {
+                let url = try result.get()
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                pendingBackup = try manager.readBackup(url)
+                confirmRestore = true
+            } catch { manager.errorMessage = error.localizedDescription }
+        }
+        .confirmationDialog("Replace all local profiles?", isPresented: $confirmRestore, titleVisibility: .visible) {
+            Button("Restore profile backup", role: .destructive) {
+                if let pendingBackup { manager.restore(pendingBackup) }
+                pendingBackup = nil
+            }
+            Button("Cancel", role: .cancel) { pendingBackup = nil }
+        } message: {
+            Text("A recovery copy of the previous profile library is kept on this device before restore.")
+        }
+    }
+}

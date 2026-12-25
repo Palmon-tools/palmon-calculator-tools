@@ -9,26 +9,20 @@ final class FateViewModel: ObservableObject {
     @Published private(set) var storageBlocked=false
     @Published var errorMessage:String?
     let calculator:FateCalculator
-    private let store:FateProgressStore?
-    init(catalog:FateCatalog) {
+    private let persist:(FateProgress) throws -> Void
+    init(catalog:FateCatalog, initial:FateProgress, persist:@escaping (FateProgress) throws -> Void) {
         calculator=FateCalculator(catalog:catalog)
-        store=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask).first.map {
-            FateProgressStore(fileURL:$0.appendingPathComponent("PalmonTools/fate-progress-v1.json"))
-        }
-        do {
-            guard let store else { throw CocoaError(.fileNoSuchFile) }
-            progress=calculator.normalized(try store.load())
-        } catch { storageBlocked=true;errorMessage=error.localizedDescription }
-        do {
-            visibleSnapshot=try calculator.evaluate(progress)
-        } catch { errorMessage=error.localizedDescription }
+        self.persist=persist
+        progress=calculator.normalized(initial)
+        do { visibleSnapshot=try calculator.evaluate(progress) }
+        catch { errorMessage=error.localizedDescription;storageBlocked=true }
     }
     @discardableResult func commit(_ candidate:FateProgress)->Bool {
-        guard !storageBlocked,let store else { return false }
+        guard !storageBlocked else { return false }
         do {
             let p=calculator.normalized(candidate)
             let visible=try calculator.evaluate(p)
-            try store.save(p)
+            try persist(p)
             progress=p;visibleSnapshot=visible;errorMessage=nil
             return true
         } catch { errorMessage=error.localizedDescription;return false }

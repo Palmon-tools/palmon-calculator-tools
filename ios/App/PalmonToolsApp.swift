@@ -16,58 +16,66 @@ private enum AppTab: Hashable {
 }
 
 struct RootView: View {
-    @State private var selection: AppTab = .home
-    @State private var catalog: PalmonCatalog?
-    @State private var technologyModel: TechnologyViewModel?
-    @State private var buildingModel: BuildingViewModel?
-    @State private var fateModel: FateViewModel?
+    @State private var manager: ProfileManager?
     @State private var loadError: String?
 
     var body: some View {
-        TabView(selection: $selection) {
-            NavigationStack {
-                HomeView(summary: catalog?.summary, loadError: loadError, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel)
+        Group {
+            if let manager {
+                ProfileTabs(manager: manager)
+            } else if let loadError {
+                ContentUnavailableView {
+                    Label("Catalog could not be loaded", systemImage: "exclamationmark.triangle")
+                } description: { Text(verbatim: loadError) }
+            } else {
+                ProgressView("Loading offline data…")
             }
-            .tabItem { Label("Home", systemImage: "house") }
-            .tag(AppTab.home)
-
-            NavigationStack {
-                ToolListView(technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel)
-            }
-            .tabItem { Label("Tools", systemImage: "square.grid.2x2") }
-            .tag(AppTab.tools)
-
-            NavigationStack {
-                ProfilesView()
-            }
-            .tabItem { Label("Profiles", systemImage: "person.crop.circle") }
-            .tag(AppTab.profiles)
-
-            NavigationStack {
-                SettingsView()
-            }
-            .tabItem { Label("Settings", systemImage: "gearshape") }
-            .tag(AppTab.settings)
         }
         .task {
-            guard catalog == nil, loadError == nil else { return }
-            guard let resources = Bundle.main.resourceURL else {
-                loadError = "App resources unavailable"
-                return
-            }
+            guard manager == nil, loadError == nil else { return }
+            guard let resources = Bundle.main.resourceURL else { loadError = "App resources unavailable"; return }
             do {
                 let loaded = try await Task.detached(priority: .userInitiated) {
                     try CatalogLoader.load(directory: resources)
                 }.value
-                catalog = loaded
-                let tech = TechnologyViewModel(catalog: loaded.technology)
-                technologyModel = tech
-                buildingModel = BuildingViewModel(instances: loaded.buildingInstances, technologyLevels: tech.progress.levels)
-                fateModel = FateViewModel(catalog: loaded.fates)
-            } catch {
-                loadError = error.localizedDescription
-            }
+                manager = ProfileManager(catalog: loaded)
+            } catch { loadError = error.localizedDescription }
         }
+    }
+}
+
+private struct ProfileTabs: View {
+    @ObservedObject var manager: ProfileManager
+    @State private var selection: AppTab = .home
+
+    var body: some View {
+        TabView(selection: $selection) {
+            NavigationStack {
+                if let session = manager.session {
+                    HomeView(summary: manager.catalog.summary, loadError: nil, technologyModel: session.technology, buildingModel: session.buildings, fateModel: session.achievements, profileName: manager.library?.active?.name)
+                } else {
+                    ContentUnavailableView("Local profiles", systemImage: "person.crop.circle")
+                }
+            }
+            .id(manager.session?.id)
+            .tabItem { Label("Home", systemImage: "house") }.tag(AppTab.home)
+
+            NavigationStack {
+                if let session = manager.session {
+                    ToolListView(technologyModel: session.technology, buildingModel: session.buildings, fateModel: session.achievements)
+                } else {
+                    ContentUnavailableView("Local profiles", systemImage: "person.crop.circle")
+                }
+            }
+            .id(manager.session?.id)
+            .tabItem { Label("Tools", systemImage: "square.grid.2x2") }.tag(AppTab.tools)
+
+            NavigationStack { ProfilesView(manager: manager) }
+                .tabItem { Label("Profiles", systemImage: "person.crop.circle") }.tag(AppTab.profiles)
+            NavigationStack { SettingsView() }
+                .tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
+        }
+        .onAppear { if manager.session == nil { selection = .profiles } }
     }
 }
 
@@ -112,6 +120,8 @@ private struct HomeView: View {
     let buildingModel: BuildingViewModel?
     let fateModel: FateViewModel?
 
+    let profileName: String?
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -121,6 +131,7 @@ private struct HomeView: View {
                     Text("Research, buildings and achievements are available.")
                         .foregroundStyle(.secondary)
                 }
+                if let profileName { Label(profileName, systemImage: "person.crop.circle").font(.subheadline) }
                 CatalogStatusView(summary: summary, loadError: loadError)
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(CalculatorTool.allCases) { tool in
@@ -158,7 +169,7 @@ private struct CatalogStatusView: View {
                     .foregroundStyle(.teal)
                 VStack(alignment: .leading, spacing: 8) {
                     LabeledContent("Technologies", value: summary.technologyCount.formatted())
-                    LabeledContent("Building types", value: summary.buildingTypeCount.formatted())
+                    LabeledContent("Building types", value: summary.enabledBuildingTypeCount.formatted())
                     LabeledContent("Achievements", value: summary.fateCount.formatted())
                     if let version = summary.technologyVersion {
                         LabeledContent("Technology data version", value: version)
@@ -255,17 +266,6 @@ private struct ToolDetailView: View {
         }
         .navigationTitle(tool.title)
         .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-private struct ProfilesView: View {
-    var body: some View {
-        ContentUnavailableView {
-            Label("Local profiles", systemImage: "person.crop.circle")
-        } description: {
-            Text("Profile creation and progress storage will be available in a later milestone.")
-        }
-        .navigationTitle("Profiles")
     }
 }
 

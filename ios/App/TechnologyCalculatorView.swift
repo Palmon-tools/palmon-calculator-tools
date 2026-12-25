@@ -9,26 +9,14 @@ final class TechnologyViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published private(set) var storageBlocked = false
     let calculator: TechnologyCalculator
-    private let store: TechnologyProgressStore?
+    private let persist: (TechnologyProgress) throws -> Void
 
-    init(catalog: TechnologyCatalog) {
+    init(catalog: TechnologyCatalog, initial: TechnologyProgress, persist: @escaping (TechnologyProgress) throws -> Void) {
         calculator = TechnologyCalculator(catalog: catalog)
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-        store = base.map { TechnologyProgressStore(fileURL: $0.appendingPathComponent("PalmonTools/technology-progress-v1.json")) }
-        do {
-            guard let store else { throw CocoaError(.fileNoSuchFile) }
-            let loaded = try store.load()
-            progress = TechnologyProgress(
-                levels: TechnologyLegacyFormat.sanitize(loaded.levels, maximums: calculator.maximums),
-                modifiers: loaded.modifiers.normalized()
-            )
-        } catch {
-            // Do not silently overwrite an unreadable progress file.
-            storageBlocked = true
-            errorMessage = error.localizedDescription
-        }
+        self.persist = persist
+        progress = initial
         do { snapshot = try calculator.evaluate(progress) }
-        catch { errorMessage = error.localizedDescription }
+        catch { errorMessage = error.localizedDescription; storageBlocked = true }
     }
 
     var trees: [TechnologyTree] { calculator.catalog.trees }
@@ -36,10 +24,10 @@ final class TechnologyViewModel: ObservableObject {
 
     @discardableResult
     private func commit(_ candidate: TechnologyProgress) -> Bool {
-        guard !storageBlocked, let store else { return false }
+        guard !storageBlocked else { return false }
         do {
             let evaluated = try calculator.evaluate(candidate)
-            try store.save(candidate)
+            try persist(candidate)
             progress = candidate
             snapshot = evaluated
             errorMessage = nil

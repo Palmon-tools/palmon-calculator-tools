@@ -1352,3 +1352,18 @@
 "game.id.tech_rally_19_22_name" = "Swift Departure";
 "game.id.tech_rally_19_title" = "Rally Tech";
 "game.id.union_pk_title" = "公會對決";
+
+/* Local profile management. */
+"Default profile" = "預設檔案";
+"Active profile" = "目前檔案";
+"Rename profile" = "重新命名檔案";
+"Delete profile" = "刪除檔案";
+"Profile actions" = "檔案操作";
+"Create profile" = "建立檔案";
+"Backup" = "備份";
+"Export profile backup" = "匯出檔案備份";
+"Restore profile backup" = "還原檔案備份";
+"A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library." = "備份包含所有本機檔案、進度、目標和加成。還原將取代目前檔案庫。";
+"Profile name" = "檔案名稱";
+"Replace all local profiles?" = "取代所有本機檔案？";
+"A recovery copy of the previous profile library is kept on this device before restore." = "還原前將在此裝置保留原檔案庫的復原副本。";

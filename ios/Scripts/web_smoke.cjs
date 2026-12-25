@@ -19,6 +19,8 @@ check('tech: separate material/electricity/badge factors',()=>{assert.equal(fact
 run('buildings_calculator.html',`
 const first=Object.keys(DATA.buildingByKey)[0];
 const synthetic={levels:[{level:1,cost:{Gold:11},up_time_seconds:100},{level:2,cost:{Gold:11},up_time_seconds:100}]};
+check('building: one tomato and pumpkin farm, no storehouse or guild hall',()=>{const keys=Object.keys(DATA.buildingByKey);assert.equal(keys.length,65);assert.equal(keys.filter(k=>k==='pgame_buildingname3'||k.startsWith('pgame_buildingname3#')).length,1);assert.equal(keys.filter(k=>k==='pgame_buildingname24'||k.startsWith('pgame_buildingname24#')).length,1);assert.ok(!keys.some(k=>k==='pgame_buildingname5'||k.startsWith('pgame_buildingname5#')||k==='pgame_buildingname59'||k.startsWith('pgame_buildingname59#')));});
+check('building: obsolete slots ignored without touching retained slots',()=>{const old={pgame_buildingname3:10,'pgame_buildingname3#2':12,pgame_buildingname24:8,'pgame_buildingname24#2':9,pgame_buildingname5:14,pgame_buildingname59:15};assert.equal(JSON.stringify(sanitizeLevels(old)),JSON.stringify({pgame_buildingname3:10,pgame_buildingname24:8}));assert.equal(JSON.stringify(sanitizeTargets(old)),JSON.stringify({pgame_buildingname3:10,pgame_buildingname24:8}));});
 check('building: target below current is zero',()=>assert.equal(remainingCost(synthetic,2,1,{res:0.9,coin:1}).time,0));
 check('building: round per level',()=>assert.equal(remainingCost(synthetic,0,2,{res:0.9,coin:1}).adjTotals.Gold,20));
 check('building: target only includes requested levels',()=>assert.equal(remainingCost(synthetic,0,1,{res:0.9,coin:1}).totals.Gold,11));

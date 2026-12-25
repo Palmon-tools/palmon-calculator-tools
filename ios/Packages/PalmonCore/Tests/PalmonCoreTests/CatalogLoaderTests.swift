@@ -27,8 +27,8 @@ final class CatalogLoaderTests: XCTestCase {
         XCTAssertEqual(s.technologyCount, 448)
         XCTAssertEqual(s.technologyLevelCount, 3148)
         XCTAssertEqual(s.buildingTypeCount, 43)
-        XCTAssertEqual(s.enabledBuildingTypeCount, 37)
-        XCTAssertEqual(s.buildingInstanceCount, 73)
+        XCTAssertEqual(s.enabledBuildingTypeCount, 35)
+        XCTAssertEqual(s.buildingInstanceCount, 65)
         XCTAssertEqual(s.buildingLevelCount, 2620)
         XCTAssertEqual(s.fateCount, 36)
         XCTAssertEqual(s.visibleFateCount, 36)
@@ -56,6 +56,10 @@ final class CatalogLoaderTests: XCTestCase {
         XCTAssertEqual(slots.map(\.id), [base, base + "#2", base + "#3", base + "#4"])
         XCTAssertTrue(catalog.buildings.buildings.contains { $0.displayName == "Generator" })
         XCTAssertFalse(catalog.buildingInstances.contains { $0.building.displayName == "Generator" })
+        XCTAssertEqual(catalog.buildingInstances.filter { $0.building.displayName == "Tomato Farm" }.count, 1)
+        XCTAssertFalse(catalog.buildingInstances.contains { $0.building.displayName == "Storehouse" })
+        XCTAssertEqual(catalog.buildingInstances.filter { $0.building.displayName == "Pumpkin Farm" }.count, 1)
+        XCTAssertFalse(catalog.buildingInstances.contains { $0.building.displayName == "Guild Hall" })
     }
 
     func testMissingFileRejected() throws {

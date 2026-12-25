@@ -23,10 +23,10 @@ public struct PalmonCatalog: Sendable {
     /// Retain the entire input; the calculator projection mirrors the verified web generator.
     private static let excludedBuildings: Set<String> = [
         "Generator", "Brick Kiln", "Super Brick Kiln", "Holy Tower",
-        "Mithril Workshop", "Super Mithril Workshop"
+        "Mithril Workshop", "Super Mithril Workshop", "Storehouse", "Guild Hall"
     ]
     private static let slotCounts: [Int: Int] = [
-        3: 4, 4: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 22: 4, 58: 4, 59: 4, 69: 4
+        3: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 58: 4, 59: 4, 69: 4
     ]
 
     public var enabledBuildings: [Building] {

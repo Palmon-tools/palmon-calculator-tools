@@ -1352,3 +1352,18 @@
 "game.id.tech_rally_19_22_name" = "Swift Departure";
 "game.id.tech_rally_19_title" = "Rally Tech";
 "game.id.union_pk_title" = "ศึกดวลกิลด์";
+
+/* Local profile management. */
+"Default profile" = "โปรไฟล์เริ่มต้น";
+"Active profile" = "โปรไฟล์ที่ใช้งาน";
+"Rename profile" = "เปลี่ยนชื่อโปรไฟล์";
+"Delete profile" = "ลบโปรไฟล์";
+"Profile actions" = "จัดการโปรไฟล์";
+"Create profile" = "สร้างโปรไฟล์";
+"Backup" = "สำรองข้อมูล";
+"Export profile backup" = "ส่งออกข้อมูลสำรองโปรไฟล์";
+"Restore profile backup" = "กู้คืนข้อมูลสำรองโปรไฟล์";
+"A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library." = "ข้อมูลสำรองรวมโปรไฟล์ ความคืบหน้า เป้าหมาย และโบนัสทั้งหมด การกู้คืนจะแทนที่โปรไฟล์ปัจจุบัน";
+"Profile name" = "ชื่อโปรไฟล์";
+"Replace all local profiles?" = "แทนที่โปรไฟล์ในเครื่องทั้งหมดหรือไม่";
+"A recovery copy of the previous profile library is kept on this device before restore." = "ก่อนกู้คืนจะเก็บสำเนาโปรไฟล์เดิมไว้บนอุปกรณ์นี้";

@@ -66,8 +66,8 @@ for fate in fates:
         assert l["power"] >= 0
         if l["upgrade_cost"]:
             assert l["upgrade_cost"]["item"] and l["upgrade_cost"]["count"] >= 0
-excluded = {"Generator", "Brick Kiln", "Super Brick Kiln", "Holy Tower", "Mithril Workshop", "Super Mithril Workshop"}
-slots = {3: 4, 4: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 22: 4, 58: 4, 59: 4, 69: 4}
+excluded = {"Generator", "Brick Kiln", "Super Brick Kiln", "Holy Tower", "Mithril Workshop", "Super Mithril Workshop", "Storehouse", "Guild Hall"}
+slots = {3: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 58: 4, 59: 4, 69: 4}
 enabled = [x for x in buildings if x["display_name"] not in excluded]
 result = dict(trees=len(trees), technologies=len(techs), technology_levels=len(tech_levels), building_types=len(buildings),
               building_levels=len(building_levels), enabled_building_types=len(enabled),

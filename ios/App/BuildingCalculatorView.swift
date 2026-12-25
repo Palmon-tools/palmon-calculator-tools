@@ -24,17 +24,12 @@ final class BuildingViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published private(set) var storageBlocked=false
     let calculator: BuildingCalculator
-    private let store: BuildingProgressStore?
+    private let persist: (BuildingProgress) throws -> Void
     private var techLevels: [String:Int]
-    init(instances:[BuildingInstance], technologyLevels:[String:Int]) {
+    init(instances:[BuildingInstance], technologyLevels:[String:Int], initial:BuildingProgress, persist:@escaping (BuildingProgress) throws -> Void) {
         calculator=BuildingCalculator(instances:instances); techLevels=technologyLevels
-        store=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask).first.map {
-            BuildingProgressStore(fileURL:$0.appendingPathComponent("PalmonTools/building-progress-v1.json"))
-        }
-        do {
-            guard let store else { throw CocoaError(.fileNoSuchFile) }
-            progress=calculator.normalized(try store.load())
-        } catch { storageBlocked=true; errorMessage=error.localizedDescription }
+        self.persist=persist
+        progress=calculator.normalized(initial)
         refresh(technologyLevels)
     }
     func refresh(_ levels:[String:Int]) {
@@ -45,11 +40,11 @@ final class BuildingViewModel: ObservableObject {
     func current(_ item:BuildingInstance)->Decimal { calculator.current(item,progress) }
     func target(_ item:BuildingInstance)->Decimal { calculator.target(item,progress) }
     @discardableResult func commit(_ candidate:BuildingProgress)->Bool {
-        guard !storageBlocked, let store else { return false }
+        guard !storageBlocked else { return false }
         do {
             let p=calculator.normalized(candidate)
             let evaluated=try calculator.evaluate(p,technologyLevels:techLevels)
-            try store.save(p)
+            try persist(p)
             progress=p; snapshot=evaluated; errorMessage=nil; return true
         } catch { errorMessage=error.localizedDescription; return false }
     }
