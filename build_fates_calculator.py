@@ -42,7 +42,6 @@ button.secondary { background: #444; color: #ddd; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
 .card { background: #2a2a30; border: 1px solid #3a3a42; border-radius: 8px; padding: 10px 12px; }
 .card.done { border-color: #34d399; }
-.card.hidden-fate { opacity: 0.6; border-style: dashed; }
 .card .name { font-size: 15px; font-weight: 700; color: #fff; }
 .card .sub { font-size: 11px; color: #888; margin-top: 2px; }
 .card .heroes { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -81,7 +80,10 @@ const KEY = 'palmon_fates_v1';
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+// Keep existing stages for the supported catalog only. Removed IDs cannot be activated.
+const normalizeState = value => Object.fromEntries(DATA.fates.filter(f => Object.prototype.hasOwnProperty.call(value, f.group)).map(f => [f.group, Math.max(0, Math.min(6, parseInt(value[f.group], 10) || 0))]));
+state = normalizeState(state);
+const save = () => localStorage.setItem(KEY, JSON.stringify(normalizeState(state)));
 const fmt = n => Number(n).toLocaleString('en-US');
 // Game formats value_type 2 as value/100 with 2 decimals + "%" (UIHeroFateLevelUp.SetAttrVal)
 const fmtStat = s => s.pct ? (s.value / 100).toFixed(2) + '%' : '+' + fmt(s.value);
@@ -144,9 +146,9 @@ function renderCard(f) {
     l.stats.map(s => `<td>${fmtStat(s)}</td>`).join('') + `<td>${fmt(l.power)}</td>` +
     `<td>${l.upgrade_cost ? `<span class="${costClass(l.upgrade_cost.item)}">${fmt(l.upgrade_cost.count)}</span>` : '—'}</td></tr>`).join('');
   const costItem = (f.levels.find(l => l.upgrade_cost) || {}).upgrade_cost;
-  return `<div class="card${st === 6 ? ' done' : ''}${f.hidden ? ' hidden-fate' : ''}" data-group="${f.group}">
+  return `<div class="card${st === 6 ? ' done' : ''}" data-group="${f.group}">
     <div class="name">${f.name}</div>
-    <div class="sub">${unlockText(f)}${f.hidden ? ' — not available in-game yet (hidden in data)' : ''}</div>
+    <div class="sub">${unlockText(f)}</div>
     <div class="heroes">${heroes}</div>${req}
     <div class="stage-row">Current stage: <select data-group="${f.group}">${opts}</select></div>
     ${curHtml}${costHtml}
@@ -156,17 +158,15 @@ function renderCard(f) {
 }
 
 function visibleFates() {
-  const showHidden = document.getElementById('show-hidden').checked;
   const hideDone = document.getElementById('hide-done').checked;
   const q = document.getElementById('search').value.trim().toLowerCase();
-  return DATA.fates.filter(f => (showHidden || !f.hidden) && (!hideDone || stageOf(f) < 6) &&
+  return DATA.fates.filter(f => (!hideDone || stageOf(f) < 6) &&
     (!q || f.name.toLowerCase().includes(q) || f.heroes.some(h => h.name.toLowerCase().includes(q)) ||
      f.levels[0].stats.some(s => s.name.toLowerCase().includes(q))));
 }
 
 function renderTotals() {
-  const showHidden = document.getElementById('show-hidden').checked;
-  const fates = DATA.fates.filter(f => showHidden || !f.hidden);
+  const fates = DATA.fates;
   const rem = {}; const stats = {}; let power = 0, active = 0, maxed = 0;
   for (const f of fates) {
     const st = stageOf(f);
@@ -198,6 +198,7 @@ function render() {
 
 document.addEventListener('change', e => {
   if (e.target.matches('select[data-group]')) {
+    if (!DATA.fates.some(f => String(f.group) === e.target.dataset.group)) return;
     state[e.target.dataset.group] = parseInt(e.target.value, 10);
     save(); render();
   } else if (e.target.matches('.filter')) { render(); }
@@ -214,7 +215,7 @@ render();
 
 
 def main():
-    fates = sorted(FD["fates"], key=lambda f: (f["rank"], f["group"]))
+    fates = sorted((f for f in FD["fates"] if not f["hidden"] and f["group"] not in {1, 2, 3}), key=lambda f: (f["rank"], f["group"]))
     parts = ['<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>Palmon Achievement Calculator</title>',
              f"<style>{CSS}</style></head><body>",
              '<div class="site-header"><a class="back-btn" href="index.html">&larr; Main menu</a><div class="site-brand">'
@@ -231,7 +232,6 @@ def main():
              '<div class="filters">'
              '<label><input type="text" id="search" placeholder="Search name, Palmon or stat…"></label>'
              '<label><input type="checkbox" id="hide-done" class="filter"> Hide stage VI</label>'
-             '<label><input type="checkbox" id="show-hidden" class="filter"> Show unreleased (hidden in game data)</label>'
              '</div>',
              '<button class="secondary" onclick="document.getElementById(\'stat-sum\').classList.toggle(\'open\')">Show total bonuses</button>',
              '<button class="secondary" onclick="setAll(0)">Reset all</button>',
