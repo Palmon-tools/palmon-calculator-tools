@@ -14,15 +14,15 @@ for name in ('technology', 'buildings', 'achievements'):
 pbx = (root / 'ios/PalmonTools.xcodeproj/project.pbxproj').read_text()
 assert 'path = DesignArt;' in pbx
 assert re.search(r'PBXResourcesBuildPhase;[^\n]*A00000000000000000000040', pbx)
-assert 'CURRENT_PROJECT_VERSION = 16;' in pbx
+assert 'CURRENT_PROJECT_VERSION = 17;' in pbx
 for language in ('en', 'de', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'th'):
     text = (app / 'Resources' / (language + '.lproj') / 'Localizable.strings').read_text()
     for key in ('Appearance', 'System appearance', 'Daylight', 'Midnight'):
         assert len(re.findall(r'^"' + key + r'"\s*=', text, re.M)) == 1, (language, key)
-print('PASS: 3 bundled illustrations, 7 appearance localizations, Build 16 resource wiring')
+print('PASS: 3 bundled illustrations, 7 appearance localizations, Build 17 resource wiring')
 
 resources = app / 'ResourceArt'
-expected = {'gold', 'lumber', 'steel', 'electricity', 'pharaoh-coin', 'mastery-sigil', 'electric-totem', 'earth-totem', 'fire-totem', 'water-totem'}
+expected = {'gold', 'lumber', 'steel', 'electricity', 'pharaoh-coin', 'mastery-sigil', 'triumph-badge', 'electric-totem', 'earth-totem', 'fire-totem', 'water-totem'}
 assert {p.stem for p in resources.glob('*.png')} == expected
 for name in expected:
     data = (resources / (name + '.png')).read_bytes()
@@ -31,3 +31,12 @@ for name in expected:
 assert 'path = ResourceArt;' in pbx
 assert re.search(r'PBXResourcesBuildPhase;[^\n]*A00000000000000000000042', pbx)
 print(f'PASS: {len(expected)} resource artwork files and Xcode bundle wiring')
+
+# Source-level regression guard. Actual scrolling must still be verified on iOS.
+home = (app / 'PalmonToolsApp.swift').read_text().split('private struct HomeView: View {', 1)[1].split('private struct ToolArtwork:', 1)[0]
+assert 'LazyVGrid' not in home
+assert 'AnyLayout(VStackLayout' in home and 'AnyLayout(HStackLayout' in home
+assert '.padding(.bottom, 88)' in home
+assert 'showAllResources.toggle()' in home and 'withAnimation' not in home
+assert 'home.achievements' in home
+print('PASS: eager dashboard layout, scrollable end clearance and unanimated disclosure source checks')

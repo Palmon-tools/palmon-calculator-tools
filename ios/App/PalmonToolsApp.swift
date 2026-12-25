@@ -131,6 +131,16 @@ private struct HomeView: View {
     let fateModel: FateViewModel
     let profileName: String?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    // Only two cards: use an eager layout so every expansion is reflected in the
+    // scroll view's content height. Keep the two-card arrangement on wide devices.
+    private var dashboardLayout: AnyLayout {
+        if horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize {
+            return AnyLayout(HStackLayout(alignment: .top, spacing: 16))
+        }
+        return AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
+    }
 
     var body: some View {
         ScrollView {
@@ -154,7 +164,7 @@ private struct HomeView: View {
                         .foregroundStyle(PalmonTheme.ink)
                         .accessibilityAddTraits(.isHeader)
                 }
-                LazyVGrid(columns: dynamicTypeSize.isAccessibilitySize ? [GridItem(.flexible(), alignment: .top)] : [GridItem(.adaptive(minimum: 270), spacing: 16, alignment: .top)], alignment: .leading, spacing: 16) {
+                dashboardLayout {
                 DashboardCard(
                     tool: .technology,
                     progress: technologyModel.snapshot?.upgradeProgress,
@@ -179,10 +189,14 @@ private struct HomeView: View {
                         .palmonCard(accent: CalculatorTool.achievements.accent)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("home.achievements")
             }
             .frame(maxWidth: 1040, alignment: .leading)
             .padding()
             .frame(maxWidth: .infinity)
+            // Deliberate scrollable end space, including on iOS 26's floating tab bar.
+            // This is INSIDE the scroll content, not a spacer outside the viewport.
+            .padding(.bottom, 88)
         }
         .background(PalmonTheme.canvas.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
@@ -199,7 +213,6 @@ private struct DashboardCard: View {
     let scope: LocalizedStringKey
     var excludesSquad4 = false
     var reachedTargets: String? = nil
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showAllResources = false
 
     init(tool: CalculatorTool, progress: UpgradeProgress?, resources: ResourceAmounts, seconds: Double?,
@@ -278,7 +291,7 @@ private struct DashboardCard: View {
                     }
                     if resourceKeys.count > 4 {
                         Button {
-                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) { showAllResources.toggle() }
+                            showAllResources.toggle()
                         } label: {
                             HStack {
                                 Text(showAllResources ? LocalizedStringKey("Show fewer resources") : LocalizedStringKey("Show all resources"))
@@ -288,6 +301,7 @@ private struct DashboardCard: View {
                             }
                             .font(.subheadline)
                         }.buttonStyle(.plain).foregroundStyle(tool.accent)
+                            .accessibilityIdentifier("home.resources.\(tool.rawValue)")
                     }
                 }
             } else {

@@ -65,6 +65,7 @@ struct ResourceLabel: View {
         case "Electricity": "electricity"
         case "Pharaoh Coin": "pharaoh-coin"
         case "Mastery Sigil": "mastery-sigil"
+        case "TriumphBadge": "triumph-badge"
         case "Electric Totem Essence": "electric-totem"
         case "Earth Totem Essence": "earth-totem"
         case "Fire Totem Essence": "fire-totem"
