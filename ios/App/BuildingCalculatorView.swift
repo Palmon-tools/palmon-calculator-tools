@@ -130,7 +130,8 @@ struct BuildingCalculatorView: View {
                     LabeledContent("Development building speed",value:s.factors.developmentSpeedPct.formatted()+"%")
                     LabeledContent("Master Mason (min)",value:s.factors.masterMasonMinutes.formatted())
                     LabeledContent("Building speed",value:s.factors.speedBonusPct.formatted()+"%")
-                    LabeledContent("Flat time reduction per level",value:timeText(Double(s.factors.flatSeconds)))
+                    LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: s.factors.flatSeconds) }
+                    LabeledContent("Additional desert building speed",value:model.progress.modifiers.desertGeneral.formatted()+"%")
                     Button("Building modifiers",systemImage:"slider.horizontal.3") { modifiers=true }.disabled(model.storageBlocked)
                 }
             }
@@ -210,7 +211,10 @@ private struct BuildingDetailView:View {
             }
             if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
             if let s=model.snapshot, let totals=s.instances[item.id] {
-                Section("Remaining total") { BuildingTotalsView(totals:totals) }
+                Section("Remaining total") {
+                    LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted()+"%")
+                    BuildingTotalsView(totals:totals)
+                }
                 Section("Level details") {
                     ForEach(model.calculator.upcoming(item,model.progress),id:\.levelLabel) { level in
                         DisclosureGroup {
@@ -246,9 +250,9 @@ private struct BuildingTotalsView:View {
                     }
                 }
             }
-            LabeledContent("Building work time",value:timeText(Double(totals.adjustedTimeSeconds)))
+            LabeledContent("Building work time") { DurationAmountText(seconds: Double(totals.adjustedTimeSeconds)) }
             if totals.rawTimeSeconds != totals.adjustedTimeSeconds {
-                LabeledContent("Raw time",value:timeText(Double(totals.rawTimeSeconds))).font(.caption).foregroundStyle(.secondary)
+                LabeledContent("Raw time") { DurationAmountText(seconds: Double(totals.rawTimeSeconds)) }.font(.caption).foregroundStyle(.secondary)
             }
         }.font(.subheadline)
     }
@@ -281,7 +285,7 @@ private struct BuildingModifiersView:View {
                     picker("Master Builder",\.masterBuilderPct,five.map{$0*5})
                     picker("Builder's Passion",\.builderPassionMin,five.map{$0*36},unit:" min")
                     LabeledContent("Palmon time bonus (min)") {
-                        TextField("0",value:$draft.palmonBuildMin,format:.number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                        TextField("0",value:$draft.palmonBuildMin,format:.number.precision(.fractionLength(0...4))).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                     }
                     Text("Do not include the automatic Master Mason bonus in Palmon time.").font(.caption).foregroundStyle(.secondary)
                 }

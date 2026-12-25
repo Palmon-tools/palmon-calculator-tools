@@ -163,7 +163,7 @@ struct TechnologyCalculatorView: View {
                         }
                     }
                     .disabled(model.storageBlocked)
-                    LabeledContent("Flat time reduction per level", value: timeText(snapshot.factors.flatSeconds))
+                    LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: snapshot.factors.flatSeconds) }
                 }
             }
             Section {
@@ -413,22 +413,34 @@ private struct TechnologyTotalsView: View {
                     }
                 }
             }
-            LabeledContent("Research work time", value: timeText(totals.adjustedTimeSeconds))
+            LabeledContent("Research work time") { DurationAmountText(seconds: totals.adjustedTimeSeconds) }
             if Double(totals.rawTimeSeconds) != totals.adjustedTimeSeconds {
-                LabeledContent("Raw time", value: timeText(Double(totals.rawTimeSeconds))).font(.caption).foregroundStyle(.secondary)
+                LabeledContent("Raw time") { DurationAmountText(seconds: Double(totals.rawTimeSeconds)) }.font(.caption).foregroundStyle(.secondary)
             }
         }.font(.subheadline)
     }
 }
 
 func timeText(_ seconds: Double) -> String {
-    guard seconds.isFinite, seconds >= 0 else { return "—" }
-    let formatter = DateComponentsFormatter()
-    formatter.allowedUnits = [.day, .hour, .minute, .second]
-    formatter.unitsStyle = .abbreviated
-    formatter.maximumUnitCount = 3
-    formatter.zeroFormattingBehavior = .dropAll
-    return formatter.string(from: seconds) ?? "0 s"
+    DurationDisplay.webCompact(seconds)
+}
+
+/// Compact display agrees with the web calculators; reveal every unit on tap.
+struct DurationAmountText: View {
+    let seconds: Double
+    @State private var exact = false
+    var body: some View {
+        Button {
+            exact.toggle()
+        } label: {
+            Text(verbatim: exact ? DurationDisplay.exact(seconds) : DurationDisplay.webCompact(seconds))
+                .monospacedDigit()
+                .multilineTextAlignment(.trailing)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: DurationDisplay.exact(seconds)))
+        .accessibilityHint(Text("Tap to show exact time"))
+    }
 }
 
 private struct TechnologyModifiersView: View {

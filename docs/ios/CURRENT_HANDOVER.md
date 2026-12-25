@@ -1,6 +1,6 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M3 Building implementation prepared; native acceptance pending · **App:** 0.4.0 (build 5)
+**Date:** 2026-12-25 · **Milestone:** M3 duration parity follow-up; native acceptance pending · **App:** 0.4.1 (build 6)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
@@ -172,3 +172,15 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 4. Set Precision Engineering, Efficient Construction and Master Mason research levels; return to Buildings and verify automatic bonuses / totals update. Test desert speed affects only desert buildings and coin cost is independent.
 5. Export JSON, modify current/target, import saved file and confirm both restored while bonuses unchanged. Validate cancel and reset/max with scratch progress.
 6. Restart offline; verify building levels, targets and bonuses persist. Report Xcode and native suite results before accepting M3.
+
+## M3 follow-up: duration comparison (Build 6, 0.4.1)
+
+Marcel reported differing web/app times and provided exact modifier screenshots on 2026-12-25. M3 remains unaccepted. Main and checked-in web source are unchanged. Screenshot values: full Development (2.5% material, 20% speed, 10 min Master Mason), VIP 50%, lifetime 30%, monthly 10%, Sanctum 20%, guild tech 10%, Master Builder 25%, Cost Cutter 5%, Builder's Passion 180 min, Palmon 357 min, all six generic desert nodes +5% each, all specific desert nodes / title / aid / guild official / Build Calculus zero. Thus base speed 165%, desert speed 195%, time factor 1/2.65 or 1/2.95 and flat 32,820 seconds each stage. The screenshots do not include building current/target levels or the differing result values, so the exact user state and root cause of any numerical mismatch are not confirmed.
+
+Two added golden cases use these exact modifiers with (a) all zero/default targets and (b) explicit mixed peak/desert levels. Actual pinned JS produces 1,483,806,598 seconds (17173d 16h compact, 17173d 16h 29m 58s exact) in (a). Camp 30→30.1 in (b) is 495,481 seconds (5d 17h compact, 5d 17h 38m 1s exact); Minting Center 30→31 with full generic desert and no specific bonus is zero. Independent Python arithmetic reconstruction matched all 584 instance subtotals across eight scenarios / 24,706 included stages, also matched grand times. This is not a native Swift execution.
+
+Confirmed presentation difference: web fmtTime drops minutes whenever days > 0 and drops seconds whenever any higher unit is present, whereas DateComponentsFormatter had its own calendar-style formatting and max units. Build 6 replaces the shared technology/building format with deterministic elapsed duration decomposition exactly matching web; tap raw or adjusted time totals to reveal all units. Display effective building speed in per-building details and generic desert bonus in the overview. Allow decimal Palmon minutes in the field (357 vs 357.33 is 20 seconds per nonzero affected stage, not interchangeable). The resource and calculation engine logic are unchanged. Fixture now also captures actual web strings and verifies all 584 slot displays. Added duration unit test; expected combined 25 XCTest cases, native execution pending. Regeneration deterministic, 13 web checks and byte-identical HTML passed. 7 locales with 128 keys. For persistent discrepancies compare identical levels/targets and modifiers via exports/screenshots including the exact result; do not mark M3 accepted until native tests and comparison pass.
+
+### Exact Armigo Hut screenshot received during follow-up
+
+Marcel supplied app screenshot: Armigo Hut 31.1 → 35, displayed net 359d 5h 20min and raw 971d 2h 33min; stage 31-2 net 9d 5h 29min. Exact actual web JS isolated case (ninth scenario): 19 stages, raw 83,900,000 s = 971d 1h 33m 20s, adjusted 31,036,785 s = 359d 5h 19m 45s. Compact web 971d 1h / 359d 5h. Stage 31.2 raw 2,200,000 s, adjusted 797,368 s = 9d 5h 29m 28s. This confirms the old app was rounding net time to minutes and displayed raw time one hour too high; calendar-based formatter is the confirmed presentation path, exact calendar offset cause is not instrumented on device. No numerical formula change is warranted on the available evidence. Native dedicated regression test added; expected suite 26. Nine web cases / 657 slot comparisons; screenshot case isolated all other targets at zero for exact subtotal. User authorized continuation once this case has been checked; native acceptance still requires user validation.

@@ -42,4 +42,6 @@ To regenerate the fixture from the pinned web calculator, run `node ios/Scripts/
 
 ## Building reference tests (M3)
 
-Run `node ios/Scripts/generate_building_fixtures.cjs` to regenerate the six pinned Web reference scenarios (73 slots each). Expected package total: 24 XCTest cases. M3 native build/acceptance pending. Building progress uses a separate atomic local file. Import/export includes levels and _targets, not modifiers. Resource output uses M and B only; tap for the full number.
+Run `node ios/Scripts/generate_building_fixtures.cjs` to regenerate the nine pinned Web reference scenarios (73 slots each), including exact screenshot modifiers, Armigo Hut 31.1→35, and compact duration strings. Expected package total: 26 XCTest cases. M3 native build/acceptance pending. Building progress uses a separate atomic local file. Import/export includes levels and _targets, not modifiers. Resource output uses M and B only; tap for the full number.
+
+Build 6: compact time format now matches web; tap time totals to see the full elapsed duration.
