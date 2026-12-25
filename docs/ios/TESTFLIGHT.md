@@ -1,6 +1,6 @@
-# M7 — TestFlight preparation (0.8.0 / build 20)
+# M7 — TestFlight preparation (0.8.0 / build 21)
 
-This build is a technical beta preparation, not a released or approved App Store binary. Build 18 was accepted by the user. Calculations, catalog data and profile format are unchanged. Build 20 adds the restored anonymized S9 help illustration, permanent bundle identifier and shared support/disclaimer information. Web changes are staged on the feature branch, not deployed. The new original icon uses a calculator/progress motif and no publisher art. Existing publisher-derived illustrations and catalog content are unchanged.
+This build is a technical beta preparation, not a released or approved App Store binary. Build 18 was accepted by the user. Calculations, catalog data and profile format are unchanged. Build 20 adds the restored anonymized S9 help illustration, permanent bundle identifier and shared support/disclaimer information. Web changes are staged on the feature branch, not deployed. Build 21 replaces the original generic calculator icon with an independent, newly generated botanical dragon mascot holding a calculator with a progress graph. No game asset or publisher art is used for the app icon. Existing publisher-derived illustrations and catalog content are unchanged.
 
 ## Before distribution — decisions and rights
 
@@ -32,7 +32,7 @@ Catalog downloads use ephemeral URLSession, HTTPS to raw.githubusercontent.com, 
 ## Draft beta metadata
 
 Name: Palmon Tools
-Version: 0.8.0 — build 20
+Version: 0.8.0 — build 21
 Category: Utilities
 Beta description (EN): Plan research, building upgrades and achievement progress with an independent, noncommercial community calculator. Track multiple profiles locally, compare resource requirements and upgrade times, and consult in-app help. No game login required.
 Beta description (DE): Plane Forschung, Gebäude-Upgrades und Erfolge mit einem unabhängigen, nichtkommerziellen Community-Rechner. Verwalte mehrere lokale Profile, vergleiche Ressourcen und Upgrade-Zeiten und nutze die integrierten Hilfen. Kein Spielkonto erforderlich.
