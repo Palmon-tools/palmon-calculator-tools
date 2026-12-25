@@ -1383,3 +1383,15 @@
 "Catalog updated" = "Catalog updated";
 "Offline catalog retained" = "Offline catalog retained";
 "Previous catalog restored" = "Previous catalog restored";
+
+"My progress" = "My progress";
+"Progress to maximum levels" = "Progress to maximum levels";
+"Progress to selected targets" = "Progress to selected targets";
+"No upgrades planned" = "No upgrades planned";
+"Remaining resources" = "Remaining resources";
+"No remaining resources" = "No remaining resources";
+"Show fewer resources" = "Show fewer resources";
+"Show all resources" = "Show all resources";
+"Progress unavailable" = "Progress unavailable";
+"Work times are summed, not calendar completion dates." = "Work times are summed, not calendar completion dates.";
+"Building slots" = "Building slots";

@@ -126,9 +126,14 @@ final class ProfileManager: ObservableObject {
     private func persist(_ generation: UUID, update: (inout PlayerProfile) -> Void) throws {
         guard session?.id == generation, var state = library, let store,
               let index = state.profiles.firstIndex(where: { $0.id == state.activeID }) else { throw ProfileError.staleSession }
+        let previousResearch = state.profiles[index].technology.levels
         update(&state.profiles[index])
         try store.save(state)
         library = state
+        let currentResearch = state.profiles[index].technology.levels
+        if previousResearch != currentResearch {
+            session?.buildings.refresh(currentResearch)
+        }
     }
 
     private func change(rebuild: Bool = false, _ update: (inout ProfileLibrary) throws -> Void) {

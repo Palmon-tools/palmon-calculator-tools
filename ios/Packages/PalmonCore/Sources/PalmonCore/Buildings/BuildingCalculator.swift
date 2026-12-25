@@ -100,6 +100,7 @@ public struct BuildingSnapshot: Sendable {
     public let instances: [String: BuildingTotals]
     public let factors: BuildingFactors
     public let reachedTargets: Int
+    public let upgradeProgress: UpgradeProgress
 }
 
 public enum BuildingError: LocalizedError {
@@ -180,16 +181,18 @@ public struct BuildingCalculator: Sendable {
     }
     public func evaluate(_ state: BuildingProgress, technologyLevels: [String:Int] = [:]) throws -> BuildingSnapshot {
         let p = normalized(state), f = factors(p.modifiers,technologyLevels:technologyLevels)
-        var grand = BuildingTotals(), result: [String:BuildingTotals] = [:], done = 0
+        var grand = BuildingTotals(), result: [String:BuildingTotals] = [:], done = 0, plannedStages = 0
         for item in instances {
             var subtotal = BuildingTotals()
-            if current(item,p) >= target(item,p) { done += 1 }
+            let goal = target(item,p)
+            plannedStages += item.building.levels.filter { $0.level > 0 && $0.level <= goal }.count
+            if current(item,p) >= goal { done += 1 }
             for level in upcoming(item,p) {
                 try subtotal.add(levelBreakdown(level,type:item.building.buildType,modifiers:p.modifiers,factors:f))
             }
             result[item.id] = subtotal; try grand.add(subtotal)
         }
-        return BuildingSnapshot(grand:grand,instances:result,factors:f,reachedTargets:done)
+        return BuildingSnapshot(grand:grand,instances:result,factors:f,reachedTargets:done,upgradeProgress:.init(total:plannedStages,remaining:grand.stages))
     }
 }
 

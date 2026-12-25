@@ -1383,3 +1383,15 @@
 "Catalog updated" = "อัปเดตข้อมูลแล้ว";
 "Offline catalog retained" = "เก็บข้อมูลออฟไลน์ไว้";
 "Previous catalog restored" = "กู้คืนข้อมูลรุ่นก่อนหน้าแล้ว";
+
+"My progress" = "ความคืบหน้าของฉัน";
+"Progress to maximum levels" = "ความคืบหน้าจนถึงเลเวลสูงสุด";
+"Progress to selected targets" = "ความคืบหน้าจนถึงเป้าหมายที่เลือก";
+"No upgrades planned" = "ไม่มีแผนอัปเกรด";
+"Remaining resources" = "ทรัพยากรที่ยังต้องใช้";
+"No remaining resources" = "ไม่ต้องใช้ทรัพยากรเพิ่มเติม";
+"Show fewer resources" = "แสดงทรัพยากรน้อยลง";
+"Show all resources" = "แสดงทรัพยากรทั้งหมด";
+"Progress unavailable" = "ไม่สามารถแสดงความคืบหน้า";
+"Work times are summed, not calendar completion dates." = "เวลาเป็นผลรวมเวลาทำงาน ไม่ใช่วันที่คาดว่าจะเสร็จ";
+"Building slots" = "ช่องอาคาร";

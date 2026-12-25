@@ -36,6 +36,7 @@ public struct TechnologySnapshot: Sendable {
     public let trees: [String: TechnologyTotals]
     public let technologies: [String: TechnologyTotals]
     public let levels: [String: Int]
+    public let upgradeProgress: UpgradeProgress
 }
 
 public enum TechnologyCalculationError: LocalizedError {
@@ -72,7 +73,9 @@ public struct TechnologyCalculator: Sendable {
         var grand = Raw()
         var trees: [String: TechnologyTotals] = [:]
         var technologies: [String: TechnologyTotals] = [:]
+        var plannedStages = 0, remainingStages = 0
         for tree in catalog.trees {
+            let included = tree.label != "Squad 4" || m.squad4Active
             var treeTotal = Raw()
             let ordered = tree.techs.sorted { a, b in
                 a.layers == b.layers ? a.techType < b.techType : a.layers < b.layers
@@ -80,17 +83,19 @@ public struct TechnologyCalculator: Sendable {
             for tech in ordered {
                 let current = levels[tech.id, default: 0]
                 var techTotal = Raw()
+                if included { plannedStages += tech.maxLevel }
                 for level in tech.levels where level.level > current && level.level != 0 {
                     try techTotal.add(resources: level.cost, rawTime: level.upTimeSeconds, adjustedTime: factors.adjustedTime(level.upTimeSeconds))
+                    if included { remainingStages += 1 }
                 }
                 technologies[tech.id] = try techTotal.result(factors: factors)
                 try treeTotal.add(techTotal)
                 // Grand totals use the same per-technology accumulation order as the web.
-                if tree.label != "Squad 4" || m.squad4Active { try grand.add(techTotal) }
+                if included { try grand.add(techTotal) }
             }
             trees[tree.id] = try treeTotal.result(factors: factors)
         }
-        return TechnologySnapshot(factors: factors, grand: try grand.result(factors: factors), trees: trees, technologies: technologies, levels: levels)
+        return TechnologySnapshot(factors: factors, grand: try grand.result(factors: factors), trees: trees, technologies: technologies, levels: levels, upgradeProgress: .init(total: plannedStages, remaining: remainingStages))
     }
 
     public func levelBreakdown(_ level: TechnologyLevel, factors: TechnologyFactors) throws -> TechnologyTotals {

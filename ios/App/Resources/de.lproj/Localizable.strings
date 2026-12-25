@@ -1383,3 +1383,15 @@
 "Catalog updated" = "Spieldaten aktualisiert";
 "Offline catalog retained" = "Offline-Daten beibehalten";
 "Previous catalog restored" = "Vorherige Daten wiederhergestellt";
+
+"My progress" = "Mein Fortschritt";
+"Progress to maximum levels" = "Fortschritt bis zum Maximum";
+"Progress to selected targets" = "Fortschritt bis zu den gewählten Zielen";
+"No upgrades planned" = "Keine Upgrades geplant";
+"Remaining resources" = "Verbleibende Ressourcen";
+"No remaining resources" = "Keine Ressourcen mehr benötigt";
+"Show fewer resources" = "Weniger Ressourcen anzeigen";
+"Show all resources" = "Alle Ressourcen anzeigen";
+"Progress unavailable" = "Fortschritt nicht verfügbar";
+"Work times are summed, not calendar completion dates." = "Zeiten sind aufsummierte Arbeitszeiten, keine voraussichtlichen Fertigstellungstermine.";
+"Building slots" = "Gebäudeplätze";

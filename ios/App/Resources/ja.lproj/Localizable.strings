@@ -1383,3 +1383,15 @@
 "Catalog updated" = "データを更新しました";
 "Offline catalog retained" = "オフラインデータを保持しました";
 "Previous catalog restored" = "以前のデータを復元しました";
+
+"My progress" = "自分の進捗";
+"Progress to maximum levels" = "最大レベルまでの進捗";
+"Progress to selected targets" = "設定した目標までの進捗";
+"No upgrades planned" = "予定されたアップグレードなし";
+"Remaining resources" = "必要な残り資源";
+"No remaining resources" = "残りの必要資源なし";
+"Show fewer resources" = "表示する資源を減らす";
+"Show all resources" = "すべての資源を表示";
+"Progress unavailable" = "進捗を取得できません";
+"Work times are summed, not calendar completion dates." = "時間は作業時間の合計であり、完了予定日時ではありません。";
+"Building slots" = "建物枠";

@@ -1383,3 +1383,15 @@
 "Catalog updated" = "数据已更新";
 "Offline catalog retained" = "已保留离线数据";
 "Previous catalog restored" = "已恢复上一个数据版本";
+
+"My progress" = "我的进度";
+"Progress to maximum levels" = "达到最高等级的进度";
+"Progress to selected targets" = "达到所选目标的进度";
+"No upgrades planned" = "未计划升级";
+"Remaining resources" = "剩余所需资源";
+"No remaining resources" = "无需更多资源";
+"Show fewer resources" = "收起资源列表";
+"Show all resources" = "显示所有资源";
+"Progress unavailable" = "进度不可用";
+"Work times are summed, not calendar completion dates." = "时间为累计工作时间，而非预计完成日期。";
+"Building slots" = "建筑位置";

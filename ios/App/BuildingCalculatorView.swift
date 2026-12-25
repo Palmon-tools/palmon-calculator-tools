@@ -33,8 +33,9 @@ final class BuildingViewModel: ObservableObject {
         refresh(technologyLevels)
     }
     func refresh(_ levels:[String:Int]) {
+        guard levels != techLevels || snapshot == nil else { return }
         techLevels=levels
-        do { snapshot=try calculator.evaluate(progress,technologyLevels:levels) }
+        do { snapshot=try calculator.evaluate(progress,technologyLevels:levels); errorMessage=nil }
         catch { errorMessage=error.localizedDescription; snapshot=nil }
     }
     func current(_ item:BuildingInstance)->Decimal { calculator.current(item,progress) }

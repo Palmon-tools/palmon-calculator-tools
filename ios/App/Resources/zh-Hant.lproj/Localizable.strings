@@ -1383,3 +1383,15 @@
 "Catalog updated" = "資料已更新";
 "Offline catalog retained" = "已保留離線資料";
 "Previous catalog restored" = "已還原上一個資料版本";
+
+"My progress" = "我的進度";
+"Progress to maximum levels" = "達到最高等級的進度";
+"Progress to selected targets" = "達到所選目標的進度";
+"No upgrades planned" = "未規劃升級";
+"Remaining resources" = "剩餘所需資源";
+"No remaining resources" = "無需更多資源";
+"Show fewer resources" = "收合資源清單";
+"Show all resources" = "顯示所有資源";
+"Progress unavailable" = "無法取得進度";
+"Work times are summed, not calendar completion dates." = "時間為累計工作時間，而非預計完成日期。";
+"Building slots" = "建築位置";

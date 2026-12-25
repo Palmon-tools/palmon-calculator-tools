@@ -57,7 +57,7 @@ private struct ProfileTabs: View {
         TabView(selection: $selection) {
             NavigationStack {
                 if let session = manager.session {
-                    HomeView(summary: manager.catalog.summary, loadError: nil, technologyModel: session.technology, buildingModel: session.buildings, fateModel: session.achievements, profileName: manager.library?.active?.name)
+                    HomeView(technologyModel: session.technology, buildingModel: session.buildings, fateModel: session.achievements, profileName: manager.library?.active?.name)
                 } else {
                     ContentUnavailableView("Local profiles", systemImage: "person.crop.circle")
                 }
@@ -119,38 +119,46 @@ private extension CalculatorTool {
 }
 
 private struct HomeView: View {
-    let summary: CatalogSummary?
-    let loadError: String?
-    let technologyModel: TechnologyViewModel?
-    let buildingModel: BuildingViewModel?
-    let fateModel: FateViewModel?
-
+    @ObservedObject var technologyModel: TechnologyViewModel
+    @ObservedObject var buildingModel: BuildingViewModel
+    let fateModel: FateViewModel
     let profileName: String?
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Your upgrade planning companion")
-                        .font(.title2.bold())
-                    Text("Research, buildings and achievements are available.")
-                        .foregroundStyle(.secondary)
-                }
-                if let profileName { Label(profileName, systemImage: "person.crop.circle").font(.subheadline) }
-                CatalogStatusView(summary: summary, loadError: loadError)
-                VStack(alignment: .leading, spacing: 12) {
-                    ForEach(CalculatorTool.allCases) { tool in
-                        NavigationLink(value: tool) {
-                            ToolRow(tool: tool)
-                                .padding(16)
-                                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
-                        }
-                        .buttonStyle(.plain)
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("My progress").font(.title2.bold())
+                    if let profileName {
+                        Label(profileName, systemImage: "person.crop.circle")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
                 }
-                Label("No game account required", systemImage: "lock.shield")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                DashboardCard(
+                    tool: .technology,
+                    progress: technologyModel.snapshot?.upgradeProgress,
+                    resources: technologyModel.snapshot?.grand.adjustedResources ?? [:],
+                    seconds: technologyModel.snapshot?.grand.adjustedTimeSeconds,
+                    scope: "Progress to maximum levels",
+                    excludesSquad4: !technologyModel.progress.modifiers.squad4Active
+                )
+                DashboardCard(
+                    tool: .buildings,
+                    progress: buildingModel.snapshot?.upgradeProgress,
+                    resources: buildingModel.snapshot?.grand.adjustedResources ?? [:],
+                    seconds: buildingModel.snapshot.map { Double($0.grand.adjustedTimeSeconds) },
+                    scope: "Progress to selected targets",
+                    reachedTargets: buildingModel.snapshot.map { "\($0.reachedTargets.formatted()) / \(buildingModel.calculator.instances.count.formatted())" }
+                )
+                Text("Work times are summed, not calendar completion dates.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                NavigationLink(value: CalculatorTool.achievements) {
+                    ToolRow(tool: .achievements)
+                        .padding(16)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                }
+                .buttonStyle(.plain)
             }
             .frame(maxWidth: 620, alignment: .leading)
             .padding()
@@ -162,37 +170,116 @@ private struct HomeView: View {
     }
 }
 
-private struct CatalogStatusView: View {
-    let summary: CatalogSummary?
-    let loadError: String?
+private struct DashboardCard: View {
+    let tool: CalculatorTool
+    let progress: UpgradeProgress?
+    let resources: ResourceAmounts
+    let seconds: Double?
+    let scope: LocalizedStringKey
+    var excludesSquad4 = false
+    var reachedTargets: String? = nil
+    @State private var showAllResources = false
+
+    init(tool: CalculatorTool, progress: UpgradeProgress?, resources: ResourceAmounts, seconds: Double?,
+         scope: LocalizedStringKey, excludesSquad4: Bool = false, reachedTargets: String? = nil) {
+        self.tool = tool
+        self.progress = progress
+        self.resources = resources
+        self.seconds = seconds
+        self.scope = scope
+        self.excludesSquad4 = excludesSquad4
+        self.reachedTargets = reachedTargets
+    }
+
+    private var resourceKeys: [String] {
+        let priority = ["Gold", "Lumber", "Steel", "Electricity"]
+        let nonzero = resources.keys.filter { resources[$0, default: 0] > 0 }
+        return priority.filter { nonzero.contains($0) } + nonzero.filter { !priority.contains($0) }.sorted()
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let summary {
-                Label("Offline data ready", systemImage: "checkmark.circle.fill")
-                    .font(.headline)
-                    .foregroundStyle(.teal)
-                VStack(alignment: .leading, spacing: 8) {
-                    LabeledContent("Technologies", value: summary.technologyCount.formatted())
-                    LabeledContent("Building types", value: summary.enabledBuildingTypeCount.formatted())
-                    LabeledContent("Achievements", value: summary.fateCount.formatted())
-                    if let version = summary.technologyVersion {
-                        LabeledContent("Technology data version", value: version)
+            NavigationLink(value: tool) {
+                HStack(spacing: 12) {
+                    Image(systemName: tool.symbol)
+                        .font(.title2)
+                        .foregroundStyle(tool.accent)
+                        .frame(width: 40, height: 40)
+                        .background(tool.accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityHidden(true)
+                    Text(tool.title).font(.headline)
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary).accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if let progress, let seconds {
+                Text(scope).font(.caption).foregroundStyle(.secondary)
+                if let fraction = progress.fractionCompleted, let display = progress.displayFraction {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(display.formatted(.percent.precision(.fractionLength(0...1))))
+                                .font(.title2.weight(.semibold)).monospacedDigit()
+                                .foregroundStyle(tool.accent)
+                            Spacer()
+                            Text(verbatim: "\(progress.completed.formatted()) / \(progress.total.formatted())")
+                                .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                        }
+                        ProgressView(value: fraction).tint(tool.accent).accessibilityHidden(true)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(Text(scope))
+                    .accessibilityValue(Text(verbatim: display.formatted(.percent.precision(.fractionLength(0...1))) + ", " + progress.completed.formatted() + " / " + progress.total.formatted()))
+                } else {
+                    Text("No upgrades planned").font(.subheadline).foregroundStyle(.secondary)
+                }
+                LabeledContent("Remaining upgrades", value: progress.remaining.formatted())
+                    .font(.subheadline)
+                if let reachedTargets, progress.total > 0 {
+                    LabeledContent("Targets reached", value: reachedTargets).font(.subheadline)
+                }
+                LabeledContent(tool == .technology ? LocalizedStringKey("Research work time") : LocalizedStringKey("Building work time")) {
+                    DurationAmountText(seconds: seconds)
+                }.font(.subheadline)
+                if excludesSquad4 {
+                    Text("Squad 4 is excluded from overall totals.").font(.caption).foregroundStyle(.secondary)
+                }
+                Divider()
+                Text("Remaining resources").font(.subheadline.weight(.semibold))
+                if resourceKeys.isEmpty {
+                    Text("No remaining resources").font(.subheadline).foregroundStyle(.secondary)
+                } else {
+                    ForEach(Array(resourceKeys.prefix(showAllResources ? resourceKeys.count : 4)), id: \.self) { key in
+                        LabeledContent {
+                            ResourceAmountText(amount: resources[key, default: 0])
+                        } label: {
+                            Text(verbatim: GameText.name(tool == .buildings && key == "resource_42" ? "Pharaoh Coin" : key))
+                        }.font(.subheadline)
+                    }
+                    if resourceKeys.count > 4 {
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.18)) { showAllResources.toggle() }
+                        } label: {
+                            HStack {
+                                Text(showAllResources ? LocalizedStringKey("Show fewer resources") : LocalizedStringKey("Show all resources"))
+                                Spacer()
+                                Image(systemName: showAllResources ? "chevron.up" : "chevron.down")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .font(.subheadline)
+                        }.buttonStyle(.plain).foregroundStyle(tool.accent)
                     }
                 }
-                .font(.subheadline)
-            } else if let loadError {
-                Label("Catalog could not be loaded", systemImage: "exclamationmark.triangle")
-                    .font(.headline)
-                    .foregroundStyle(.orange)
-                Text(loadError).font(.footnote).foregroundStyle(.secondary)
-                    .textSelection(.enabled)
             } else {
-                ProgressView("Loading offline data…")
+                Label("Progress unavailable", systemImage: "exclamationmark.triangle")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
     }
 }
@@ -287,9 +374,6 @@ private struct SettingsView: View {
             }
             Section("Catalog updates") {
                 LabeledContent("Catalog release", value: String(manager.updateState.current.manifest.release))
-                if let version = manager.catalog.summary.technologyVersion {
-                    LabeledContent("Technology data version", value: version)
-                }
                 Toggle("Automatic catalog updates", isOn: $manager.automaticUpdates)
                 Button("Check for updates", systemImage: "arrow.clockwise") {
                     Task { await manager.checkForCatalogUpdate(manual: true) }
@@ -304,6 +388,16 @@ private struct SettingsView: View {
                         .disabled(manager.updateBusy)
                 }
                 Text("Updates download public catalog data only. Your profiles stay on this device.").font(.caption).foregroundStyle(.secondary)
+            }
+            Section("Offline data ready") {
+                let summary = manager.catalog.summary
+                LabeledContent("Technologies", value: summary.technologyCount.formatted())
+                LabeledContent("Building types", value: summary.enabledBuildingTypeCount.formatted())
+                LabeledContent("Building slots", value: summary.buildingInstanceCount.formatted())
+                LabeledContent("Achievements", value: summary.fateCount.formatted())
+                if let version = summary.technologyVersion {
+                    LabeledContent("Technology data version", value: version)
+                }
             }
             Section("Game names") {
                 Text("Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison.").foregroundStyle(.secondary)
