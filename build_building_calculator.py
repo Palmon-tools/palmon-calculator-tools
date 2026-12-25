@@ -20,11 +20,11 @@ if not SRC.exists():
     SRC = ROOT / "buildings_v2.json"
 BD = json.loads(SRC.read_text(encoding="utf-8"))
 ICON_DIR = "building_icons"
-EXCLUDED_BUILDINGS = {"Generator", "Brick Kiln", "Super Brick Kiln", "Holy Tower", "Mithril Workshop", "Super Mithril Workshop"}
+EXCLUDED_BUILDINGS = {"Generator", "Brick Kiln", "Super Brick Kiln", "Holy Tower", "Mithril Workshop", "Super Mithril Workshop", "Storehouse", "Guild Hall"}
 BD["buildings"] = [b for b in BD["buildings"] if b.get("display_name") not in EXCLUDED_BUILDINGS]
 # Number of build slots per build_type (game data: home_building rows per build_type_id); every slot is
 # its own building with its own level, so each gets its own tile. Types not listed have exactly one slot.
-SLOT_COUNTS = {3: 4, 4: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 22: 4, 58: 4, 59: 4, 69: 4}
+SLOT_COUNTS = {3: 4, 8: 7, 9: 4, 12: 4, 13: 4, 14: 4, 58: 4, 59: 4, 69: 4}
 
 
 def slot_key(name_key: str, idx: int) -> str:
