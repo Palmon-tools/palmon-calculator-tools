@@ -1,10 +1,10 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M2 accepted; M3 next · **App:** 0.3.0 (build 4)
+**Date:** 2026-12-25 · **Milestone:** M3 Building implementation prepared; native acceptance pending · **App:** 0.4.0 (build 5)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
-**Branch:** `feature/ios-m2-technology` (based on accepted M1 branch; main untouched)
+**Branch:** `feature/ios-m3-buildings` (based on accepted M2 branch; main untouched)
 **Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate M0 branch. M1 uses a milestone branch based on that accepted commit. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
 
 ## Product decisions
@@ -59,7 +59,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Complete |
 | M2 | Technology parity including modifiers/import/export, UI | Complete (17/17 native tests and manual acceptance) |
-| M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Open |
+| M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Implementation prepared; native tests and acceptance pending |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
 | M5 | Profiles, persistence, updates, migration, backup/restore | Open |
 | M5.1 | Home progress dashboard for research and building targets; remaining stages, resources and work time; move catalog diagnostics to Settings | Planned (Marcel approved) |
@@ -150,3 +150,25 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 ### M2 acceptance record
 
 - 2026-12-25: Marcel confirmed Xcode build successful, 17/17 Swift tests and all nine manual checks passed. M2 accepted. M3 was briefly paused to discuss home dashboard and contextual modifier help; both added to roadmap and Marcel authorized continuation. No unverified game paths or screenshot assets will be invented.
+
+## M3 implementation and acceptance (Build 5)
+
+- 37 enabled building types / 73 independent slots, same source keys, exclusions and level sequence as web; exact Decimal stage selection (including peak stages). Default target 35 capped to known level; per-slot current and target; below-current target gives zero remaining work. Reset/max current or targets independently with confirmation.
+- Source-equivalent per-stage ceiling for Gold/Lumber/Steel and Pharaoh Coin (with separate Build Calculus discount); electricity and other materials unreduced; floor adjusted time then subtract flat seconds per stage, clamp at zero. All source modifiers and both passes. Development Precision Engineering, Efficient Construction I-IV and Master Mason derive from saved technology levels; desert bonuses apply to types 71–75 only, as specified by web. No actual upgrade scheduling, no instant skill/cooldown or guild aid action modeling beyond source.
+- Building overview, search, hide target-complete, current/target stage picker, per-stage detail with prerequisites, raw and adjusted costs/time, automatic bonuses, modifier form, single atomic offline JSON store. Web-compatible building JSON with _targets; modifiers retained on import. Invalid/corrupted saved progress blocks edits. Cross-tool bonuses refresh when opening Buildings; warning if research storage could not open. Source game/skill names retained (not claimed official translations).
+- User explicitly requested resource shortening in both calculators: fixed M=10^6 and B=10^9, no K/T or localized replacement suffixes. Locale-specific numeric separators, up to 2 decimals; exact Int64 stored and used in calculations; tap displayed resource to toggle exact value. Even trillion-scale values expressed in B.
+- Dashboard and contextual help remain planned M5.1/M5.2, not included in this build. Detailed official menu paths, localization review, device and accessibility checks are still pending. Game catalog and web formulas not changed.
+
+### Validation actually performed
+
+- Web fixture harness checks exact building HTML git blob d0a1608e7379db38bc9e9af8fa398b44e65ef707 at pinned source commit; executes original formulas over actual DOM tile IDs. Six scenarios (default, all modifiers + development, peak/independent slot, all maxed, zero time floor, target below current) store grand and all 73 instance outputs, plus factors. Regeneration byte-identical.
+- Existing 13 web smoke assertions passed, three regenerated HTML files byte-identical, canonical dataset validation passed; 7 localization files with 126 matching keys. 7 new XCTest cases authored (6 golden scenarios, independent slots/peak, target below current, development/desert isolation, import/export, persistence/corruption, M/B display). Total expected 24 native tests. **Swift/Xcode not available in this environment; full native build and 24 tests remain pending.** No web or main changes.
+
+### M3 manual acceptance
+
+1. Switch to feature/ios-m3-buildings; swift test --package-path ios/Packages/PalmonCore (24 expected); run Xcode build 5 on simulator.
+2. Open Buildings from Home and Tools, check 73 instances and default targets, change current and target independently, including 30.1 peak stage and one duplicate slot; check target below current shows zero.
+3. Compare example identical current/target/modifier settings in web and app, tap compact resources to verify exact amounts. Test M/B formatting in both calculators.
+4. Set Precision Engineering, Efficient Construction and Master Mason research levels; return to Buildings and verify automatic bonuses / totals update. Test desert speed affects only desert buildings and coin cost is independent.
+5. Export JSON, modify current/target, import saved file and confirm both restored while bonuses unchanged. Validate cancel and reset/max with scratch progress.
+6. Restart offline; verify building levels, targets and bonuses persist. Report Xcode and native suite results before accepting M3.

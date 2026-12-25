@@ -402,11 +402,11 @@ private struct TechnologyTotalsView: View {
                         Text(verbatim: key)
                         Spacer()
                         VStack(alignment: .trailing) {
-                            Text(net.formatted()).monospacedDigit()
+                            ResourceAmountText(amount: net)
                             if raw != net {
                                 HStack(spacing: 4) {
                                     Text("Raw")
-                                    Text(raw.formatted()).monospacedDigit()
+                                    ResourceAmountText(amount: raw)
                                 }.font(.caption).foregroundStyle(.secondary)
                             }
                         }
@@ -421,7 +421,7 @@ private struct TechnologyTotalsView: View {
     }
 }
 
-private func timeText(_ seconds: Double) -> String {
+func timeText(_ seconds: Double) -> String {
     guard seconds.isFinite, seconds >= 0 else { return "—" }
     let formatter = DateComponentsFormatter()
     formatter.allowedUnits = [.day, .hour, .minute, .second]

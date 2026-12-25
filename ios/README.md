@@ -5,7 +5,7 @@ Native, noncommercial iPhone/iPad companion. M2 preview (v0.3.0, build 4). The t
 ## Open in Xcode
 
 1. Clone the existing repository (or use your clean local checkout).
-2. Fetch and check out branch `feature/ios-m2-technology`; never copy these files into main directly.
+2. Fetch and check out branch `feature/ios-m3-buildings`; never copy these files into main directly.
 3. Verify that the branch includes `ios/` and `docs/ios/` at the repository root.
 4. Open `ios/PalmonTools.xcodeproj`. Select the shared **PalmonTools** scheme and an installed iOS 17+ simulator. Build/run.
 5. For a real device, select your Apple development team in Signing & Capabilities and use a unique development bundle ID. The checked-in ID `com.example.palmontools` is a placeholder, not a production decision.
@@ -39,3 +39,7 @@ English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, and 
 ## Technology reference tests
 
 To regenerate the fixture from the pinned web calculator, run `node ios/Scripts/generate_technology_fixtures.cjs`. The script rejects a changed web blob; do not overwrite goldens without reviewing new web semantics. Run the package suite (expected 17 XCTest cases). The app locally saves technology progress and modifiers; legacy JSON export/import is level-only.
+
+## Building reference tests (M3)
+
+Run `node ios/Scripts/generate_building_fixtures.cjs` to regenerate the six pinned Web reference scenarios (73 slots each). Expected package total: 24 XCTest cases. M3 native build/acceptance pending. Building progress uses a separate atomic local file. Import/export includes levels and _targets, not modifiers. Resource output uses M and B only; tap for the full number.
