@@ -57,3 +57,7 @@ Apple references:
 ## Build 22 preparation update
 
 Build 21 is the current internal test. Build 22 is prepared in source only and adds the no-non-exempt-encryption Info.plist declaration. Test on Mac using the same preflight; it additionally inspects the compiled app Info.plist. Review Apple export compliance again if encryption behavior changes. For proposed store metadata, seven locales, website URLs, privacy review and later distribution gates see APP_STORE_RELEASE.md. Do not upload or switch the current test build until the owner is ready. Do not merge main or publish the draft privacy page.
+
+## Build 21 accepted
+
+Owner reports all manual internal checks passed. Build 22 may now proceed to native preflight on Mac; keep current TestFlight build until the new archive has been validated. Build 21 was internal-only. For any later external group or store submission the uploaded build must be eligible for that distribution, and owner approval and rights/privacy gates remain required. See STORE_SCREENSHOTS.md for screenshot preparation.

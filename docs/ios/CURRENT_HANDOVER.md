@@ -255,3 +255,9 @@ This section supersedes earlier milestone status and placeholder identifiers in 
 - New responsive web landing, original mascot/favicon and DE/EN support and draft privacy pages, linked from calculators via shared localized help runtime. Calculator HTML and formulas are untouched. Web landing is initially English; shared calculator help retains seven languages. No live deployment.
 - Confirmed GitHub Pages base URL, operator name and conditional address disclosure preference. Street address intentionally not committed; privacy draft is not final. APP_STORE_RELEASE.md contains proposed seven-language metadata, screenshot plan and release gates.
 - Pending: native QA, live deployment and verification, operator/privacy/rights review, public privacy link within app, external beta and release approval.
+
+## M8 — Build 21 internal beta acceptance
+
+- Marcel reports all checks work and authorizes moving forward. Internal Build 21 is accepted by the owner; no independent device logs or individual test evidence were provided.
+- Build 22 source remains at 0.8.0 with the export compliance declaration. Next gate: local native preflight, then archive validation. Preserve local Xcode signing settings; do not reapply a conflicted stash or make unrelated project changes.
+- Store screenshot capture guide is ready in STORE_SCREENSHOTS.md. Privacy/rights review, live web deployment, broader test distribution and store submission remain separate gates.

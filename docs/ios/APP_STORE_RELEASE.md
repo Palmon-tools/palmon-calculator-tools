@@ -1,6 +1,6 @@
 # M8 — App Store release preparation (draft, 0.8.0 / build 22)
 
-Internal-only Build 21 is the current beta. Keep it installed while testing. Build 22 is a technical follow-up, not a released binary. No external group, main merge, GitHub Pages deployment or store submission is authorized by this preparation alone.
+Internal-only Build 21 is accepted by the project owner after device testing. Keep it installed until Build 22 has passed native preflight. Build 22 is a technical follow-up, not a released binary. No external group, main merge, GitHub Pages deployment or store submission is authorized by this preparation alone.
 
 ## Confirmed product information
 
@@ -78,11 +78,11 @@ Die mitgelieferten Katalogdaten funktionieren offline; Aktualisierungen benötig
 5. Bonus input help (authorized, anonymous screenshots only).
 6. Profiles or Settings with language selector.
 
-Capture from actual supported iPhone and iPad simulators in the currently accepted App Store Connect sizes. No real player identifiers or private profiles. Capture after final design/metadata acceptance and rights clarification. No generated gameplay or artificial UI screenshots.
+Capture from actual supported iPhone and iPad simulators in the currently accepted App Store Connect sizes. No real player identifiers or private profiles. Internal screenshots may be captured for preparation after native preflight; do not publish them before metadata acceptance and rights clarification. See STORE_SCREENSHOTS.md for capture steps. No generated gameplay or artificial UI screenshots.
 
 ## Review checklist
 
-- [ ] Internal beta QA: iPhone device, offline restart, web parity, resources M/B, profiles, backup/restore, language picker, help screenshots, catalog update, scrolling.
+- [x] Internal beta QA (owner reported all checks passed): iPhone device, offline restart, web parity, resources M/B, profiles, backup/restore, language picker, help screenshots, catalog update, scrolling.
 - [ ] Build 22 native preflight and inspect archive Info.plist for ITSAppUsesNonExemptEncryption=false. App currently uses Apple OS HTTPS and integrity hashes, not custom encryption; re-evaluate if functionality changes.
 - [ ] Legal: clarify broader App Store and external TestFlight rights, as publisher response specifically addresses nonprofit community sharing and screenshots. Data, extracted icons and translations also need confirmation.
 - [ ] Operator/website: check whether address publication is required, complete GitHub Pages/provider processing, privacy law and legal notice requirements, determine EU trader status based on actual activity (not merely free price).
