@@ -1,6 +1,6 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M1 native catalog load verified; unit tests and remaining acceptance pending · **App:** 0.2.0 (build 3)
+**Date:** 2026-12-25 · **Milestone:** M1 native catalog load and all unit tests passed; offline restart and acceptance pending · **App:** 0.2.0 (build 3)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
@@ -57,7 +57,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
-| M1 | Data schemas, loaders, validation, stable IDs, fixtures | Native catalog load verified; unit tests and remaining acceptance pending |
+| M1 | Data schemas, loaders, validation, stable IDs, fixtures | Native catalog load and 10/10 unit tests passed; offline restart and acceptance pending |
 | M2 | Technology parity including modifiers/import/export, UI | Open |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Open |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
@@ -101,8 +101,8 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 - Verified against canonical source commit 9f5875bd8f99fe1b595d5944b5989d973241b4f3: 19 trees / 448 technologies / 3,148 technology levels; 43 building types / 2,620 authored levels; 37 included types / 73 slots; 39 fates / 36 visible / 234 stages. Maximum resource cost 4,300,000,000.
 - Python catalog validator succeeded; three source SHA-256 digests: technology fe8aaa0f62877e2aef1927f1aa7db42244c245e93d7723edb093372995a9a5f3; building 860d7b6983e747a6976ea291cb314de204bd4433ff69f49360cc01823de579a2; fates d9830c6c7a15b499013ed23e43ac2de1b4748787c2549d06f1a3f010fc174b4b.
 - Existing web baseline still 3 byte-identical regenerated pages, 13/13 JS smoke checks passed.
-- Static Xcode project reference and localization checks passed: 37 unique project object IDs resolved; all three canonical files in resources phase; seven locales with identical 29 keys; shared scheme XML valid. Linux cannot compile the Swift models or build the app. User provided a screenshot of the running Build 3 app on 2026-12-25: German Home screen reports Offline-Daten bereit, 448 technologies, 43 building types, 39 fates, technology data version 0.5.541. This verifies app launch, bundled catalog decode/validation and German dashboard text. Exact simulator/device, package test results and verified offline restart remain unreported.
-- Seven new Swift XCTest cases authored (real catalog counts, economic range and decimal sublevels, slot IDs and exclusions, missing data, corrupted JSON, duplicate fate IDs, buff variants). Including three existing M0 tests, expected total 10 XCTest cases. No new native test claimed passed.
+- Static Xcode project reference and localization checks passed: 37 unique project object IDs resolved; all three canonical files in resources phase; seven locales with identical 29 keys; shared scheme XML valid. Linux cannot compile the Swift models or build the app. User provided a screenshot of the running Build 3 app on 2026-12-25: German Home screen reports Offline-Daten bereit, 448 technologies, 43 building types, 39 fates, technology data version 0.5.541. This verifies app launch, bundled catalog decode/validation and German dashboard text. Exact simulator/device and verified offline restart remain unreported. The package test results arrived subsequently (see below).
+- Seven new Swift XCTest cases authored (real catalog counts, economic range and decimal sublevels, slot IDs and exclusions, missing data, corrupted JSON, duplicate fate IDs, buff variants). Including three existing M0 tests, expected total 10 XCTest cases. User-supplied terminal screenshot then confirmed all seven new CatalogLoaderTests and all three existing CalculatorToolTests passed on 2026-12-25 09:35:11; 10 XCTest tests, 0 failures, total 0.759 seconds. Real canonical catalog load test took 0.155 s on the Mac; not an iPhone launch benchmark. Swift Testing runner separately reports zero tests, as the suite uses XCTest.
 
 ### M1 acceptance checklist
 
@@ -112,4 +112,6 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 - M1 is not complete until standalone Swift tests, verified offline restart (or explicit deferral), and Marcel's acceptance. M2 then implements Technology calculation parity and actual calculator screen.
 
 
-- 2026-12-25: Marcel supplied a screenshot confirming successful native dashboard startup and real catalog counts in German. Package test output and offline restart remain pending.
+- 2026-12-25: Marcel supplied a screenshot confirming successful native dashboard startup and real catalog counts in German. Package test output was received subsequently; offline restart remains pending.
+
+- 2026-12-25: Marcel supplied terminal output proving 10/10 XCTest tests passed, zero failures, including all seven M1 catalog tests. Offline restart and final M1 acceptance are still open.
