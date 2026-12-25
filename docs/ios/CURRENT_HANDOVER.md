@@ -1,15 +1,15 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M0, native build and primary manual smoke acceptance and Swift tests passed; extended checks pending · **App:** 0.1.0 (build 2)
+**Date:** 2026-12-25 · **Milestone:** M0 complete; M1 next · **App:** 0.1.0 (build 2)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
 **Intended branch:** `feature/ios-m0-foundation`
-**Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate branch. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3); extended device/accessibility checks are pending.
+**Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate branch. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
 
 ## Product decisions
 
-Approved by Marcel: same repository (separate ios directory and branch); app display name **Palmon Tools**, allowing future tools; proposed native architecture, iOS 17+, adaptive iPhone/iPad, English and German, local Codable persistence, GitHub dataset distribution with validated offline fallback, no backend and no monetization. Final bundle ID, signing team, public support contact and distribution rights are open. Placeholder bundle ID is **com.example.palmontools**, not suitable for distribution. No publisher assets copied into the app. User reported noncommercial image permission; written scope must be confirmed for redistribution, data, branding and App Store before release.
+Approved by Marcel: same repository (separate ios directory and branch); app display name **Palmon Tools**, allowing future tools; proposed native architecture, iOS 17+, adaptive iPhone/iPad, multilingual UI (English and German baseline, additional languages requested; target list to confirm), local Codable persistence, GitHub dataset distribution with validated offline fallback, no backend and no monetization. Final bundle ID, signing team, public support contact and distribution rights are open. Placeholder bundle ID is **com.example.palmontools**, not suitable for distribution. No publisher assets copied into the app. User reported noncommercial image permission; written scope must be confirmed for redistribution, data, branding and App Store before release.
 
 ## M0 delivered
 
@@ -48,7 +48,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 - Run web baseline command from root; 3 byte comparisons and 13 smoke checks must pass.
 - On Mac, record Xcode and Swift versions; open project and resolve local PalmonCore package; run package unit tests and native simulator build.
 - Launch on iPhone simulator: Home, Tools, Profiles and Settings; open each tool and navigate back; verify placeholders, no misleading results. Confirm version/build on Settings.
-- Check dark/light, larger Dynamic Type, switch simulator app language to German, confirm tool names and preview copy. Run iPad simulator, check rotation and no clipped content. Test in airplane mode, verify preview opens.
+- Extended dark/light, Dynamic Type, app-language, iPad and rotation checks deferred to M6 by Marcel on 2026-12-25; offline behavior is tested again with M1 bundled catalogs and M5 updates.
 - Optional real iPhone install after local development signing. Record tested OS and device. Confirm placeholder bundle ID replaced locally only if necessary.
 - No critical blockers; record results, finalize M0, then start M1.
 
@@ -56,7 +56,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M0 | Audit, architecture, project setup, native build and acceptance | Primary native smoke acceptance and Swift tests passed; extended checks pending |
+| M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Open |
 | M2 | Technology parity including modifiers/import/export, UI | Open |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Open |
@@ -79,6 +79,8 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 
 - 2026-12-25: Build 2 — expose local PalmonCore folder in Xcode project navigator, retain package product backlink, restrict Debug to the selected architecture (ONLY_ACTIVE_ARCH), and temporarily disable explicit Swift modules for the app Debug target to work around dependency scanning. Release configuration remains unchanged except build number. Static reference checks passed; actual Xcode verification required. Revisit temporary Debug workaround after successful build. No Web files changed.
 
-- 2026-12-25: Marcel confirmed Build 2 native Xcode build successful and all eight primary manual checks passed. M0 remains open until remaining acceptance checks are recorded or explicitly deferred; no merge to main.
+- 2026-12-25: Marcel confirmed Build 2 native Xcode build successful and all eight primary manual checks passed. M0 was pending at this point; later approved with remaining QA deferred to M6.
 
-- 2026-12-25: Mac Swift package tests passed, 3/3 XCTest with zero failures (user supplied terminal screenshot). All primary M0 technical checks passed. Extended appearance, localization, iPad and offline checks remain unverified.
+- 2026-12-25: Mac Swift package tests passed, 3/3 XCTest with zero failures (user supplied terminal screenshot). All primary M0 technical checks passed. Extended appearance, localization, iPad and offline checks not yet verified (deferred; see next entry).
+
+- 2026-12-25: Marcel explicitly accepted M0 and deferred extended appearance, iPad, language and accessibility tests to M6. M0 complete; M1 next. Additional UI languages requested. No merge to main.
