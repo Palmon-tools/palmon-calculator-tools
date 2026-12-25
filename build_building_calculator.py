@@ -728,7 +728,7 @@ def main():
     data_json = json.dumps({"buildingByKey": building_by_key, "instanceOf": instance_of}, ensure_ascii=False)
     js = JS_TEMPLATE.replace("__DATA__", data_json)
     parts.append(f"<script>{js}</script>")
-    parts.append("</body></html>")
+    parts.append("<script src='help_content.js' defer></script></body></html>")
 
     out_path = ROOT / "buildings_calculator.html"
     out_path.write_text("".join(parts), encoding="utf-8")

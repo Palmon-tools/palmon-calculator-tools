@@ -1407,7 +1407,7 @@
 "S3 defence lost" = "S3防衛戦敗北";
 "help.title" = "ゲーム内の有効な称号の効果を確認します。称号名だけでなく、研究または建設速度の割合とイベント条件が一致する項目を選びます。";
 "help.desertOfficial" = "S3のSage of Oasis称号が有効な場合、研究速度が40%上がります。未所持なら0を選びます。";
-"help.aid" = "有効な研究支援または建設支援の速度ボーナスを0%、10%、20%から選びます。ギルド支援1回の短縮秒数は入力しません。";
+"help.aid" = "Class SkillsでResearch AidまたはConstruction Aidを開き、現在有効な速度ボーナス（0%、10%、20%）を選択します。効果は60分間です。Readyは発動中ではありません。終了後は0%に戻します。ギルド支援の短縮時間は入力しません。";
 "help.vip" = "ゲーム内の現在のVIPレベルに該当する項目を選びます。研究速度と建設速度ではVIPボーナス表が異なります。";
 "help.guildResearch" = "R4ギルド称号を確認します。Polymathは研究速度+2%、その他または称号なしは0です。";
 "help.guildBuilding" = "R4ギルド称号を確認します。Artisanは建設速度+2%、その他または称号なしは0です。";
@@ -1417,16 +1417,16 @@
 "help.guildTechBuilding" = "ギルド技術のTeam Building I〜IVを確認し、解放済み建設速度を合計します（完了時2%、2%、3%、3%）。最大10%。";
 "help.lifetimePass" = "ゲーム内でLifetime Passが有効な場合のみオンにします。研究・建設の各速度に30%が加算されます。";
 "help.monthlyPass" = "ゲーム内でMonthly Passが有効な間のみオンにします。建設速度に10%が加算されます。";
-"help.limudroidSpeed" = "Limudroidの第3スキルWhiz Kidで研究速度の割合を確認します。スキルレベルや時間ではなく%を入力します。両方のキューに適用されます。";
+"help.limudroidSpeed" = "Limudroidの第3スキルWhiz Kidを開き、現在の研究速度（左側の%）を入力します。次のレベルの値、スキルレベル、短縮時間ではありません。両方のキューに適用されます。";
 "help.queue" = "使用する研究キューを選びます。キュー1はField Lab 1、キュー2はField Lab 2です。両ラボの速度を合算しません。";
-"help.fieldLab" = "対応するField Labの研究速度%を入力します。選択した対応キューのみで有効です。開始前の強化画面には表示されない場合があります。";
+"help.fieldLab" = "対象のField Labを開き、Building DetailsのTech Research Speed Bonusを確認します。その研究所だけの%を入力します。開始前の画面には表示されない場合があります。";
 "help.thriftyScience" = "Builder ClassスキルのThrifty Science（レベル35ノード）で0〜5%の割引を選びます。Gold、Lumber、Steel、Electricityが対象です。";
 "help.scholarlyPassion" = "Builder ClassのScholarly Passion（レベル10ノード）を確認します。スキル1レベルにつき36分、最大180分。速度適用後に研究レベルごとに短縮します。";
-"help.palmonResearch" = "選択したField LabのPalmon配置画面でJob bonusとGlobal Palmon Bonusesを合計し、分に換算します（1時間30分30秒=90.5分）。Tech Bonus/Adept AcademicとScholarly Passionは加えません。";
+"help.palmonResearch" = "選択したField LabのPalmon配置のDetailsでJob BonusとGlobal Palmon Bonusesを合計し、分に換算します（02:54 + 01:32 = 266分）。Tech Bonus（Adept Academic）とScholarly Passionは別に計算されるため加えません。";
 "help.costCutter" = "Builder ClassのCost Cutter（レベル35ノード）で0〜5%の割引を選びます。Gold、Lumber、Steelのみ対象。Development割引は自動です。";
 "help.masterBuilder" = "Builder ClassのMaster Builder（レベル65ノード、S2/S3）を確認します。スキル1レベルにつき5%、最大25%の建設速度です。";
 "help.buildersPassion" = "Builder ClassのBuilder's Passion（レベル10ノード）を確認します。スキル1レベルにつき36分、最大180分を速度適用後の建設段階ごとに短縮します。";
-"help.palmonBuilding" = "HQ → 建設用Palmon配置：Job bonusとGlobal Palmon Bonusesを合計し、分に換算します（1時間30分30秒=90.5分）。Tech Bonus/Master MasonとBuilder's Passionは加えません。";
+"help.palmonBuilding" = "Camp/HQの建設用Palmon配置のDetailsでJob Bonusを確認し、Global Palmon Bonusesの行がある場合のみ加算します。Building Speed Bonusの合計、Tech Bonus（Master Mason）、Builder’s Passionは含めません。分に換算します（1時間30分30秒=90.5分）。";
 "help.desertGeneral" = "砂漠技術のAdvanced EngineeringまたはBuilding Expansionの該当レベルを選びます（1レベル1%、最大5%）。概要は6ノードの合計で、砂漠建物のみに適用されます。";
 "help.sandcraft" = "砂漠技術のSandcraftのレベル（0〜5）を選びます。1レベル1%の建設速度がMinting Centerのみに適用されます。";
 "help.prospect" = "砂漠技術のProspect Techのレベル（0〜5）を選びます。1レベル1%の建設速度がArchaeological Campのみに適用されます。";
@@ -1456,3 +1456,5 @@
 "System appearance" = "システムの外観";
 "Daylight" = "Daylight（ライト）";
 "Midnight" = "Midnight（ダーク）";
+
+"Research speed" = "研究速度";

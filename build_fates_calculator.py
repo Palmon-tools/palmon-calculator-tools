@@ -240,7 +240,7 @@ def main():
              '</div>',
              '<div id="grid" class="grid"></div>']
     data_json = json.dumps({"fates": fates}, ensure_ascii=False)
-    parts.append(f"<script>{JS.replace('__DATA__', data_json)}</script></body></html>")
+    parts.append(f"<script>{JS.replace('__DATA__', data_json)}</script><script src='help_content.js' defer></script></body></html>")
     out = ROOT / "fates_calculator.html"
     out.write_text("".join(parts), encoding="utf-8")
     print(f"wrote {out.name} ({out.stat().st_size:,} bytes), {sum(not f['hidden'] for f in fates)} visible / {len(fates)} fates")

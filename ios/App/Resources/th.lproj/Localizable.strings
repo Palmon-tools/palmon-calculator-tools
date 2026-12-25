@@ -1407,7 +1407,7 @@
 "S3 defence lost" = "แพ้การป้องกัน S3";
 "help.title" = "ตรวจสอบโบนัสของตำแหน่งที่ใช้งานในเกม เลือกเปอร์เซ็นต์ความเร็ววิจัยหรือก่อสร้างและเงื่อนไขกิจกรรมให้ตรง ไม่ใช่เลือกเพียงชื่อตำแหน่ง";
 "help.desertOfficial" = "ตำแหน่งทะเลทราย Sage of Oasis ใน S3 เพิ่มความเร็ววิจัย 40% ขณะใช้งาน หากไม่มีตำแหน่งนี้ให้เลือก 0";
-"help.aid" = "กรอกโบนัสความเร็วจากการช่วยวิจัยหรือก่อสร้างที่ใช้งานอยู่ 0%, 10% หรือ 20% ไม่ใช่จำนวนวินาทีที่ลดจากการช่วยของกิลด์แต่ละครั้ง";
+"help.aid" = "เปิด Research Aid หรือ Construction Aid ใน Class Skills แล้วเลือกโบนัสความเร็วที่กำลังมีผล (0%, 10% หรือ 20%) ผลมีเวลา 60 นาที สถานะ Ready ไม่ได้หมายถึงกำลังมีผล เมื่อหมดเวลาให้กลับเป็น 0% ห้ามกรอกเวลาที่ลดจากการช่วยเหลือของกิลด์แต่ละครั้ง";
 "help.vip" = "ตรวจสอบระดับ VIP ปัจจุบันในเกมแล้วเลือกช่วงที่ตรงกัน โบนัส VIP สำหรับวิจัยและก่อสร้างต่างกัน";
 "help.guildResearch" = "ตรวจสอบตำแหน่ง R4 ของกิลด์ Polymath ให้ความเร็ววิจัย 2% ตำแหน่งอื่นหรือไม่มีตำแหน่งเลือก 0";
 "help.guildBuilding" = "ตรวจสอบตำแหน่ง R4 ของกิลด์ Artisan ให้ความเร็วก่อสร้าง 2% ตำแหน่งอื่นหรือไม่มีตำแหน่งเลือก 0";
@@ -1417,16 +1417,16 @@
 "help.guildTechBuilding" = "ตรวจสอบเทคโนโลยีกิลด์ Team Building I–IV รวมโบนัสความเร็วก่อสร้างที่ปลดล็อกจริง (ครบคือ 2%, 2%, 3%, 3%) สูงสุด 10%";
 "help.lifetimePass" = "เปิดเมื่อ Lifetime Pass ในเกมเปิดใช้งานอยู่เท่านั้น เพิ่มความเร็ววิจัยและก่อสร้าง 30% ในเครื่องคำนวณแต่ละส่วน";
 "help.monthlyPass" = "เปิดเมื่อ Monthly Pass ในเกมยังใช้งานอยู่เท่านั้น เครื่องคำนวณเพิ่มความเร็วก่อสร้าง 10%";
-"help.limudroidSpeed" = "เปิดสกิลที่สาม Whiz Kid ของ Limudroid แล้วอ่านเปอร์เซ็นต์ความเร็ววิจัย กรอกเปอร์เซ็นต์ ไม่ใช่ระดับสกิลหรือเวลา มีผลกับทั้งสองคิว";
+"help.limudroidSpeed" = "เปิดสกิลที่สาม Whiz Kid ของ Limudroid แล้วกรอกเปอร์เซ็นต์ความเร็ววิจัยปัจจุบัน (ด้านซ้าย) ไม่ใช่ค่าระดับถัดไป ระดับสกิล หรือเวลาที่ลดลง โบนัสใช้กับทั้งสองคิว";
 "help.queue" = "เลือกคิววิจัยที่วางแผนใช้ คิว 1 ใช้ Field Lab 1 คิว 2 ใช้ Field Lab 2 ไม่รวมโบนัสความเร็วของทั้งสองห้อง";
-"help.fieldLab" = "ตรวจสอบเปอร์เซ็นต์ความเร็ววิจัยของ Field Lab ที่เกี่ยวข้อง กรอกเปอร์เซ็นต์นั้น มีผลเฉพาะคิวของห้องดังกล่าว และอาจไม่แสดงในหน้าต่างก่อนเริ่ม";
+"help.fieldLab" = "เปิด Field Lab ที่เกี่ยวข้อง ดู Tech Research Speed Bonus ใน Building Details แล้วกรอกเฉพาะเปอร์เซ็นต์ของแล็บนั้น ค่านี้อาจไม่แสดงก่อนเริ่มวิจัย";
 "help.thriftyScience" = "ตรวจสอบ Thrifty Science ในต้นไม้สกิล Builder Class (โหนดระดับ 35) เลือกส่วนลด 0–5% สำหรับทอง ไม้ เหล็ก และไฟฟ้า";
 "help.scholarlyPassion" = "ตรวจสอบ Scholarly Passion ใน Builder Class (โหนดระดับ 10) เลือก 0 หรือ 36 นาทีต่อเลเวลสกิล สูงสุด 180 นาที หักทุกขั้นวิจัยหลังปรับความเร็ว";
-"help.palmonResearch" = "ในการมอบหมาย Palmon ของ Field Lab ที่เลือก รวม Job bonus กับ Global Palmon Bonuses แล้วแปลงเป็นนาที (1 ชม. 30 นาที 30 วินาที = 90.5 นาที) ไม่รวม Tech Bonus/Adept Academic หรือ Scholarly Passion";
+"help.palmonResearch" = "เปิด Details ในหน้าจัด Palmon ของ Field Lab ที่เลือก รวม Job Bonus และ Global Palmon Bonuses เป็นนาที (02:54 + 01:32 = 266 นาที) ไม่รวม Tech Bonus (Adept Academic) และ Scholarly Passion ซึ่งคำนวณแยกแล้ว";
 "help.costCutter" = "ตรวจสอบ Cost Cutter ใน Builder Class (โหนดระดับ 35) เลือกส่วนลด 0–5% เฉพาะทอง ไม้ และเหล็ก ส่วนลด Development คำนวณอัตโนมัติ";
 "help.masterBuilder" = "ตรวจสอบ Master Builder ใน Builder Class (โหนดระดับ 65, S2/S3) เลือก 0 หรือความเร็วก่อสร้าง 5% ต่อเลเวลสกิล สูงสุด 25%";
 "help.buildersPassion" = "ตรวจสอบ Builder's Passion ใน Builder Class (โหนดระดับ 10) เลือก 0 หรือ 36 นาทีต่อเลเวลสกิล สูงสุด 180 นาที หักแต่ละขั้นก่อสร้างหลังปรับความเร็ว";
-"help.palmonBuilding" = "HQ → การมอบหมาย Palmon สำหรับก่อสร้าง รวม Job bonus และ Global Palmon Bonuses แล้วแปลงเป็นนาที (1 ชม. 30 นาที 30 วินาที = 90.5 นาที) ไม่รวม Tech Bonus/Master Mason หรือ Builder's Passion";
+"help.palmonBuilding" = "เปิด Details ในหน้าจัด Palmon สำหรับก่อสร้างที่ Camp/HQ ใช้ Job Bonus และบวก Global Palmon Bonuses เฉพาะเมื่อมีรายการนี้ ไม่ใช้ยอดรวม Building Speed Bonus และไม่รวม Tech Bonus (Master Mason) หรือ Builder’s Passion แปลงเป็นนาที (1 ชม. 30 นาที 30 วินาที = 90.5 นาที)";
 "help.desertGeneral" = "เลือกเลเวลโหนด Advanced Engineering หรือ Building Expansion ในเทคโนโลยีทะเลทราย (1% ต่อเลเวล สูงสุด 5%) ภาพรวมรวมทั้งหกโหนด มีผลเฉพาะอาคารทะเลทราย";
 "help.sandcraft" = "ตรวจสอบ Sandcraft ในเทคโนโลยีทะเลทราย เลือกเลเวล 0–5 เพิ่มความเร็วก่อสร้าง 1% ต่อเลเวลเฉพาะ Minting Center";
 "help.prospect" = "ตรวจสอบ Prospect Tech ในเทคโนโลยีทะเลทราย เลือกเลเวล 0–5 เพิ่มความเร็วก่อสร้าง 1% ต่อเลเวลเฉพาะ Archaeological Camp";
@@ -1456,3 +1456,5 @@
 "System appearance" = "ตามระบบ";
 "Daylight" = "Daylight (สว่าง)";
 "Midnight" = "Midnight (มืด)";
+
+"Research speed" = "ความเร็ววิจัย";

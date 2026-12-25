@@ -1405,28 +1405,28 @@
 "Help is based on the web calculator. Exact game menu paths may vary." = "Help is based on the web calculator. Exact game menu paths may vary.";
 "Cross-server win" = "Cross-server win";
 "S3 defence lost" = "S3 defence lost";
-"help.title" = "Check the active title's bonus details in the game. Select the matching speed percentage for research or buildings and the event condition, not just the title name.";
+"help.title" = "Open Realm Titles and check your active title’s research and construction speed effects. Select the matching event condition. For example, Scientist grants 50% research speed and 25% construction speed. Select 0% without an active title.";
 "help.desertOfficial" = "The S3 Sage of Oasis title adds 40% research speed while active. Set 0 if you do not hold this desert title.";
-"help.aid" = "Enter the active research or construction aid speed bonus shown in the game: 0%, 10% or 20%. Do not enter seconds saved by individual guild helps.";
+"help.aid" = "Open Research Aid or Construction Aid in Class Skills. Select the currently active speed bonus (0%, 10% or 20%). The effect lasts 60 minutes; Ready alone is not active. Return to 0% when it expires. Do not enter time saved by individual guild helps.";
 "help.vip" = "Check your current VIP level in the game and select the corresponding tier. Research and building speed bonuses have different VIP tables.";
 "help.guildResearch" = "Check your R4 guild title. Polymath gives 2% research speed; other titles or no title use 0.";
 "help.guildBuilding" = "Check your R4 guild title. Artisan gives 2% building speed; other titles or no title use 0.";
 "help.sanctumResearch" = "Check your guild's Scholar Sacrarium (level 6 Sanctum) and your role: member 20%, Governor 21%, Guardian 22%. Use 0 without this buff; roles do not stack.";
-"help.sanctumBuilding" = "Check your guild's Craftsman Chancel (level 6 Sanctum) and your role: member 20%, Governor 21%, Guardian 22%. Use 0 without this buff; roles do not stack.";
-"help.guildTechResearch" = "In the guild technology tree, check Brainstorm I–IV. Add the research speed bonuses actually unlocked (2%, 2%, 3%, 3% when complete); maximum 10%.";
+"help.sanctumBuilding" = "Check your guild’s Craftsman Chancel (level 6 Sanctum) and your role: member 20%, Governor 21%, Guardian 22%. Use 0 without this buff; roles do not stack.";
+"help.guildTechResearch" = "Open Guild Techs and check Brainstorm I–IV. Add the research speed bonuses actually unlocked (2%, 2%, 3%, 3% when complete); maximum 10%. The image shows Team Building IV beside Brainstorm IV as an example.";
 "help.guildTechBuilding" = "In the guild technology tree, check Team Building I–IV. Add the building speed bonuses actually unlocked (2%, 2%, 3%, 3% when complete); maximum 10%.";
 "help.lifetimePass" = "Enable only if your Lifetime Pass is active in the game. It adds 30% to research and building speed in their respective calculators.";
 "help.monthlyPass" = "Enable only while your Monthly Pass is active in the game. The building calculator adds 10% building speed.";
-"help.limudroidSpeed" = "Open Limudroid's third skill, Whiz Kid, and read its Research Speed percentage. Enter the displayed percent, not its skill level or time bonus. It applies to both queues globally.";
+"help.limudroidSpeed" = "Open Limudroid’s third skill, Whiz Kid. Enter the current (left) research speed percentage, not the next level, skill level or time reduction. It applies globally to both queues, even without assignment to a Field Lab.";
 "help.queue" = "Select the queue you plan to use: Queue 1 uses Field Lab 1; Queue 2 uses Field Lab 2. The two Lab speed bonuses are never combined.";
-"help.fieldLab" = "Check the research speed percentage of the corresponding Field Lab in the game. Enter that percent; the calculator applies it only to its own selected queue. It may be absent from the pre-start upgrade window.";
+"help.fieldLab" = "Open the corresponding Field Lab. Under Building Details, read Tech Research Speed Bonus. Enter only this lab’s percentage; it may be absent from the pre-start upgrade window.";
 "help.thriftyScience" = "In the Builder Class skill tree, check Thrifty Science (level-35 node). Select its 0–5% cost discount. It reduces Gold, Lumber, Steel and Electricity.";
 "help.scholarlyPassion" = "Check Scholarly Passion in the Builder Class tree (level-10 node). Select 0 or 36 minutes per skill level (up to 180). The amount is deducted from every research level after speed adjustment.";
-"help.palmonResearch" = "In the Palmon assignment for the selected Field Lab, add Job bonus and Global Palmon Bonuses. Convert to minutes (1h 30m 30s = 90.5 min). Do not include Tech Bonus/Adept Academic or Scholarly Passion.";
+"help.palmonResearch" = "Open Details in the Palmon assignment for the selected Field Lab. Add Job Bonus and Global Palmon Bonuses in minutes: 02:54 + 01:32 = 266 min. Do not include Tech Bonus (Adept Academic) or Scholarly Passion; both are already calculated separately.";
 "help.costCutter" = "Check Cost Cutter in the Builder Class tree (level-35 node). Select the unlocked discount, 0–5% on Gold, Lumber and Steel only; the Development discount is automatic.";
 "help.masterBuilder" = "Check Master Builder in the Builder Class tree (level-65 node, S2/S3). Select 0 or 5% per skill level, up to 25% building speed.";
 "help.buildersPassion" = "Check Builder's Passion in the Builder Class tree (level-10 node). Select 0 or 36 minutes per skill level, up to 180 minutes removed from each building upgrade after speed adjustment.";
-"help.palmonBuilding" = "HQ → Palmon assignment for building: add Job bonus and Global Palmon Bonuses. Convert to minutes (1h 30m 30s = 90.5 min). Do not include Tech Bonus/Master Mason or Builder's Passion.";
+"help.palmonBuilding" = "Open Details in the construction Palmon assignment at your Camp/HQ. Use Job Bonus and add Global Palmon Bonuses only if that row exists. Do not use the total Building Speed Bonus or include Tech Bonus (Master Mason) or Builder’s Passion. Convert to minutes: 1h 30m 30s = 90.5 min.";
 "help.desertGeneral" = "In the Desert Technology tree, select the unlocked level of the relevant Advanced Engineering or Building Expansion node (1% speed per level, up to 5%). The overview sums all six nodes; the bonus applies only to desert buildings.";
 "help.sandcraft" = "Check Sandcraft in Desert Technology. Select its unlocked level (0–5), giving 1% construction speed per level only for Minting Center.";
 "help.prospect" = "Check Prospect Tech in Desert Technology. Select its unlocked level (0–5), giving 1% construction speed per level only for Archaeological Camp.";
@@ -1444,10 +1444,10 @@
 "help.masterMason" = "Automatic from Development → Master Mason in the research calculator: 2 minutes per level, removed from each building upgrade. Do not add it to Palmon time.";
 "help.totalSpeed" = "The app adds applicable speed bonuses and divides base time by 1 plus the total bonus. The building overview shows normal speed; building detail includes applicable desert bonuses.";
 "help.flatTime" = "This is the sum of the applicable fixed time reductions, deducted from each individual upgrade after the speed bonus. Remaining time cannot become negative. No extra entry is needed.";
-"help.currentResearch" = "Enter the completed level shown on the technology in the game. Do not count a level still in progress. The calculator plans all remaining levels to its maximum.";
-"help.currentBuilding" = "Enter the completed level of this individual building, including any Peak sublevel (for example 30.1). Do not count an upgrade still in progress.";
+"help.currentResearch" = "Open the technology in the game and enter its completed level (0 if not researched). An upgrade in progress from level 4 to 5 still counts as 4. All remaining levels to the maximum are planned.";
+"help.currentBuilding" = "Open the individual building and enter its completed level, including any Peak sublevel (for example 31.1). Check each slot separately. An upgrade in progress only counts when complete.";
 "help.targetBuilding" = "Choose the desired future level for this building slot. Only upgrades from the current level through the selected target are counted. A target at or below your current level has zero remaining costs.";
-"help.currentFate" = "Enter the current achievement stage shown in the game. Use Not activated (0) until activation; stage I is free when all requirements are met. Stages II–VI use their actual upgrade costs.";
+"help.currentFate" = "Open the achievement and check its current stage under Upgrade Tiers. Choose Not activated (0) until activation. Stage I is free when all requirements are met; stages II–VI use their actual upgrade costs.";
 "Game screenshot" = "Game screenshot";
 "Screenshot language may differ from the app." = "Screenshot language may differ from the app.";
 
@@ -1456,3 +1456,5 @@
 "System appearance" = "System appearance";
 "Daylight" = "Daylight";
 "Midnight" = "Midnight";
+
+"Research speed" = "Research speed";

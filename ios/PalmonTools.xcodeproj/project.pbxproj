@@ -31,7 +31,7 @@
    name = Debug;
    buildSettings = {
     CODE_SIGN_STYLE = Automatic;
-    CURRENT_PROJECT_VERSION = 17;
+    CURRENT_PROJECT_VERSION = 18;
     GENERATE_INFOPLIST_FILE = YES;
     INFOPLIST_KEY_CFBundleDisplayName = "Palmon Tools";
     INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -41,7 +41,7 @@
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
     IPHONEOS_DEPLOYMENT_TARGET = 17.0;
     LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-    MARKETING_VERSION = 0.7.2;
+    MARKETING_VERSION = 0.7.3;
     ONLY_ACTIVE_ARCH = YES;
     SWIFT_ENABLE_EXPLICIT_MODULES = NO;
     PRODUCT_BUNDLE_IDENTIFIER = com.example.palmontools;
@@ -57,7 +57,7 @@
    name = Release;
    buildSettings = {
     CODE_SIGN_STYLE = Automatic;
-    CURRENT_PROJECT_VERSION = 17;
+    CURRENT_PROJECT_VERSION = 18;
     GENERATE_INFOPLIST_FILE = YES;
     INFOPLIST_KEY_CFBundleDisplayName = "Palmon Tools";
     INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -67,7 +67,7 @@
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
     IPHONEOS_DEPLOYMENT_TARGET = 17.0;
     LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-    MARKETING_VERSION = 0.7.2;
+    MARKETING_VERSION = 0.7.3;
     PRODUCT_BUNDLE_IDENTIFIER = com.example.palmontools;
     PRODUCT_NAME = "$(TARGET_NAME)";
     SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -1407,7 +1407,7 @@
 "S3 defence lost" = "S3防守失敗";
 "help.title" = "查看遊戲中目前生效的稱號加成。根據研究或建造速度百分比及活動條件選擇，不要只看稱號名稱。";
 "help.desertOfficial" = "S3 的 Sage of Oasis 沙漠稱號生效時增加40%研究速度。沒有此稱號則選0。";
-"help.aid" = "填寫遊戲中生效的研究或建造援助速度加成：0%、10%或20%。不要輸入單次公會幫助節省的秒數。";
+"help.aid" = "在 Class Skills 中開啟 Research Aid 或 Construction Aid，選擇目前生效的速度加成（0%、10% 或 20%）。效果持續 60 分鐘；Ready 不代表已生效。結束後改回 0%。請勿輸入單次公會幫助的減免時間。";
 "help.vip" = "查看目前VIP等級並選擇對應檔位。研究與建造速度的VIP加成表不同。";
 "help.guildResearch" = "查看你的R4公會職務。Polymath提供2%研究速度，其他職務或無職務選0。";
 "help.guildBuilding" = "查看你的R4公會職務。Artisan提供2%建造速度，其他職務或無職務選0。";
@@ -1417,16 +1417,16 @@
 "help.guildTechBuilding" = "查看公會科技 Team Building I–IV，合計已解鎖的建造速度加成（全滿2%、2%、3%、3%），最高10%。";
 "help.lifetimePass" = "僅在遊戲中的Lifetime Pass生效時開啟。分別增加研究及建造速度30%。";
 "help.monthlyPass" = "僅在遊戲中的月卡生效時開啟，建造速度增加10%。";
-"help.limudroidSpeed" = "開啟Limudroid第三技能Whiz Kid，讀取研究速度百分比。輸入百分比而非技能等級或時間，兩個佇列均生效。";
+"help.limudroidSpeed" = "開啟 Limudroid 的第三個技能 Whiz Kid，輸入目前（左側）的研究速度百分比，而不是下一級數值、技能等級或減免時間。兩個研究佇列均適用。";
 "help.queue" = "選擇計畫使用的研究佇列：佇列1對應Field Lab 1，佇列2對應Field Lab 2。兩個實驗室速度加成不相加。";
-"help.fieldLab" = "查看對應Field Lab的研究速度百分比並填寫。僅對應的選定佇列生效，開始前的升級視窗可能未顯示。";
+"help.fieldLab" = "開啟對應的 Field Lab，在 Building Details 中查看 Tech Research Speed Bonus。只輸入該實驗室的百分比；研究開始前的視窗可能不顯示此值。";
 "help.thriftyScience" = "查看Builder Class技能樹的Thrifty Science（35級節點），選擇0–5%成本折扣，適用於金幣、木材、鋼材及電力。";
 "help.scholarlyPassion" = "查看Builder Class的Scholarly Passion（10級節點）。每技能等級36分鐘，最高180分鐘。速度調整後每個研究等級扣除。";
-"help.palmonResearch" = "在選定Field Lab的Palmon派駐頁面，合計Job bonus及Global Palmon Bonuses並換算為分鐘（1小時30分30秒=90.5分鐘）。不要加入Tech Bonus/Adept Academic或Scholarly Passion。";
+"help.palmonResearch" = "在所選 Field Lab 的 Palmon 分配畫面開啟 Details，將 Job Bonus 和 Global Palmon Bonuses 相加並換算為分鐘（02:54 + 01:32 = 266 分鐘）。Tech Bonus（Adept Academic）與 Scholarly Passion 已另外計算，請勿重複加入。";
 "help.costCutter" = "查看Builder Class的Cost Cutter（35級節點），選擇0–5%折扣，僅適用於金幣、木材及鋼材。Development折扣自動計算。";
 "help.masterBuilder" = "查看Builder Class的Master Builder（65級節點，S2/S3），每技能等級5%建造速度，最高25%。";
 "help.buildersPassion" = "查看Builder Class的Builder's Passion（10級節點）。每技能等級36分鐘，最高180分鐘，在速度調整後逐建造等級扣除。";
-"help.palmonBuilding" = "HQ → 建造Palmon派駐：合計Job bonus及Global Palmon Bonuses，換算為分鐘（1小時30分30秒=90.5分鐘）。不要加入Tech Bonus/Master Mason或Builder's Passion。";
+"help.palmonBuilding" = "在 Camp/HQ 的建造 Palmon 分配畫面開啟 Details，使用 Job Bonus，只在有 Global Palmon Bonuses 這一列時才相加。請勿使用 Building Speed Bonus 總值，也不要加入 Tech Bonus（Master Mason）或 Builder’s Passion。換算為分鐘（1 小時 30 分 30 秒 = 90.5 分鐘）。";
 "help.desertGeneral" = "在沙漠科技樹中選擇對應Advanced Engineering或Building Expansion節點等級（每級1%，最高5%）。總覽合計6個節點，僅對沙漠建築生效。";
 "help.sandcraft" = "查看沙漠科技Sandcraft並選擇0–5級。每級1%建造速度，僅適用於Minting Center。";
 "help.prospect" = "查看沙漠科技Prospect Tech並選擇0–5級。每級1%建造速度，僅適用於Archaeological Camp。";
@@ -1456,3 +1456,5 @@
 "System appearance" = "跟隨系統";
 "Daylight" = "Daylight（淺色）";
 "Midnight" = "Midnight（深色）";
+
+"Research speed" = "研究速度";

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Check all help topics, seven translations and optional screenshot names."""
 import re
+import json
+import subprocess
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
@@ -27,10 +30,19 @@ for lang in langs:
     print(f"{lang}: {len(actual)} nonempty help topics, {len(keys)} total keys")
 app = "\n".join(p.read_text() for p in (ios / "App").glob("*.swift"))
 assert all(re.search(r"\." + topic + r"\b", app) for topic in topics), "Unused help topic"
-allowed = {f"{topic}-{i}.png" for topic in topics for i in range(1, 4)}
-allowed |= {f"{topic}-{lang}-{i}.png" for topic in topics for lang in langs for i in range(1, 4)}
 folder = root / "help_screenshots"
-images = list(folder.glob("*.png"))
-assert all(p.name in allowed for p in images), "Unexpected screenshot filename"
-assert all(p.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" for p in images), "Invalid PNG signature"
-print(f"Verified {len(topics)} topics, {len(langs)} languages, {len(images)} optional screenshots.")
+mapping = json.loads((folder / "topics.json").read_text())
+assert set(mapping) <= topics
+assert set(topics)-set(mapping) == {"sanctumResearch", "sanctumBuilding", "squad4", "developmentResearchCost", "developmentResearchSpeed", "guildDuel", "adeptAcademic", "developmentBuildingCost", "developmentBuildingSpeed", "masterMason", "totalSpeed", "flatTime"}
+expected_images = {f"S{i}.jpg" for i in range(1,18) if i not in (9,15)} | {"S4-2.jpg","S5-2.jpg"}
+assert {name for names in mapping.values() for name in names} == expected_images
+assert {p.name for p in folder.glob("*.jpg")} == expected_images
+for name in expected_images:
+    data = (folder / name).read_bytes()
+    assert data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"), f"Invalid JPEG: {name}"
+    assert len(data) < 200_000, f"Unexpectedly large screenshot: {name}"
+assert all(1 <= len(names) <= 3 and len(set(names)) == len(names) for names in mapping.values())
+subprocess.run([sys.executable, str(ios / "Scripts/generate_web_help.py"), "--check"], check=True)
+for page in ("techtrees_calculator.html", "buildings_calculator.html", "fates_calculator.html"):
+    assert (root / page).read_text().count("<script src='help_content.js' defer></script>") == 1
+print(f"Verified {len(topics)} topics, {len(langs)} languages, {len(expected_images)} shared screenshots, {len(topics)-len(mapping)} text-only topics.")

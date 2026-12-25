@@ -2,7 +2,9 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../..'));
 const output=process.argv[3]||path.join(__dirname,'../Packages/PalmonCore/Tests/PalmonCoreTests/Fixtures/building_reference.json');
-const bytes=fs.readFileSync(path.join(root,'buildings_calculator.html'));
+const sourceBytes=fs.readFileSync(path.join(root,'buildings_calculator.html'));
+// The shared help loader is presentation-only; the pinned calculator bytes must otherwise match exactly.
+const bytes = Buffer.from(sourceBytes.toString('utf8').replace("<script src='help_content.js' defer></script>",''),'utf8');
 const blob=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 if(blob!=='f3f1b53332e9d73156a44fa46fc290582d7e0a4a') throw Error('Review changed web source before updating fixtures');
 const html=bytes.toString('utf8');

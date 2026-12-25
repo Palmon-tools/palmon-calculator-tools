@@ -1407,7 +1407,7 @@
 "S3 defence lost" = "S3 방어 패배";
 "help.title" = "게임에서 활성 칭호의 보너스를 확인하세요. 칭호 이름뿐 아니라 연구 또는 건설 속도 비율과 이벤트 조건에 맞는 항목을 선택하세요.";
 "help.desertOfficial" = "S3 Sage of Oasis 칭호가 활성화되면 연구 속도가 40% 증가합니다. 해당 사막 칭호가 없으면 0을 선택하세요.";
-"help.aid" = "활성 연구 지원 또는 건설 지원 속도 보너스를 0%, 10%, 20% 중 선택하세요. 개별 길드 도움으로 줄어든 초는 입력하지 마세요.";
+"help.aid" = "Class Skills에서 Research Aid 또는 Construction Aid를 열고 현재 적용 중인 속도 보너스(0%, 10%, 20%)를 선택하세요. 효과는 60분이며 Ready는 활성 상태가 아닙니다. 종료되면 0%로 설정하세요. 길드 도움의 단축 시간은 입력하지 않습니다.";
 "help.vip" = "게임의 현재 VIP 레벨에 해당하는 구간을 선택하세요. 연구와 건설의 VIP 속도 보너스는 서로 다릅니다.";
 "help.guildResearch" = "R4 길드 직책을 확인하세요. Polymath는 연구 속도 2%, 다른 직책 또는 직책이 없으면 0입니다.";
 "help.guildBuilding" = "R4 길드 직책을 확인하세요. Artisan은 건설 속도 2%, 다른 직책 또는 직책이 없으면 0입니다.";
@@ -1417,16 +1417,16 @@
 "help.guildTechBuilding" = "길드 기술 Team Building I–IV에서 실제 해금된 건설 속도 보너스를 합산하세요(완료 시 2%, 2%, 3%, 3%). 최대 10%입니다.";
 "help.lifetimePass" = "게임에서 Lifetime Pass가 활성 상태일 때만 켜세요. 연구와 건설 속도에 각각 30%가 추가됩니다.";
 "help.monthlyPass" = "게임의 Monthly Pass가 활성 상태일 때만 켜세요. 건설 속도에 10%가 추가됩니다.";
-"help.limudroidSpeed" = "Limudroid의 세 번째 스킬 Whiz Kid에서 연구 속도 비율을 확인하세요. 스킬 레벨이나 시간이 아닌 %를 입력하세요. 두 대기열 모두에 적용됩니다.";
+"help.limudroidSpeed" = "Limudroid의 세 번째 스킬 Whiz Kid에서 현재 연구 속도(왼쪽 %)를 입력하세요. 다음 레벨 값, 스킬 레벨, 시간 단축량이 아닙니다. 두 연구 대기열 모두에 적용됩니다.";
 "help.queue" = "사용할 연구 대기열을 선택하세요. 1은 Field Lab 1, 2는 Field Lab 2를 사용합니다. 두 속도 보너스는 합산하지 않습니다.";
-"help.fieldLab" = "해당 Field Lab의 연구 속도 %를 확인해 입력하세요. 선택된 해당 대기열에서만 적용됩니다. 시작 전 강화 창에는 표시되지 않을 수 있습니다.";
+"help.fieldLab" = "해당 Field Lab의 Building Details에서 Tech Research Speed Bonus를 확인하세요. 해당 연구소의 %만 입력합니다. 시작 전 화면에는 표시되지 않을 수 있습니다.";
 "help.thriftyScience" = "Builder Class 스킬 트리의 Thrifty Science(35레벨 노드)에서 0–5% 할인율을 선택하세요. 금, 목재, 강철, 전력에 적용됩니다.";
 "help.scholarlyPassion" = "Builder Class의 Scholarly Passion(10레벨 노드)을 확인하세요. 스킬 레벨당 36분, 최대 180분이며 속도 적용 후 연구 단계마다 차감됩니다.";
-"help.palmonResearch" = "선택한 Field Lab의 Palmon 배치에서 Job bonus와 Global Palmon Bonuses를 합산하고 분으로 변환하세요(1시간 30분 30초=90.5분). Tech Bonus/Adept Academic 및 Scholarly Passion은 더하지 마세요.";
+"help.palmonResearch" = "선택한 Field Lab의 Palmon 배치 Details에서 Job Bonus와 Global Palmon Bonuses를 합산하여 분으로 입력하세요(02:54 + 01:32 = 266분). Tech Bonus(Adept Academic)와 Scholarly Passion은 별도 계산되므로 제외합니다.";
 "help.costCutter" = "Builder Class의 Cost Cutter(35레벨 노드)에서 0–5% 할인율을 선택하세요. 금, 목재, 강철만 해당하며 Development 할인은 자동입니다.";
 "help.masterBuilder" = "Builder Class의 Master Builder(65레벨 노드, S2/S3)를 확인하세요. 스킬 레벨당 5%, 최대 건설 속도 25%입니다.";
 "help.buildersPassion" = "Builder Class의 Builder's Passion(10레벨 노드)을 확인하세요. 스킬 레벨당 36분, 최대 180분을 속도 적용 후 건설 단계마다 차감합니다.";
-"help.palmonBuilding" = "HQ → 건설 Palmon 배치: Job bonus와 Global Palmon Bonuses를 합산하고 분으로 변환하세요(1시간 30분 30초=90.5분). Tech Bonus/Master Mason 및 Builder's Passion은 더하지 마세요.";
+"help.palmonBuilding" = "Camp/HQ의 건설 Palmon 배치 Details에서 Job Bonus를 확인하고 Global Palmon Bonuses 항목이 있을 때만 더하세요. Building Speed Bonus 합계, Tech Bonus(Master Mason), Builder’s Passion은 제외합니다. 분으로 환산하세요(1시간 30분 30초=90.5분).";
 "help.desertGeneral" = "사막 기술의 Advanced Engineering 또는 Building Expansion 노드 레벨을 선택하세요(레벨당 1%, 최대 5%). 개요는 6개 노드의 합계이며 사막 건물에만 적용됩니다.";
 "help.sandcraft" = "사막 기술 Sandcraft의 레벨(0–5)을 선택하세요. 레벨당 1% 건설 속도가 Minting Center에만 적용됩니다.";
 "help.prospect" = "사막 기술 Prospect Tech의 레벨(0–5)을 선택하세요. 레벨당 1% 건설 속도가 Archaeological Camp에만 적용됩니다.";
@@ -1456,3 +1456,5 @@
 "System appearance" = "시스템 설정";
 "Daylight" = "Daylight (라이트)";
 "Midnight" = "Midnight (다크)";
+
+"Research speed" = "연구 속도";

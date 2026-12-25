@@ -253,15 +253,12 @@ private struct InputHelpSheet: View {
     let topic: InputHelpTopic
 
     private var screenshots: [UIImage] {
-        let choice = AppText.language
-        let code = choice == .system ? (Bundle.main.preferredLocalizations.first ?? "en") : choice.rawValue
-        return (1...3).compactMap { index in
-            let variants = ["\(topic.rawValue)-\(code)-\(index)", "\(topic.rawValue)-\(index)"]
-            for name in variants {
-                if let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "help_screenshots"),
-                   let image = UIImage(contentsOfFile: url.path) { return image }
-            }
-            return nil
+        guard let mapURL = Bundle.main.url(forResource: "topics", withExtension: "json", subdirectory: "help_screenshots"),
+              let data = try? Data(contentsOf: mapURL),
+              let map = try? JSONDecoder().decode([String: [String]].self, from: data) else { return [] }
+        return (map[topic.rawValue] ?? []).compactMap { filename in
+            guard let url = Bundle.main.url(forResource: filename, withExtension: nil, subdirectory: "help_screenshots") else { return nil }
+            return UIImage(contentsOfFile: url.path)
         }
     }
 
