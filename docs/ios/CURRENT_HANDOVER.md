@@ -1,10 +1,10 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M3 accepted; M4 next · **App:** 0.4.1 (build 6)
+**Date:** 2026-12-25 · **Milestone:** M4 achievement implementation prepared; native acceptance pending · **App:** 0.5.0 (build 7)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
-**Branch:** `feature/ios-m3-buildings` (based on accepted M2 branch; main untouched)
+**Branch:** `feature/ios-m4-achievements` (based on accepted M3 branch; main untouched)
 **Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate M0 branch. M1 uses a milestone branch based on that accepted commit. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
 
 ## Product decisions
@@ -60,7 +60,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Complete |
 | M2 | Technology parity including modifiers/import/export, UI | Complete (17/17 native tests and manual acceptance) |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Complete (Build 6 accepted by Marcel) |
-| M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
+| M4 | Fates stages, bonuses, filtering, required Palmon, UI | Implementation prepared; native tests and acceptance pending |
 | M5 | Profiles, persistence, updates, migration, backup/restore | Open |
 | M5.1 | Home progress dashboard for research and building targets; remaining stages, resources and work time; move catalog diagnostics to Settings | Planned (Marcel approved) |
 | M5.2 | Contextual input help for titles, VIP, guild, skills, modifiers etc.; verified in-game location, value, units, effect, update guidance and optional authorized screenshots; all seven locales | Planned (Marcel approved) |
@@ -188,3 +188,25 @@ Marcel supplied app screenshot: Armigo Hut 31.1 → 35, displayed net 359d 5h 20
 ### M3 final acceptance
 
 - 2026-12-25: Marcel confirmed Build 6 looks good and explicitly accepted M3, including the Armigo Hut duration comparison. Requested M4. Native Swift/Xcode test-count evidence for Build 6 was not separately supplied; acceptance recorded as user-confirmed, not an independently witnessed 26/26 run.
+
+## M4 implementation and acceptance (Build 7)
+
+- Native achievement calculator: 39 source Fates / 36 visible by default; optional show unreleased toggle includes 3 hidden entries in both list and aggregate. Sort by rank/group like web. Search name, required Palmon or first-stage stat; hide VI. Search/hide completed affect list only; show hidden affects totals, same as web. Total activated, VI, achievement power, remaining upgrade items and current stat bonuses.
+- Stage 0 inactive, free activation I after game requirements, paid I→II through V→VI using cost on the current stage row. VI has no remaining costs. Stats are absolute for selected row (not cumulative), percent values stored as integer hundredths; flat and percentage stats with the same name are separate aggregate keys. Exact integer calculations; M/B compact display for large values; tap numeric resource amount for full value.
+- Detailed native card shows required Palmon/evolution, prerequisite Fate and stage with status, Camp level, server day OR season/day rules, all six stage stats and power/cost to next stage. Prerequisites inform planning but never block manually entered progress (web parity); no automatic claim that Palmon are owned or server time reached. Hidden content explicitly labeled. Original catalog names/skill terms retained in source language; no copied game artwork.
+- Independent atomic version-1 local achievement store, same model from Home/Tools, corrupt state blocks edits. Reset/max all includes hidden entries after confirmation (web parity). Added manual JSON import/export of the same group-ID-to-stage structure as website localStorage; website does not currently have a dedicated export button, no automatic browser access. Existing research, buildings and time fixes unchanged; M5 profiles/dashboard/help remain planned.
+- UI strings in seven locales (167 matching keys), game terms sourced as-is; language and accessibility tests remain M6.
+
+### M4 verification actually performed
+
+- Fixture generator pins exact fates calculator HTML blob 38e73359da2f05777efe09d864f6e8d4f3d2ee3c at verified web commit. Actual JS renderTotals, remainingCost, stageOf and visibleFates exercised for nine scenarios: empty visible/all, all activated, all maxed incl hidden with list filter, mixed visible/all, stat/hero search, clamped values. Every scenario has all 39 per-fate results, aggregate and filtered group IDs. Deterministic regeneration; independent Python reconstruction verified 351 per-fate results, nine aggregate/filter sets without discrepancies. Native Swift results not executed here.
+- 13/13 prior JS smoke assertions, three regenerated web HTML files byte-identical, canonical catalog check and Xcode static 43 object IDs + scheme references passed. Seven new XCTest cases authored; expected combined 33 native cases. Swift/Xcode unavailable here, so native build and test execution pending.
+- No main or website files changed.
+
+### Manual acceptance
+
+1. Switch to feature/ios-m4-achievements; run swift test --package-path ios/Packages/PalmonCore (33 expected), Xcode build version 0.5.0 build 7.
+2. Open Achievements from Home and Tools, confirm 36 visible initially. Toggle unreleased →39 and confirm aggregate changes, search and hide stage VI do not alter sums.
+3. Set a known Fate from 0 to I (cost unchanged; current bonus now active); compare stage III, VI and per-stage costs/bonuses with web. Percent and flat stats stay distinct. Stage VI remaining costs empty.
+4. Check Palmon/evolution, Camp/server/season gates and prerequisite status; set required Fate to VI and confirm status changes.
+5. Export stages, edit, import after confirmation; cancel reset/max on real data or test with scratch state; restart offline and confirm saved values. Research/buildings remain intact. Report native build and suite results before accepting M4.

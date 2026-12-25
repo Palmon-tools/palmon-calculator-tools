@@ -5,7 +5,7 @@ Native, noncommercial iPhone/iPad companion. M2 preview (v0.3.0, build 4). The t
 ## Open in Xcode
 
 1. Clone the existing repository (or use your clean local checkout).
-2. Fetch and check out branch `feature/ios-m3-buildings`; never copy these files into main directly.
+2. Fetch and check out branch `feature/ios-m4-achievements`; never copy these files into main directly.
 3. Verify that the branch includes `ios/` and `docs/ios/` at the repository root.
 4. Open `ios/PalmonTools.xcodeproj`. Select the shared **PalmonTools** scheme and an installed iOS 17+ simulator. Build/run.
 5. For a real device, select your Apple development team in Signing & Capabilities and use a unique development bundle ID. The checked-in ID `com.example.palmontools` is a placeholder, not a production decision.
@@ -45,3 +45,7 @@ To regenerate the fixture from the pinned web calculator, run `node ios/Scripts/
 Run `node ios/Scripts/generate_building_fixtures.cjs` to regenerate the nine pinned Web reference scenarios (73 slots each), including exact screenshot modifiers, Armigo Hut 31.1→35, and compact duration strings. Expected package total: 26 XCTest cases. M3 native build/acceptance pending. Building progress uses a separate atomic local file. Import/export includes levels and _targets, not modifiers. Resource output uses M and B only; tap for the full number.
 
 Build 6: compact time format now matches web; tap time totals to see the full elapsed duration.
+
+## Achievement reference tests (M4)
+
+Run `node ios/Scripts/generate_fate_fixtures.cjs` to recreate nine pinned Web scenarios, including 39 per-Fate results each, totals and filters. Expected native package suite: 33 XCTest cases. Stage progress is atomically saved and can be manually imported/exported as a group-ID-to-stage JSON object (same shape as web localStorage). Build 7 native acceptance pending.

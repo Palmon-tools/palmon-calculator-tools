@@ -20,18 +20,19 @@ struct RootView: View {
     @State private var catalog: PalmonCatalog?
     @State private var technologyModel: TechnologyViewModel?
     @State private var buildingModel: BuildingViewModel?
+    @State private var fateModel: FateViewModel?
     @State private var loadError: String?
 
     var body: some View {
         TabView(selection: $selection) {
             NavigationStack {
-                HomeView(summary: catalog?.summary, loadError: loadError, technologyModel: technologyModel, buildingModel: buildingModel)
+                HomeView(summary: catalog?.summary, loadError: loadError, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel)
             }
             .tabItem { Label("Home", systemImage: "house") }
             .tag(AppTab.home)
 
             NavigationStack {
-                ToolListView(technologyModel: technologyModel, buildingModel: buildingModel)
+                ToolListView(technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel)
             }
             .tabItem { Label("Tools", systemImage: "square.grid.2x2") }
             .tag(AppTab.tools)
@@ -62,6 +63,7 @@ struct RootView: View {
                 let tech = TechnologyViewModel(catalog: loaded.technology)
                 technologyModel = tech
                 buildingModel = BuildingViewModel(instances: loaded.buildingInstances, technologyLevels: tech.progress.levels)
+                fateModel = FateViewModel(catalog: loaded.fates)
             } catch {
                 loadError = error.localizedDescription
             }
@@ -108,6 +110,7 @@ private struct HomeView: View {
     let loadError: String?
     let technologyModel: TechnologyViewModel?
     let buildingModel: BuildingViewModel?
+    let fateModel: FateViewModel?
 
     var body: some View {
         ScrollView {
@@ -115,7 +118,7 @@ private struct HomeView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your upgrade planning companion")
                         .font(.title2.bold())
-                    Text("Research and buildings are available. Achievements are in development.")
+                    Text("Research, buildings and achievements are available.")
                         .foregroundStyle(.secondary)
                 }
                 CatalogStatusView(summary: summary, loadError: loadError)
@@ -139,7 +142,7 @@ private struct HomeView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Palmon Tools")
-        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel) }
+        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel) }
     }
 }
 
@@ -205,6 +208,7 @@ private struct ToolRow: View {
 private struct ToolListView: View {
     let technologyModel: TechnologyViewModel?
     let buildingModel: BuildingViewModel?
+    let fateModel: FateViewModel?
     var body: some View {
         List(CalculatorTool.allCases) { tool in
             NavigationLink(value: tool) {
@@ -219,7 +223,7 @@ private struct ToolListView: View {
             }
         }
         .navigationTitle("Tools")
-        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel) }
+        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel) }
     }
 }
 
@@ -227,11 +231,14 @@ private struct ToolDestination: View {
     let tool: CalculatorTool
     let technologyModel: TechnologyViewModel?
     let buildingModel: BuildingViewModel?
+    let fateModel: FateViewModel?
     var body: some View {
         if tool == .technology, let technologyModel {
             TechnologyCalculatorView(model: technologyModel)
         } else if tool == .buildings, let buildingModel, let technologyModel {
             BuildingCalculatorView(model: buildingModel, tech: technologyModel)
+        } else if tool == .achievements, let fateModel {
+            FateCalculatorView(model: fateModel)
         } else {
             ToolDetailView(tool: tool)
         }
