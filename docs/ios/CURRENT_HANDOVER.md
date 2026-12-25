@@ -1,11 +1,11 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-24 · **Milestone:** M0, implementation draft; acceptance pending · **App:** 0.1.0 (build 1)
+**Date:** 2026-12-25 · **Milestone:** M0, implementation draft; acceptance pending · **App:** 0.1.0 (build 2)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
 **Intended branch:** `feature/ios-m0-foundation`
-**Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. This foundation commit is prepared for the separate branch; main remains unchanged. Native build and acceptance are still pending.
+**Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. This foundation commit is prepared for the separate branch; main remains unchanged. Native build and acceptance are still pending; first user build failed on iOS 26.2 simulator (see changelog).
 
 ## Product decisions
 
@@ -39,7 +39,7 @@ Use stable IDs from source: tech name_key, building name_key (build_type fallbac
 Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 - All six generator/source files checked against Git tree blob hashes. Three regenerated HTML outputs matched exact checked-in Git blobs.
 - `python3 ios/Scripts/verify_web_baseline.py --source <verified baseline>`: 3 byte-identical regenerated pages, all 13 JS smoke assertions passed. This is a calculation smoke test, not a real browser UI test.
-- Swift tests authored (3), NOT run. Xcode build, simulator and device tests NOT run.
+- Swift tests authored (3), result not yet provided. First user Xcode build failed during Swift module planning for x86_64 on iPhone 17 Pro simulator, SDK iOS 26.2: Unable to find module dependency PalmonCore. Build 2 has not been compiled or run yet. Device and simulator smoke tests remain pending.
 - Manual Xcode project authored; structural checks passed (25 project object IDs resolved, shared scheme XML parsed, 23 matching localization keys), not opened by Xcode. No release icon, provisioning, native catalog loading or calculation engine yet.
 
 ## M0 acceptance plan (required before completion)
@@ -76,3 +76,5 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 ## Changelog
 
 - 2026-12-24: approved app name, scope and architecture; verified current source (commit and tree separated; initial planning called commit a tree); established web baseline and 13 smoke assertions; created local native foundation. Remote branch creation initially denied 403; after reconnecting via web, branch creation succeeded and foundation prepared for integration. Native compile not verified. No modification to website.
+
+- 2026-12-25: Build 2 — expose local PalmonCore folder in Xcode project navigator, retain package product backlink, restrict Debug to the selected architecture (ONLY_ACTIVE_ARCH), and temporarily disable explicit Swift modules for the app Debug target to work around dependency scanning. Release configuration remains unchanged except build number. Static reference checks passed; actual Xcode verification required. Revisit temporary Debug workaround after successful build. No Web files changed.

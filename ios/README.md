@@ -1,6 +1,6 @@
 # Palmon Tools — iOS
 
-Native, noncommercial iPhone/iPad companion. M0 preview (v0.1.0, build 1). The three calculators, data loading and player profiles are not implemented yet.
+Native, noncommercial iPhone/iPad companion. M0 preview (v0.1.0, build 2). The three calculators, data loading and player profiles are not implemented yet.
 
 ## Open in Xcode
 
@@ -26,3 +26,7 @@ xcodebuild -project ios/PalmonTools.xcodeproj -scheme PalmonTools \
 The Python check needs Python 3 and Node.js. It regenerates the website in a temporary directory, compares bytes with the current checkout, and runs isolated JS smoke assertions. It never writes the repository's existing web files. Swift package tests are run separately from the app scheme: that scheme does not have an app test target yet.
 
 See [CURRENT_HANDOVER](../docs/ios/CURRENT_HANDOVER.md) for milestones and acceptance.
+
+## Build 2 troubleshooting (Xcode 26.2 simulator)
+
+Close the project, fetch the branch with `git pull --ff-only`, reopen Xcode, resolve package versions from File > Packages, then clean the build folder and run on the chosen simulator. Debug builds use the active architecture and temporarily opt out of explicit Swift modules in the app target; package tests remain separate. If the build still fails, report the full build log and output of `swift test --package-path ios/Packages/PalmonCore`. This correction is not yet verified by a native build.
