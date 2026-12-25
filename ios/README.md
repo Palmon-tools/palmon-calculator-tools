@@ -1,11 +1,11 @@
 # Palmon Tools — iOS
 
-Native, noncommercial iPhone/iPad companion. M1 preview (v0.2.0, build 3). The canonical catalogs load offline and the home screen shows verified counts. Actual calculators and player profiles are not implemented yet.
+Native, noncommercial iPhone/iPad companion. M2 preview (v0.3.0, build 4). The technology calculator is implemented and awaiting native acceptance; building/fate calculators and multiple profiles remain future milestones.
 
 ## Open in Xcode
 
 1. Clone the existing repository (or use your clean local checkout).
-2. Fetch and check out branch `feature/ios-m1-data`; never copy these files into main directly.
+2. Fetch and check out branch `feature/ios-m2-technology`; never copy these files into main directly.
 3. Verify that the branch includes `ios/` and `docs/ios/` at the repository root.
 4. Open `ios/PalmonTools.xcodeproj`. Select the shared **PalmonTools** scheme and an installed iOS 17+ simulator. Build/run.
 5. For a real device, select your Apple development team in Signing & Capabilities and use a unique development bundle ID. The checked-in ID `com.example.palmontools` is a placeholder, not a production decision.
@@ -30,8 +30,12 @@ See [CURRENT_HANDOVER](../docs/ios/CURRENT_HANDOVER.md) for milestones and accep
 
 ## Build 2 troubleshooting (Xcode 26.2 simulator)
 
-Close the project, fetch the branch with `git pull --ff-only`, reopen Xcode, resolve package versions from File > Packages, then clean the build folder and run on the chosen simulator. Debug builds use the active architecture and temporarily opt out of explicit Swift modules in the app target; package tests remain separate. If the build still fails, report the full build log and output of `swift test --package-path ios/Packages/PalmonCore`. This correction is not yet verified by a native build.
+Close the project, fetch the branch with `git pull --ff-only`, reopen Xcode, resolve package versions from File > Packages, then clean the build folder and run on the chosen simulator. Debug builds use the active architecture and temporarily opt out of explicit Swift modules in the app target; package tests remain separate. If the build still fails, report the full build log and output of `swift test --package-path ios/Packages/PalmonCore`. The Build 2 correction was verified by Marcel; the Debug workaround is retained until later QA.
 
 ## M1 languages
 
 English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Thai are selectable via the system app language. Translation review and in-app language preference are deferred to M6. The game catalog retains source names.
+
+## Technology reference tests
+
+To regenerate the fixture from the pinned web calculator, run `node ios/Scripts/generate_technology_fixtures.cjs`. The script rejects a changed web blob; do not overwrite goldens without reviewing new web semantics. Run the package suite (expected 17 XCTest cases). The app locally saves technology progress and modifiers; legacy JSON export/import is level-only.

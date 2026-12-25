@@ -7,6 +7,6 @@ let package = Package(
     products: [.library(name: "PalmonCore", targets: ["PalmonCore"])],
     targets: [
         .target(name: "PalmonCore"),
-        .testTarget(name: "PalmonCoreTests", dependencies: ["PalmonCore"])
+        .testTarget(name: "PalmonCoreTests", dependencies: ["PalmonCore"], resources: [.process("Fixtures")])
     ]
 )

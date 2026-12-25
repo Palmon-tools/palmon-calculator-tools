@@ -1,10 +1,10 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M1 complete; M2 next · **App:** 0.2.0 (build 3)
+**Date:** 2026-12-25 · **Milestone:** M2 Technology implementation prepared; native acceptance pending · **App:** 0.3.0 (build 4)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
-**Branch:** `feature/ios-m1-data` (based on accepted M0 branch; main untouched)
+**Branch:** `feature/ios-m2-technology` (based on accepted M1 branch; main untouched)
 **Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate M0 branch. M1 uses a milestone branch based on that accepted commit. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
 
 ## Product decisions
@@ -58,7 +58,7 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 |---|---|---|
 | M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Complete |
-| M2 | Technology parity including modifiers/import/export, UI | Open |
+| M2 | Technology parity including modifiers/import/export, UI | Implementation prepared; native tests and acceptance pending |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Open |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
 | M5 | Profiles, persistence, updates, migration, backup/restore, dashboard | Open |
@@ -117,3 +117,30 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 - 2026-12-25: Marcel supplied terminal output proving 10/10 XCTest tests passed, zero failures, including all seven M1 catalog tests. Offline restart and final M1 acceptance were subsequently confirmed.
 
 - 2026-12-25: Marcel confirmed offline restart succeeded and explicitly accepted M1. M1 complete. M2 Technology Calculator begins on a separate milestone branch; main remains untouched.
+
+## M2 implementation and acceptance (Build 4)
+
+### Scope
+
+- Pure Swift research calculation engine: current levels to authored maximum, raw and adjusted resources/times, per-technology and per-tree plus grand totals. All existing web modifiers included, including research title, VIP, research aid, pass, individual Field Lab queues, Limudroid, builder skills, guild, Sanctum, Desert Official and opt-in Squad 4. Development Research, Quick Minds, Adept Academic, full Guild Duel auto-detected from levels. Electricity and TriumphBadge special cases, unknown resource types preserved. Research time floors at each level before subtracting flat time, clamps at zero; decimal time bonus may result in fractional seconds. Resource discounts apply after summing and are rounded to the nearest integer; not interchangeable with Building rules.
+- Web-reference work time is a sum, not a calendar schedule for concurrent queues. Source order mirrors web tile order (layer then tech type) to preserve numeric behavior. Source game truth is not independently verified.
+- Native tree overview and totals, layer grouping, per-technology current-level stepper, direct level picker in detail, remaining per-level cost and prerequisites, tree building/server-day/season gates, search and hide-maxed. Tree progress gating pair is preserved in the catalog but not interpreted (meaning of source IDs/threshold to verify). Reset/max per tree/all with confirmation. Squad 4 opt-in, total speed and flat deduction shown. Modifier sheet contains all source inputs; precise numeric options and labels included.
+- Single local progress store (version 1) in Application Support, atomic JSON write; states survive navigation and restart. Missing storage starts default; corrupt storage blocks editing to prevent overwrite. Profiles/migration and recover UI belong to M5. Web import/export is legacy level-only JSON, independent of global modifiers. Import replaces levels only after confirmation, validates known IDs and clamps numeric prefixes; unusual scientific-notation malformed values may differ from JS parseInt semantics; canonical integer exports supported. Export through system file picker/share destination. No network or app cloud storage.
+- Seven UI locales expanded to 90 matching keys. Game/data names and some diagnostic errors stay in source English, no unverified official translations. Detailed language QA and accessibility still M6.
+- Source models remain unchanged; game art still not embedded pending release-scope review. Other calculators remain placeholders.
+
+### Validation actually performed
+
+- The JS fixture harness reads *exact* checked-in generated HTML (git blob 6216c0b246ee64513576c70be23d4088633b5042; pinned source commit 9f5875bd8f99fe1b595d5944b5989d973241b4f3), captures result data before UI output and uses actual DOM tile order via attribute extraction. Six deterministic scenarios (default, Development/Guild Duel and both queues, partial levels/Squad 4 excluded, maxed, zero floor) include raw and adjusted totals for every tree and overall, plus computed factors.
+- Fixture regenerated byte-identically on Linux (Node.js); 13/13 legacy smoke assertions and three byte-identical regenerated web pages still passed. Catalog source validator passed. Static project and localization checks passed (39 object IDs, seven locales, 90 common keys, shared scheme XML; Swift source reference in sources build phase).
+- Seven new Swift XCTest cases authored (golden parity for six scenarios x 19 tree subtotals and grand totals; Squad 4 behavior; maxed tech; tolerant legacy import/export; invalid/unknown/empty import; persistence roundtrip; corrupt storage preservation). Combined M0/M1/M2 expected 17 XCTest cases. **Native Swift compilation and XCTest execution for Build 4 are not verified here because Linux has no Swift/Xcode.** Golden regression accuracy is asserted by tests, not yet measured against executed Swift.
+- No existing web files changed; M2 branch only, no merge to main.
+
+### M2 acceptance checklist
+
+- Check out feature/ios-m2-technology and run `swift test --package-path ios/Packages/PalmonCore`; expect 17 tests, 0 failures. In case of failure send full log.
+- Xcode run simulator, Settings version 0.3.0 build 4. Home and Tools open same technology progress. All catalogs still show expected counts.
+- Open Technology; initial totals and 19 trees appear. Open Development, edit a known tech level by stepper and detail picker; check totals change and level persists across switching tabs and app relaunch. Check search, hide completed and detail prerequisites.
+- Set one or more exact modifiers, switch Queue 1/2 with different Field Lab values, verify total time changes; toggle Squad 4 and observe overall totals change without altering its own tree subtotal.
+- Export legacy level-only JSON, change a level, import saved file and confirm replacement; verify imported level returns, modifiers unchanged. Cancel a destructive reset and verify no change; use a scratch test state before testing reset/max controls.
+- Confirm app remains functional offline. Report actual manual results; M2 stays open until native tests and acceptance.

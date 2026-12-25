@@ -18,18 +18,19 @@ private enum AppTab: Hashable {
 struct RootView: View {
     @State private var selection: AppTab = .home
     @State private var catalog: PalmonCatalog?
+    @State private var technologyModel: TechnologyViewModel?
     @State private var loadError: String?
 
     var body: some View {
         TabView(selection: $selection) {
             NavigationStack {
-                HomeView(summary: catalog?.summary, loadError: loadError)
+                HomeView(summary: catalog?.summary, loadError: loadError, technologyModel: technologyModel)
             }
             .tabItem { Label("Home", systemImage: "house") }
             .tag(AppTab.home)
 
             NavigationStack {
-                ToolListView()
+                ToolListView(technologyModel: technologyModel)
             }
             .tabItem { Label("Tools", systemImage: "square.grid.2x2") }
             .tag(AppTab.tools)
@@ -53,9 +54,11 @@ struct RootView: View {
                 return
             }
             do {
-                catalog = try await Task.detached(priority: .userInitiated) {
+                let loaded = try await Task.detached(priority: .userInitiated) {
                     try CatalogLoader.load(directory: resources)
                 }.value
+                catalog = loaded
+                technologyModel = TechnologyViewModel(catalog: loaded.technology)
             } catch {
                 loadError = error.localizedDescription
             }
@@ -100,6 +103,7 @@ private extension CalculatorTool {
 private struct HomeView: View {
     let summary: CatalogSummary?
     let loadError: String?
+    let technologyModel: TechnologyViewModel?
 
     var body: some View {
         ScrollView {
@@ -107,7 +111,7 @@ private struct HomeView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your upgrade planning companion")
                         .font(.title2.bold())
-                    Text("Development preview — calculations are not yet available.")
+                    Text("Technology is available. Other calculators are in development.")
                         .foregroundStyle(.secondary)
                 }
                 CatalogStatusView(summary: summary, loadError: loadError)
@@ -131,7 +135,7 @@ private struct HomeView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Palmon Tools")
-        .navigationDestination(for: CalculatorTool.self) { ToolDetailView(tool: $0) }
+        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel) }
     }
 }
 
@@ -195,6 +199,7 @@ private struct ToolRow: View {
 }
 
 private struct ToolListView: View {
+    let technologyModel: TechnologyViewModel?
     var body: some View {
         List(CalculatorTool.allCases) { tool in
             NavigationLink(value: tool) {
@@ -209,7 +214,19 @@ private struct ToolListView: View {
             }
         }
         .navigationTitle("Tools")
-        .navigationDestination(for: CalculatorTool.self) { ToolDetailView(tool: $0) }
+        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel) }
+    }
+}
+
+private struct ToolDestination: View {
+    let tool: CalculatorTool
+    let technologyModel: TechnologyViewModel?
+    var body: some View {
+        if tool == .technology, let technologyModel {
+            TechnologyCalculatorView(model: technologyModel)
+        } else {
+            ToolDetailView(tool: tool)
+        }
     }
 }
 

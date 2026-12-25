@@ -1,0 +1,1939 @@
+{
+  "sourceCommit": "9f5875bd8f99fe1b595d5944b5989d973241b4f3",
+  "cases": [
+    {
+      "name": "zero_default",
+      "allMaxed": false,
+      "levels": {},
+      "modifiers": {
+        "title": 0,
+        "researchAid": 0,
+        "vip": 0,
+        "lifetimePass": false,
+        "fieldlabSpeedPct1": 0,
+        "fieldlabSpeedPct2": 0,
+        "builderClassPct": 0,
+        "limudroidPct": 0,
+        "limudroidMinuteBonus": 0,
+        "scholarlyPassionMin": 0,
+        "guildOfficialPct": 0,
+        "sanctumPct": 0,
+        "allianceTechPct": 0,
+        "desertOfficialPct": 0,
+        "researchQueue": 1,
+        "squad4Active": false
+      },
+      "grand": {
+        "rawResources": {
+          "Lumber": 70893735700,
+          "Steel": 70525203943,
+          "Electricity": 50218719100,
+          "Gold": 56592298000,
+          "TriumphBadge": 1290066
+        },
+        "adjustedResources": {
+          "Lumber": 70893735700,
+          "Steel": 70525203943,
+          "Electricity": 50218719100,
+          "Gold": 56592298000,
+          "TriumphBadge": 1290066
+        },
+        "rawTimeSeconds": 1887572414,
+        "adjustedTimeSeconds": 1887572414
+      },
+      "trees": {
+        "Development": {
+          "rawResources": {
+            "Lumber": 568473100,
+            "Steel": 521979050,
+            "Electricity": 339295900
+          },
+          "adjustedResources": {
+            "Lumber": 568473100,
+            "Steel": 521979050,
+            "Electricity": 339295900
+          },
+          "rawTimeSeconds": 17242273,
+          "adjustedTimeSeconds": 17242273
+        },
+        "Growth": {
+          "rawResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "adjustedResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "rawTimeSeconds": 8877964,
+          "adjustedTimeSeconds": 8877964
+        },
+        "Palmon": {
+          "rawResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "adjustedResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "rawTimeSeconds": 55417307,
+          "adjustedTimeSeconds": 55417307
+        },
+        "Armigo": {
+          "rawResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "adjustedResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "rawTimeSeconds": 44838520,
+          "adjustedTimeSeconds": 44838520
+        },
+        "Squad 1": {
+          "rawResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "adjustedResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "rawTimeSeconds": 1354835,
+          "adjustedTimeSeconds": 1354835
+        },
+        "Squad 2": {
+          "rawResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "adjustedResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "rawTimeSeconds": 10199834,
+          "adjustedTimeSeconds": 10199834
+        },
+        "Squad 3": {
+          "rawResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "adjustedResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "rawTimeSeconds": 58207972,
+          "adjustedTimeSeconds": 58207972
+        },
+        "Squad 4": {
+          "rawResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "adjustedResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "rawTimeSeconds": 5610849,
+          "adjustedTimeSeconds": 5610849
+        },
+        "Battle Path": {
+          "rawResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "adjustedResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "rawTimeSeconds": 65668917,
+          "adjustedTimeSeconds": 65668917
+        },
+        "Guild Duel": {
+          "rawResources": {
+            "TriumphBadge": 21750,
+            "Lumber": 180155000,
+            "Steel": 145490000,
+            "Electricity": 282674000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 21750,
+            "Lumber": 180155000,
+            "Steel": 145490000,
+            "Electricity": 282674000
+          },
+          "rawTimeSeconds": 20565115,
+          "adjustedTimeSeconds": 20565115
+        },
+        "Airship Trading": {
+          "rawResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "rawTimeSeconds": 29834924,
+          "adjustedTimeSeconds": 29834924
+        },
+        "Super Armigo": {
+          "rawResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "rawTimeSeconds": 105049458,
+          "adjustedTimeSeconds": 105049458
+        },
+        "Boss Boost": {
+          "rawResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "rawTimeSeconds": 134666984,
+          "adjustedTimeSeconds": 134666984
+        },
+        "Armigo Boost": {
+          "rawResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "rawTimeSeconds": 263216553,
+          "adjustedTimeSeconds": 263216553
+        },
+        "Rally & Attack": {
+          "rawResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "adjustedResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "rawTimeSeconds": 327104062,
+          "adjustedTimeSeconds": 327104062
+        },
+        "Camp Defense": {
+          "rawResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "adjustedResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "rawTimeSeconds": 371399411,
+          "adjustedTimeSeconds": 371399411
+        },
+        "Armigo Mastery": {
+          "rawResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "rawTimeSeconds": 173001636,
+          "adjustedTimeSeconds": 173001636
+        },
+        "Desert Mastery": {
+          "rawResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "adjustedResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "rawTimeSeconds": 80586649,
+          "adjustedTimeSeconds": 80586649
+        },
+        "Rally Tech": {
+          "rawResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "rawTimeSeconds": 120340000,
+          "adjustedTimeSeconds": 120340000
+        }
+      },
+      "factors": {
+        "developmentResourcePct": 0,
+        "developmentSpeedPct": 0,
+        "guildDuelSpeedPct": 0,
+        "adeptAcademicMinutes": 0,
+        "speedBonusPct": 0,
+        "materialFactor": 1,
+        "electricityFactor": 1,
+        "timeFactor": 1,
+        "flatSeconds": 0
+      }
+    },
+    {
+      "name": "development_and_guild_queue1",
+      "allMaxed": false,
+      "levels": {
+        "tech_name_new_101200_12_title": 5,
+        "new_tech_name_000015_name": 5,
+        "tech_name_new_100400_4_title": 5,
+        "tech_name_new_101900_19_title": 5,
+        "tech_name_new_102600_26_title": 5,
+        "tech_name_new_103300_33_title": 5,
+        "tech_name_new_170_title": 10,
+        "tech_name_new_171_title": 10,
+        "tech_name_new_172_title": 10,
+        "tech_name_new_173_title": 1,
+        "tech_name_new_174_title": 20,
+        "tech_name_new_175_title": 10,
+        "tech_name_new_176_title": 10,
+        "tech_name_new_177_title": 10,
+        "tech_name_new_178_title": 10,
+        "tech_name_new_179_title": 1
+      },
+      "modifiers": {
+        "title": 60,
+        "researchAid": 20,
+        "vip": 15,
+        "lifetimePass": true,
+        "fieldlabSpeedPct1": 13.25,
+        "fieldlabSpeedPct2": 36.5,
+        "builderClassPct": 5,
+        "limudroidPct": 12.34,
+        "limudroidMinuteBonus": 22.33,
+        "scholarlyPassionMin": 36,
+        "guildOfficialPct": 2,
+        "sanctumPct": 22,
+        "allianceTechPct": 9,
+        "desertOfficialPct": 40,
+        "researchQueue": 1,
+        "squad4Active": true
+      },
+      "grand": {
+        "rawResources": {
+          "Lumber": 70717248700,
+          "Steel": 70339793313,
+          "Electricity": 49929652600,
+          "Gold": 56592298000,
+          "TriumphBadge": 1268316
+        },
+        "adjustedResources": {
+          "Lumber": 65413455048,
+          "Steel": 65064308815,
+          "Electricity": 47433169970,
+          "Gold": 52347875650,
+          "TriumphBadge": 1268316
+        },
+        "rawTimeSeconds": 1870117224,
+        "adjustedTimeSeconds": 518946764.59999996
+      },
+      "trees": {
+        "Development": {
+          "rawResources": {
+            "Lumber": 509062100,
+            "Steel": 444467420,
+            "Electricity": 288503400
+          },
+          "adjustedResources": {
+            "Lumber": 470882443,
+            "Steel": 411132364,
+            "Electricity": 274078230
+          },
+          "rawTimeSeconds": 14741349,
+          "adjustedTimeSeconds": 3625249.8
+        },
+        "Growth": {
+          "rawResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "adjustedResources": {
+            "Lumber": 136353233,
+            "Steel": 135686301,
+            "Electricity": 84602915
+          },
+          "rawTimeSeconds": 8877964,
+          "adjustedTimeSeconds": 2069733.8
+        },
+        "Palmon": {
+          "rawResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "adjustedResources": {
+            "Lumber": 4082529125,
+            "Steel": 3834573625,
+            "Electricity": 2424974750
+          },
+          "rawTimeSeconds": 55417307,
+          "adjustedTimeSeconds": 14937008.2
+        },
+        "Armigo": {
+          "rawResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "adjustedResources": {
+            "Gold": 627824325,
+            "Lumber": 1219419175,
+            "Steel": 1218151000,
+            "Electricity": 942488350
+          },
+          "rawTimeSeconds": 44838520,
+          "adjustedTimeSeconds": 12270911
+        },
+        "Squad 1": {
+          "rawResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "adjustedResources": {
+            "Lumber": 8428323,
+            "Electricity": 5696675,
+            "Steel": 2130275
+          },
+          "rawTimeSeconds": 1354835,
+          "adjustedTimeSeconds": 141590.2
+        },
+        "Squad 2": {
+          "rawResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "adjustedResources": {
+            "Lumber": 137330125,
+            "Electricity": 96368000,
+            "Steel": 97822450
+          },
+          "rawTimeSeconds": 10199834,
+          "adjustedTimeSeconds": 2531659.4
+        },
+        "Squad 3": {
+          "rawResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "adjustedResources": {
+            "Lumber": 3292489400,
+            "Steel": 3102768200,
+            "Electricity": 1410345300
+          },
+          "rawTimeSeconds": 58207972,
+          "adjustedTimeSeconds": 16088873.2
+        },
+        "Squad 4": {
+          "rawResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "adjustedResources": {
+            "Lumber": 58348075,
+            "Electricity": 42180000,
+            "Steel": 34771675
+          },
+          "rawTimeSeconds": 5610849,
+          "adjustedTimeSeconds": 1257172
+        },
+        "Battle Path": {
+          "rawResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "adjustedResources": {
+            "Gold": 1862025000,
+            "Lumber": 1860452500,
+            "Steel": 1864615000,
+            "Electricity": 941057650
+          },
+          "rawTimeSeconds": 65668917,
+          "adjustedTimeSeconds": 18100514
+        },
+        "Guild Duel": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Airship Trading": {
+          "rawResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 898545000,
+            "Steel": 982905000,
+            "Electricity": 634980000
+          },
+          "rawTimeSeconds": 29834924,
+          "adjustedTimeSeconds": 8261405.600000001
+        },
+        "Super Armigo": {
+          "rawResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 245950,
+            "Gold": 2812261775,
+            "Lumber": 2839663975,
+            "Steel": 2865722150,
+            "Electricity": 4257193200
+          },
+          "rawTimeSeconds": 105049458,
+          "adjustedTimeSeconds": 28803227.2
+        },
+        "Boss Boost": {
+          "rawResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6102040000,
+            "Lumber": 6109625000,
+            "Steel": 6092050000,
+            "Electricity": 3294410000
+          },
+          "rawTimeSeconds": 134666984,
+          "adjustedTimeSeconds": 37249161.8
+        },
+        "Armigo Boost": {
+          "rawResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 200000,
+            "Gold": 8719605000,
+            "Lumber": 8737827500,
+            "Steel": 8700735000,
+            "Electricity": 4850510000
+          },
+          "rawTimeSeconds": 263216553,
+          "adjustedTimeSeconds": 74072147
+        },
+        "Rally & Attack": {
+          "rawResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "adjustedResources": {
+            "Gold": 11967650000,
+            "Lumber": 11770902500,
+            "Steel": 12160235000,
+            "Electricity": 6928445000
+          },
+          "rawTimeSeconds": 327104062,
+          "adjustedTimeSeconds": 92017380
+        },
+        "Camp Defense": {
+          "rawResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "adjustedResources": {
+            "Gold": 12840110000,
+            "Lumber": 13078575000,
+            "Steel": 12595910000,
+            "Electricity": 7273770000
+          },
+          "rawTimeSeconds": 371399411,
+          "adjustedTimeSeconds": 104544701
+        },
+        "Armigo Mastery": {
+          "rawResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5544080000,
+            "Lumber": 6438740000,
+            "Steel": 6714297500,
+            "Electricity": 11856190000
+          },
+          "rawTimeSeconds": 173001636,
+          "adjustedTimeSeconds": 48144031.2
+        },
+        "Desert Mastery": {
+          "rawResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "adjustedResources": {
+            "Gold": 1872279550,
+            "Lumber": 1865124675,
+            "Steel": 1876374525,
+            "Electricity": 1425495900
+          },
+          "rawTimeSeconds": 80586649,
+          "adjustedTimeSeconds": 21663391
+        },
+        "Rally Tech": {
+          "rawResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2408219000,
+            "Steel": 2374428750,
+            "Electricity": 690384000
+          },
+          "rawTimeSeconds": 120340000,
+          "adjustedTimeSeconds": 33168608.199999996
+        }
+      },
+      "factors": {
+        "developmentResourcePct": 2.5,
+        "developmentSpeedPct": 20,
+        "guildDuelSpeedPct": 10,
+        "adeptAcademicMinutes": 10,
+        "speedBonusPct": 253.59,
+        "materialFactor": 0.925,
+        "electricityFactor": 0.95,
+        "timeFactor": 0.28281342798156056,
+        "flatSeconds": 4099.8
+      }
+    },
+    {
+      "name": "development_and_guild_queue2",
+      "allMaxed": false,
+      "levels": {
+        "tech_name_new_101200_12_title": 5,
+        "new_tech_name_000015_name": 5,
+        "tech_name_new_100400_4_title": 5,
+        "tech_name_new_101900_19_title": 5,
+        "tech_name_new_102600_26_title": 5,
+        "tech_name_new_103300_33_title": 5,
+        "tech_name_new_170_title": 10,
+        "tech_name_new_171_title": 10,
+        "tech_name_new_172_title": 10,
+        "tech_name_new_173_title": 1,
+        "tech_name_new_174_title": 20,
+        "tech_name_new_175_title": 10,
+        "tech_name_new_176_title": 10,
+        "tech_name_new_177_title": 10,
+        "tech_name_new_178_title": 10,
+        "tech_name_new_179_title": 1
+      },
+      "modifiers": {
+        "title": 60,
+        "researchAid": 20,
+        "vip": 15,
+        "lifetimePass": true,
+        "fieldlabSpeedPct1": 13.25,
+        "fieldlabSpeedPct2": 36.5,
+        "builderClassPct": 5,
+        "limudroidPct": 12.34,
+        "limudroidMinuteBonus": 22.33,
+        "scholarlyPassionMin": 36,
+        "guildOfficialPct": 2,
+        "sanctumPct": 22,
+        "allianceTechPct": 9,
+        "desertOfficialPct": 40,
+        "researchQueue": 2,
+        "squad4Active": true
+      },
+      "grand": {
+        "rawResources": {
+          "Lumber": 70717248700,
+          "Steel": 70339793313,
+          "Electricity": 49929652600,
+          "Gold": 56592298000,
+          "TriumphBadge": 1268316
+        },
+        "adjustedResources": {
+          "Lumber": 65413455048,
+          "Steel": 65064308815,
+          "Electricity": 47433169970,
+          "Gold": 52347875650,
+          "TriumphBadge": 1268316
+        },
+        "rawTimeSeconds": 1870117224,
+        "adjustedTimeSeconds": 486344638
+      },
+      "trees": {
+        "Development": {
+          "rawResources": {
+            "Lumber": 509062100,
+            "Steel": 444467420,
+            "Electricity": 288503400
+          },
+          "adjustedResources": {
+            "Lumber": 470882443,
+            "Steel": 411132364,
+            "Electricity": 274078230
+          },
+          "rawTimeSeconds": 14741349,
+          "adjustedTimeSeconds": 3375267.8
+        },
+        "Growth": {
+          "rawResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "adjustedResources": {
+            "Lumber": 136353233,
+            "Steel": 135686301,
+            "Electricity": 84602915
+          },
+          "rawTimeSeconds": 8877964,
+          "adjustedTimeSeconds": 1920946.6
+        },
+        "Palmon": {
+          "rawResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "adjustedResources": {
+            "Lumber": 4082529125,
+            "Steel": 3834573625,
+            "Electricity": 2424974750
+          },
+          "rawTimeSeconds": 55417307,
+          "adjustedTimeSeconds": 13973450.2
+        },
+        "Armigo": {
+          "rawResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "adjustedResources": {
+            "Gold": 627824325,
+            "Lumber": 1219419175,
+            "Steel": 1218151000,
+            "Electricity": 942488350
+          },
+          "rawTimeSeconds": 44838520,
+          "adjustedTimeSeconds": 11488533
+        },
+        "Squad 1": {
+          "rawResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "adjustedResources": {
+            "Lumber": 8428323,
+            "Electricity": 5696675,
+            "Steel": 2130275
+          },
+          "rawTimeSeconds": 1354835,
+          "adjustedTimeSeconds": 123751.2
+        },
+        "Squad 2": {
+          "rawResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "adjustedResources": {
+            "Lumber": 137330125,
+            "Electricity": 96368000,
+            "Steel": 97822450
+          },
+          "rawTimeSeconds": 10199834,
+          "adjustedTimeSeconds": 2356083
+        },
+        "Squad 3": {
+          "rawResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "adjustedResources": {
+            "Lumber": 3292489400,
+            "Steel": 3102768200,
+            "Electricity": 1410345300
+          },
+          "rawTimeSeconds": 58207972,
+          "adjustedTimeSeconds": 15073217.2
+        },
+        "Squad 4": {
+          "rawResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "adjustedResources": {
+            "Lumber": 58348075,
+            "Electricity": 42180000,
+            "Steel": 34771675
+          },
+          "rawTimeSeconds": 5610849,
+          "adjustedTimeSeconds": 1163461
+        },
+        "Battle Path": {
+          "rawResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "adjustedResources": {
+            "Gold": 1862025000,
+            "Lumber": 1860452500,
+            "Steel": 1864615000,
+            "Electricity": 941057650
+          },
+          "rawTimeSeconds": 65668917,
+          "adjustedTimeSeconds": 16954671
+        },
+        "Guild Duel": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Airship Trading": {
+          "rawResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 898545000,
+            "Steel": 982905000,
+            "Electricity": 634980000
+          },
+          "rawTimeSeconds": 29834924,
+          "adjustedTimeSeconds": 7740820.600000001
+        },
+        "Super Armigo": {
+          "rawResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 245950,
+            "Gold": 2812261775,
+            "Lumber": 2839663975,
+            "Steel": 2865722150,
+            "Electricity": 4257193200
+          },
+          "rawTimeSeconds": 105049458,
+          "adjustedTimeSeconds": 26970242.2
+        },
+        "Boss Boost": {
+          "rawResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6102040000,
+            "Lumber": 6109625000,
+            "Steel": 6092050000,
+            "Electricity": 3294410000
+          },
+          "rawTimeSeconds": 134666984,
+          "adjustedTimeSeconds": 34899399.8
+        },
+        "Armigo Boost": {
+          "rawResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 200000,
+            "Gold": 8719605000,
+            "Lumber": 8737827500,
+            "Steel": 8700735000,
+            "Electricity": 4850510000
+          },
+          "rawTimeSeconds": 263216553,
+          "adjustedTimeSeconds": 69479335
+        },
+        "Rally & Attack": {
+          "rawResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "adjustedResources": {
+            "Gold": 11967650000,
+            "Lumber": 11770902500,
+            "Steel": 12160235000,
+            "Electricity": 6928445000
+          },
+          "rawTimeSeconds": 327104062,
+          "adjustedTimeSeconds": 86309810
+        },
+        "Camp Defense": {
+          "rawResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "adjustedResources": {
+            "Gold": 12840110000,
+            "Lumber": 13078575000,
+            "Steel": 12595910000,
+            "Electricity": 7273770000
+          },
+          "rawTimeSeconds": 371399411,
+          "adjustedTimeSeconds": 98064226
+        },
+        "Armigo Mastery": {
+          "rawResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5544080000,
+            "Lumber": 6438740000,
+            "Steel": 6714297500,
+            "Electricity": 11856190000
+          },
+          "rawTimeSeconds": 173001636,
+          "adjustedTimeSeconds": 45125358.2
+        },
+        "Desert Mastery": {
+          "rawResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "adjustedResources": {
+            "Gold": 1872279550,
+            "Lumber": 1865124675,
+            "Steel": 1876374525,
+            "Electricity": 1425495900
+          },
+          "rawTimeSeconds": 80586649,
+          "adjustedTimeSeconds": 20257247
+        },
+        "Rally Tech": {
+          "rawResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2408219000,
+            "Steel": 2374428750,
+            "Electricity": 690384000
+          },
+          "rawTimeSeconds": 120340000,
+          "adjustedTimeSeconds": 31068818.199999996
+        }
+      },
+      "factors": {
+        "developmentResourcePct": 2.5,
+        "developmentSpeedPct": 20,
+        "guildDuelSpeedPct": 10,
+        "adeptAcademicMinutes": 10,
+        "speedBonusPct": 276.84000000000003,
+        "materialFactor": 0.925,
+        "electricityFactor": 0.95,
+        "timeFactor": 0.2653646109754803,
+        "flatSeconds": 4099.8
+      }
+    },
+    {
+      "name": "partial_levels_squad4_off",
+      "allMaxed": false,
+      "levels": {
+        "tech_name_new_101200_12_title": 3,
+        "new_tech_name_000015_name": 2,
+        "tech_name_new_100400_4_title": 1
+      },
+      "modifiers": {
+        "title": 0,
+        "researchAid": 0,
+        "vip": 0,
+        "lifetimePass": false,
+        "fieldlabSpeedPct1": 10,
+        "fieldlabSpeedPct2": 0,
+        "builderClassPct": 2,
+        "limudroidPct": 0,
+        "limudroidMinuteBonus": 0.01,
+        "scholarlyPassionMin": 0,
+        "guildOfficialPct": 0,
+        "sanctumPct": 0,
+        "allianceTechPct": 0,
+        "desertOfficialPct": 0,
+        "researchQueue": 1,
+        "squad4Active": false
+      },
+      "grand": {
+        "rawResources": {
+          "Lumber": 70893698700,
+          "Steel": 70525162313,
+          "Electricity": 50218686600,
+          "Gold": 56592298000,
+          "TriumphBadge": 1290066
+        },
+        "adjustedResources": {
+          "Lumber": 68412419246,
+          "Steel": 68056781632,
+          "Electricity": 49214312868,
+          "Gold": 54611567570,
+          "TriumphBadge": 1290066
+        },
+        "rawTimeSeconds": 1887545907,
+        "adjustedTimeSeconds": 1699863974.2
+      },
+      "trees": {
+        "Development": {
+          "rawResources": {
+            "Lumber": 568436100,
+            "Steel": 521937420,
+            "Electricity": 339263400
+          },
+          "adjustedResources": {
+            "Lumber": 548540837,
+            "Steel": 503669610,
+            "Electricity": 332478132
+          },
+          "rawTimeSeconds": 17215766,
+          "adjustedTimeSeconds": 15462190.8
+        },
+        "Growth": {
+          "rawResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "adjustedResources": {
+            "Lumber": 142249589,
+            "Steel": 141553817,
+            "Electricity": 87274586
+          },
+          "rawTimeSeconds": 8877964,
+          "adjustedTimeSeconds": 7956950
+        },
+        "Palmon": {
+          "rawResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "adjustedResources": {
+            "Lumber": 4259070925,
+            "Steel": 4000393025,
+            "Electricity": 2501552900
+          },
+          "rawTimeSeconds": 55417307,
+          "adjustedTimeSeconds": 49881610.8
+        },
+        "Armigo": {
+          "rawResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "adjustedResources": {
+            "Gold": 654973485,
+            "Lumber": 1272150815,
+            "Steel": 1270827800,
+            "Electricity": 972251140
+          },
+          "rawTimeSeconds": 44838520,
+          "adjustedTimeSeconds": 40370946
+        },
+        "Squad 1": {
+          "rawResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "adjustedResources": {
+            "Lumber": 8792791,
+            "Electricity": 5876570,
+            "Steel": 2222395
+          },
+          "rawTimeSeconds": 1354835,
+          "adjustedTimeSeconds": 1198863
+        },
+        "Squad 2": {
+          "rawResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "adjustedResources": {
+            "Lumber": 143268725,
+            "Electricity": 99411200,
+            "Steel": 102052610
+          },
+          "rawTimeSeconds": 10199834,
+          "adjustedTimeSeconds": 9167102.4
+        },
+        "Squad 3": {
+          "rawResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "adjustedResources": {
+            "Lumber": 3434867320,
+            "Steel": 3236941960,
+            "Electricity": 1454882520
+          },
+          "rawTimeSeconds": 58207972,
+          "adjustedTimeSeconds": 52417669.4
+        },
+        "Squad 4": {
+          "rawResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "adjustedResources": {
+            "Lumber": 60871235,
+            "Electricity": 43512000,
+            "Steel": 36275315
+          },
+          "rawTimeSeconds": 5610849,
+          "adjustedTimeSeconds": 5033112
+        },
+        "Battle Path": {
+          "rawResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "adjustedResources": {
+            "Gold": 1942545000,
+            "Lumber": 1940904500,
+            "Steel": 1945247000,
+            "Electricity": 970775260
+          },
+          "rawTimeSeconds": 65668917,
+          "adjustedTimeSeconds": 59133461
+        },
+        "Guild Duel": {
+          "rawResources": {
+            "TriumphBadge": 21750,
+            "Lumber": 180155000,
+            "Steel": 145490000,
+            "Electricity": 282674000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 21750,
+            "Lumber": 173849575,
+            "Steel": 140397850,
+            "Electricity": 277020520
+          },
+          "rawTimeSeconds": 20565115,
+          "adjustedTimeSeconds": 18504947.799999997
+        },
+        "Airship Trading": {
+          "rawResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 937401000,
+            "Steel": 1025409000,
+            "Electricity": 655032000
+          },
+          "rawTimeSeconds": 29834924,
+          "adjustedTimeSeconds": 26867944.199999996
+        },
+        "Super Armigo": {
+          "rawResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 245950,
+            "Gold": 2933873095,
+            "Lumber": 2962460255,
+            "Steel": 2989645270,
+            "Electricity": 4391630880
+          },
+          "rawTimeSeconds": 105049458,
+          "adjustedTimeSeconds": 94585862.4
+        },
+        "Boss Boost": {
+          "rawResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6365912000,
+            "Lumber": 6373825000,
+            "Steel": 6355490000,
+            "Electricity": 3398444000
+          },
+          "rawTimeSeconds": 134666984,
+          "adjustedTimeSeconds": 121272427.60000001
+        },
+        "Armigo Boost": {
+          "rawResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9096669000,
+            "Lumber": 9115679500,
+            "Steel": 9076983000,
+            "Electricity": 5003684000
+          },
+          "rawTimeSeconds": 263216553,
+          "adjustedTimeSeconds": 237110328
+        },
+        "Rally & Attack": {
+          "rawResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "adjustedResources": {
+            "Gold": 12485170000,
+            "Lumber": 12279914500,
+            "Steel": 12686083000,
+            "Electricity": 7147238000
+          },
+          "rawTimeSeconds": 327104062,
+          "adjustedTimeSeconds": 294659413
+        },
+        "Camp Defense": {
+          "rawResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "adjustedResources": {
+            "Gold": 13395358000,
+            "Lumber": 13644135000,
+            "Steel": 13140598000,
+            "Electricity": 7503468000
+          },
+          "rawTimeSeconds": 371399411,
+          "adjustedTimeSeconds": 334565131
+        },
+        "Armigo Mastery": {
+          "rawResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5783824000,
+            "Lumber": 6717172000,
+            "Steel": 7004645500,
+            "Electricity": 12230596000
+          },
+          "rawTimeSeconds": 173001636,
+          "adjustedTimeSeconds": 155811280.4
+        },
+        "Desert Mastery": {
+          "rawResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "adjustedResources": {
+            "Gold": 1953242990,
+            "Lumber": 1945778715,
+            "Steel": 1957515045,
+            "Electricity": 1470511560
+          },
+          "rawTimeSeconds": 80586649,
+          "adjustedTimeSeconds": 72534289
+        },
+        "Rally Tech": {
+          "rawResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2512358200,
+            "Steel": 2477106750,
+            "Electricity": 712185600
+          },
+          "rawTimeSeconds": 120340000,
+          "adjustedTimeSeconds": 108363557.4
+        }
+      },
+      "factors": {
+        "developmentResourcePct": 1.5,
+        "developmentSpeedPct": 1,
+        "guildDuelSpeedPct": 0,
+        "adeptAcademicMinutes": 4,
+        "speedBonusPct": 11,
+        "materialFactor": 0.965,
+        "electricityFactor": 0.98,
+        "timeFactor": 0.9009009009009008,
+        "flatSeconds": 240.6
+      }
+    },
+    {
+      "name": "all_maxed",
+      "allMaxed": true,
+      "levels": {},
+      "modifiers": {
+        "title": 0,
+        "researchAid": 0,
+        "vip": 0,
+        "lifetimePass": false,
+        "fieldlabSpeedPct1": 0,
+        "fieldlabSpeedPct2": 0,
+        "builderClassPct": 0,
+        "limudroidPct": 0,
+        "limudroidMinuteBonus": 0,
+        "scholarlyPassionMin": 0,
+        "guildOfficialPct": 0,
+        "sanctumPct": 0,
+        "allianceTechPct": 0,
+        "desertOfficialPct": 0,
+        "researchQueue": 1,
+        "squad4Active": false
+      },
+      "grand": {
+        "rawResources": {},
+        "adjustedResources": {},
+        "rawTimeSeconds": 0,
+        "adjustedTimeSeconds": 0
+      },
+      "trees": {
+        "Development": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Growth": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Palmon": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Armigo": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 1": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 2": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 3": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 4": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Battle Path": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Guild Duel": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Airship Trading": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Super Armigo": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Boss Boost": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Armigo Boost": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Rally & Attack": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Camp Defense": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Armigo Mastery": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Desert Mastery": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        },
+        "Rally Tech": {
+          "rawResources": {},
+          "adjustedResources": {},
+          "rawTimeSeconds": 0,
+          "adjustedTimeSeconds": 0
+        }
+      },
+      "factors": {
+        "developmentResourcePct": 2.5,
+        "developmentSpeedPct": 20,
+        "guildDuelSpeedPct": 10,
+        "adeptAcademicMinutes": 10,
+        "speedBonusPct": 30,
+        "materialFactor": 0.975,
+        "electricityFactor": 1,
+        "timeFactor": 0.7692307692307692,
+        "flatSeconds": 600
+      }
+    },
+    {
+      "name": "zero_time_floor",
+      "allMaxed": false,
+      "levels": {},
+      "modifiers": {
+        "title": 0,
+        "researchAid": 0,
+        "vip": 0,
+        "lifetimePass": false,
+        "fieldlabSpeedPct1": 0,
+        "fieldlabSpeedPct2": 0,
+        "builderClassPct": 0,
+        "limudroidPct": 0,
+        "limudroidMinuteBonus": 100000000,
+        "scholarlyPassionMin": 0,
+        "guildOfficialPct": 0,
+        "sanctumPct": 0,
+        "allianceTechPct": 0,
+        "desertOfficialPct": 0,
+        "researchQueue": 1,
+        "squad4Active": false
+      },
+      "grand": {
+        "rawResources": {
+          "Lumber": 70893735700,
+          "Steel": 70525203943,
+          "Electricity": 50218719100,
+          "Gold": 56592298000,
+          "TriumphBadge": 1290066
+        },
+        "adjustedResources": {
+          "Lumber": 70893735700,
+          "Steel": 70525203943,
+          "Electricity": 50218719100,
+          "Gold": 56592298000,
+          "TriumphBadge": 1290066
+        },
+        "rawTimeSeconds": 1887572414,
+        "adjustedTimeSeconds": 0
+      },
+      "trees": {
+        "Development": {
+          "rawResources": {
+            "Lumber": 568473100,
+            "Steel": 521979050,
+            "Electricity": 339295900
+          },
+          "adjustedResources": {
+            "Lumber": 568473100,
+            "Steel": 521979050,
+            "Electricity": 339295900
+          },
+          "rawTimeSeconds": 17242273,
+          "adjustedTimeSeconds": 0
+        },
+        "Growth": {
+          "rawResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "adjustedResources": {
+            "Lumber": 147408900,
+            "Steel": 146687893,
+            "Electricity": 89055700
+          },
+          "rawTimeSeconds": 8877964,
+          "adjustedTimeSeconds": 0
+        },
+        "Palmon": {
+          "rawResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "adjustedResources": {
+            "Lumber": 4413545000,
+            "Steel": 4145485000,
+            "Electricity": 2552605000
+          },
+          "rawTimeSeconds": 55417307,
+          "adjustedTimeSeconds": 0
+        },
+        "Armigo": {
+          "rawResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "adjustedResources": {
+            "Gold": 678729000,
+            "Lumber": 1318291000,
+            "Steel": 1316920000,
+            "Electricity": 992093000
+          },
+          "rawTimeSeconds": 44838520,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 1": {
+          "rawResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "adjustedResources": {
+            "Lumber": 9111700,
+            "Electricity": 5996500,
+            "Steel": 2303000
+          },
+          "rawTimeSeconds": 1354835,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 2": {
+          "rawResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "adjustedResources": {
+            "Lumber": 148465000,
+            "Electricity": 101440000,
+            "Steel": 105754000
+          },
+          "rawTimeSeconds": 10199834,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 3": {
+          "rawResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "adjustedResources": {
+            "Lumber": 3559448000,
+            "Steel": 3354344000,
+            "Electricity": 1484574000
+          },
+          "rawTimeSeconds": 58207972,
+          "adjustedTimeSeconds": 0
+        },
+        "Squad 4": {
+          "rawResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "adjustedResources": {
+            "Lumber": 63079000,
+            "Electricity": 44400000,
+            "Steel": 37591000
+          },
+          "rawTimeSeconds": 5610849,
+          "adjustedTimeSeconds": 0
+        },
+        "Battle Path": {
+          "rawResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "adjustedResources": {
+            "Gold": 2013000000,
+            "Lumber": 2011300000,
+            "Steel": 2015800000,
+            "Electricity": 990587000
+          },
+          "rawTimeSeconds": 65668917,
+          "adjustedTimeSeconds": 0
+        },
+        "Guild Duel": {
+          "rawResources": {
+            "TriumphBadge": 21750,
+            "Lumber": 180155000,
+            "Steel": 145490000,
+            "Electricity": 282674000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 21750,
+            "Lumber": 180155000,
+            "Steel": 145490000,
+            "Electricity": 282674000
+          },
+          "rawTimeSeconds": 20565115,
+          "adjustedTimeSeconds": 0
+        },
+        "Airship Trading": {
+          "rawResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 66100,
+            "Lumber": 971400000,
+            "Steel": 1062600000,
+            "Electricity": 668400000
+          },
+          "rawTimeSeconds": 29834924,
+          "adjustedTimeSeconds": 0
+        },
+        "Super Armigo": {
+          "rawResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 245950,
+            "Gold": 3040283000,
+            "Lumber": 3069907000,
+            "Steel": 3098078000,
+            "Electricity": 4481256000
+          },
+          "rawTimeSeconds": 105049458,
+          "adjustedTimeSeconds": 0
+        },
+        "Boss Boost": {
+          "rawResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 197266,
+            "Gold": 6596800000,
+            "Lumber": 6605000000,
+            "Steel": 6586000000,
+            "Electricity": 3467800000
+          },
+          "rawTimeSeconds": 134666984,
+          "adjustedTimeSeconds": 0
+        },
+        "Armigo Boost": {
+          "rawResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 200000,
+            "Gold": 9426600000,
+            "Lumber": 9446300000,
+            "Steel": 9406200000,
+            "Electricity": 5105800000
+          },
+          "rawTimeSeconds": 263216553,
+          "adjustedTimeSeconds": 0
+        },
+        "Rally & Attack": {
+          "rawResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "adjustedResources": {
+            "Gold": 12938000000,
+            "Lumber": 12725300000,
+            "Steel": 13146200000,
+            "Electricity": 7293100000
+          },
+          "rawTimeSeconds": 327104062,
+          "adjustedTimeSeconds": 0
+        },
+        "Camp Defense": {
+          "rawResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "adjustedResources": {
+            "Gold": 13881200000,
+            "Lumber": 14139000000,
+            "Steel": 13617200000,
+            "Electricity": 7656600000
+          },
+          "rawTimeSeconds": 371399411,
+          "adjustedTimeSeconds": 0
+        },
+        "Armigo Mastery": {
+          "rawResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 342600,
+            "Gold": 5993600000,
+            "Lumber": 6960800000,
+            "Steel": 7258700000,
+            "Electricity": 12480200000
+          },
+          "rawTimeSeconds": 173001636,
+          "adjustedTimeSeconds": 0
+        },
+        "Desert Mastery": {
+          "rawResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "adjustedResources": {
+            "Gold": 2024086000,
+            "Lumber": 2016351000,
+            "Steel": 2028513000,
+            "Electricity": 1500522000
+          },
+          "rawTimeSeconds": 80586649,
+          "adjustedTimeSeconds": 0
+        },
+        "Rally Tech": {
+          "rawResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "adjustedResources": {
+            "TriumphBadge": 216400,
+            "Lumber": 2603480000,
+            "Steel": 2566950000,
+            "Electricity": 726720000
+          },
+          "rawTimeSeconds": 120340000,
+          "adjustedTimeSeconds": 0
+        }
+      },
+      "factors": {
+        "developmentResourcePct": 0,
+        "developmentSpeedPct": 0,
+        "guildDuelSpeedPct": 0,
+        "adeptAcademicMinutes": 0,
+        "speedBonusPct": 0,
+        "materialFactor": 1,
+        "electricityFactor": 1,
+        "timeFactor": 1,
+        "flatSeconds": 6000000000
+      }
+    }
+  ]
+}

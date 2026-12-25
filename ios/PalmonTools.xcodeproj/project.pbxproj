@@ -8,9 +8,9 @@
   A00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalmonToolsApp.swift; sourceTree = "<group>"; };
   A00000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PalmonTools.app; sourceTree = BUILT_PRODUCTS_DIR; };
   A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000005, A0000000000000000000001C, A00000000000000000000006); sourceTree = "<group>"; };
-  A00000000000000000000005 = {isa = PBXGroup; children = (A00000000000000000000002, A00000000000000000000017); path = App; sourceTree = "<group>"; };
+  A00000000000000000000005 = {isa = PBXGroup; children = (A00000000000000000000002, A0000000000000000000002B, A00000000000000000000017); path = App; sourceTree = "<group>"; };
   A00000000000000000000006 = {isa = PBXGroup; children = (A00000000000000000000003); name = Products; sourceTree = "<group>"; };
-  A00000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001, A0000000000000000000002C); runOnlyForDeploymentPostprocessing = 0; };
   A00000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000016); runOnlyForDeploymentPostprocessing = 0; };
   A00000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A0000000000000000000001B, A00000000000000000000028, A00000000000000000000029, A0000000000000000000002A); runOnlyForDeploymentPostprocessing = 0; };
   A0000000000000000000000A = {
@@ -31,7 +31,7 @@
    name = Debug;
    buildSettings = {
     CODE_SIGN_STYLE = Automatic;
-    CURRENT_PROJECT_VERSION = 3;
+    CURRENT_PROJECT_VERSION = 4;
     GENERATE_INFOPLIST_FILE = YES;
     INFOPLIST_KEY_CFBundleDisplayName = "Palmon Tools";
     INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -41,7 +41,7 @@
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
     IPHONEOS_DEPLOYMENT_TARGET = 17.0;
     LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-    MARKETING_VERSION = 0.2.0;
+    MARKETING_VERSION = 0.3.0;
     ONLY_ACTIVE_ARCH = YES;
     SWIFT_ENABLE_EXPLICIT_MODULES = NO;
     PRODUCT_BUNDLE_IDENTIFIER = com.example.palmontools;
@@ -57,7 +57,7 @@
    name = Release;
    buildSettings = {
     CODE_SIGN_STYLE = Automatic;
-    CURRENT_PROJECT_VERSION = 3;
+    CURRENT_PROJECT_VERSION = 4;
     GENERATE_INFOPLIST_FILE = YES;
     INFOPLIST_KEY_CFBundleDisplayName = "Palmon Tools";
     INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -67,7 +67,7 @@
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
     IPHONEOS_DEPLOYMENT_TARGET = 17.0;
     LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-    MARKETING_VERSION = 0.2.0;
+    MARKETING_VERSION = 0.3.0;
     PRODUCT_BUNDLE_IDENTIFIER = com.example.palmontools;
     PRODUCT_NAME = "$(TARGET_NAME)";
     SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -114,6 +114,8 @@
   A00000000000000000000029 = {isa = PBXBuildFile; fileRef = A00000000000000000000026; };
   A00000000000000000000027 = {isa = PBXFileReference; lastKnownFileType = text.json; name = "fates_final.json"; path = "../fates_final.json"; sourceTree = SOURCE_ROOT; };
   A0000000000000000000002A = {isa = PBXBuildFile; fileRef = A00000000000000000000027; };
+  A0000000000000000000002B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechnologyCalculatorView.swift; sourceTree = "<group>"; };
+  A0000000000000000000002C = {isa = PBXBuildFile; fileRef = A0000000000000000000002B; };
  };
  rootObject = A0000000000000000000000E;
 }
