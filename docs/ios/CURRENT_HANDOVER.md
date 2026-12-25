@@ -1,6 +1,6 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M2 Technology implementation prepared; native acceptance pending · **App:** 0.3.0 (build 4)
+**Date:** 2026-12-25 · **Milestone:** M2 accepted; M3 next · **App:** 0.3.0 (build 4)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
@@ -58,10 +58,12 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 |---|---|---|
 | M0 | Audit, architecture, project setup, native build and acceptance | Complete (extended QA deferred to M6 by Marcel) |
 | M1 | Data schemas, loaders, validation, stable IDs, fixtures | Complete |
-| M2 | Technology parity including modifiers/import/export, UI | Implementation prepared; native tests and acceptance pending |
+| M2 | Technology parity including modifiers/import/export, UI | Complete (17/17 native tests and manual acceptance) |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Open |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Open |
-| M5 | Profiles, persistence, updates, migration, backup/restore, dashboard | Open |
+| M5 | Profiles, persistence, updates, migration, backup/restore | Open |
+| M5.1 | Home progress dashboard for research and building targets; remaining stages, resources and work time; move catalog diagnostics to Settings | Planned (Marcel approved) |
+| M5.2 | Contextual input help for titles, VIP, guild, skills, modifiers etc.; verified in-game location, value, units, effect, update guidance and optional authorized screenshots; all seven locales | Planned (Marcel approved) |
 | M6 | Quality, accessibility, localization, performance, CI | Open |
 | M7 | Signing, rights audit, TestFlight, release candidate | Open |
 
@@ -144,3 +146,7 @@ Alpha after native three-tool core and local progress persistence. Beta after im
 - Set one or more exact modifiers, switch Queue 1/2 with different Field Lab values, verify total time changes; toggle Squad 4 and observe overall totals change without altering its own tree subtotal.
 - Export legacy level-only JSON, change a level, import saved file and confirm replacement; verify imported level returns, modifiers unchanged. Cancel a destructive reset and verify no change; use a scratch test state before testing reset/max controls.
 - Confirm app remains functional offline. Report actual manual results; M2 stays open until native tests and acceptance.
+
+### M2 acceptance record
+
+- 2026-12-25: Marcel confirmed Xcode build successful, 17/17 Swift tests and all nine manual checks passed. M2 accepted. M3 was briefly paused to discuss home dashboard and contextual modifier help; both added to roadmap and Marcel authorized continuation. No unverified game paths or screenshot assets will be invented.
