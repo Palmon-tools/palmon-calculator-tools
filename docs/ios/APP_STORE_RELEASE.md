@@ -83,7 +83,8 @@ Capture from actual supported iPhone and iPad simulators in the currently accept
 ## Review checklist
 
 - [x] Internal beta QA (owner reported all checks passed): iPhone device, offline restart, web parity, resources M/B, profiles, backup/restore, language picker, help screenshots, catalog update, scrolling.
-- [ ] Build 22 native preflight and inspect archive Info.plist for ITSAppUsesNonExemptEncryption=false. App currently uses Apple OS HTTPS and integrity hashes, not custom encryption; re-evaluate if functionality changes.
+- [x] Build 22 native preflight passed (56/56 XCTest, Release simulator build and compiled Info.plist check).
+- [ ] Inspect signed device archive Info.plist for ITSAppUsesNonExemptEncryption=false. App currently uses Apple OS HTTPS and integrity hashes, not custom encryption; re-evaluate if functionality changes.
 - [ ] Legal: clarify broader App Store and external TestFlight rights, as publisher response specifically addresses nonprofit community sharing and screenshots. Data, extracted icons and translations also need confirmation.
 - [ ] Operator/website: check whether address publication is required, complete GitHub Pages/provider processing, privacy law and legal notice requirements, determine EU trader status based on actual activity (not merely free price).
 - [ ] Complete actual privacy policy, approve and deploy pages; verify live URLs and add in-app privacy policy link.
@@ -101,3 +102,5 @@ Apple references:
 - https://www.gesetze-im-internet.de/ddg/__5.html
 
 Build 22 preflight status: first Mac run reported 264 building parity assertions due to impossible synthetic dropdown values. Corrected test fixtures and validation only; rerun required. Do not archive or upload until the full preflight succeeds.
+
+Build 22 retest: Mac log confirms 56 XCTest tests, 0 failures; Release simulator build succeeded using Xcode 26.2/iOS Simulator SDK 26.2, arm64 and x86_64; privacy manifest lint and compiled-resource checks passed. No device archive or distribution performed. AppIntents extraction warning reflects no linked AppIntents framework. Next: capture genuine store screenshots, finalize privacy/rights and validate signed archive.

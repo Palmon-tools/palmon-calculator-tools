@@ -63,3 +63,7 @@ Build 21 is the current internal test. Build 22 is prepared in source only and a
 Owner reports all manual internal checks passed. Build 22 may now proceed to native preflight on Mac; keep current TestFlight build until the new archive has been validated. Build 21 was internal-only. For any later external group or store submission the uploaded build must be eligible for that distribution, and owner approval and rights/privacy gates remain required. See STORE_SCREENSHOTS.md for screenshot preparation.
 
 Build 22 first preflight failed in the building parity fixture due to nonselectable synthetic values. Fixture generator now validates inputs against pinned web selectors, XCTest checks normalization, and calculation source is unchanged. Repeat the full preflight on Mac; 56/56 XCTest and Release simulator verification required.
+
+## Build 22 — native preflight passed
+
+Owner supplied Mac log (25 Dec 2026): 56 XCTest tests, zero failures, all suites passed. Unsigned Release simulator build succeeded with Xcode 26.2/iOS Simulator SDK 26.2; compiled assets, privacy manifest lint and export compliance flag passed. AppIntents metadata extraction skipped because no AppIntents framework is linked. This is native simulator preflight, not a signed device archive or approval of external distribution. Proceed to genuine App Store screenshot capture (STORE_SCREENSHOTS.md), then legal/privacy gates and archive validation.
