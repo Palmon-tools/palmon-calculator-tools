@@ -110,7 +110,7 @@ struct BuildingCalculatorView: View {
     private var filtered:[BuildingInstance] {
         model.calculator.instances.filter {
             (!hideDone || model.current($0) < model.target($0)) &&
-            (query.isEmpty || $0.building.displayName.localizedCaseInsensitiveContains(query) || $0.id.localizedCaseInsensitiveContains(query))
+            (query.isEmpty || GameText.matches($0.building.displayName, query) || $0.id.localizedCaseInsensitiveContains(query))
         }
     }
     var body: some View {
@@ -142,7 +142,7 @@ struct BuildingCalculatorView: View {
                         BuildingDetailView(model:model,item:item)
                     } label: {
                         VStack(alignment:.leading,spacing:4) {
-                            Text(verbatim:item.building.displayName + (item.slot>1 ? " #\(item.slot)" : "")).font(.headline)
+                            HStack { CatalogIcon(folder: "building_icons", asset: item.building.iconSpritePath, fallback: "building.2"); Text(verbatim:GameText.name(item.building.displayName) + (item.slot>1 ? " #\(item.slot)" : "")).font(.headline) }
                             Text(verbatim:"\(decimalText(model.current(item))) → \(decimalText(model.target(item)))").foregroundStyle(.secondary)
                             if let subtotal=model.snapshot?.instances[item.id] {
                                 Text(verbatim:timeText(Double(subtotal.adjustedTimeSeconds))).font(.caption).foregroundStyle(.secondary)
@@ -205,6 +205,7 @@ private struct BuildingDetailView:View {
     }
     var body:some View {
         List {
+            CatalogHeading(name: item.building.displayName, folder: "building_icons", asset: item.building.iconSpritePath, fallback: "building.2")
             Section {
                 picker("Current level",target:false)
                 picker("Target level",target:true)
@@ -224,14 +225,14 @@ private struct BuildingDetailView:View {
                             if !level.prerequisiteBuildings.isEmpty {
                                 Text("Requirements").font(.caption.bold())
                                 ForEach(Array(level.prerequisiteBuildings.enumerated()),id:\.offset) { _,req in
-                                    Text(verbatim:"\(req.displayName) · \(req.atLevel)").font(.caption)
+                                    Text(verbatim:"\(GameText.name(req.displayName)) · \(req.atLevel)").font(.caption)
                                 }
                             }
                         } label: { Text(verbatim:level.levelLabel) }
                     }
                 }
             }
-        }.navigationTitle(item.building.displayName + (item.slot>1 ? " #\(item.slot)" : ""))
+        }.navigationTitle(GameText.name(item.building.displayName) + (item.slot>1 ? " #\(item.slot)" : ""))
     }
 }
 private struct BuildingTotalsView:View {
@@ -241,7 +242,7 @@ private struct BuildingTotalsView:View {
             ForEach(totals.rawResources.keys.sorted(),id:\.self) { key in
                 if let raw=totals.rawResources[key],let net=totals.adjustedResources[key] {
                     HStack {
-                        Text(verbatim:key == "resource_42" ? "Pharaoh Coin" : key)
+                        Text(verbatim:GameText.name(key == "resource_42" ? "Pharaoh Coin" : key))
                         Spacer()
                         VStack(alignment:.trailing) {
                             ResourceAmountText(amount:net)

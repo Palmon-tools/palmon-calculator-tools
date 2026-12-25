@@ -1,16 +1,16 @@
 # Palmon Tools — iOS
 
-Native, noncommercial iPhone/iPad companion. M2 preview (v0.3.0, build 4). The technology calculator is implemented and awaiting native acceptance; building/fate calculators and multiple profiles remain future milestones.
+Native, noncommercial iPhone/iPad companion. M4.1 preview (v0.5.1, build 8). All three calculators are implemented and M4.1 awaits native acceptance; multiple profiles remain a future milestone.
 
 ## Open in Xcode
 
 1. Clone the existing repository (or use your clean local checkout).
-2. Fetch and check out branch `feature/ios-m4-achievements`; never copy these files into main directly.
+2. Fetch and check out branch `feature/ios-m4-1-assets-localization`; never copy these files into main directly.
 3. Verify that the branch includes `ios/` and `docs/ios/` at the repository root.
 4. Open `ios/PalmonTools.xcodeproj`. Select the shared **PalmonTools** scheme and an installed iOS 17+ simulator. Build/run.
 5. For a real device, select your Apple development team in Signing & Capabilities and use a unique development bundle ID. The checked-in ID `com.example.palmontools` is a placeholder, not a production decision.
 
-The project uses the iOS 17 deployment target and Swift 5.9 language features; an appropriate Xcode/iOS SDK is required. No external Swift package dependencies. The exact Xcode version must be recorded after a successful build. No production signing, app icon or game artwork is embedded. The three root catalog JSONs are copied by Xcode as resources; data files are not duplicated in git.
+The project uses the iOS 17 deployment target and Swift 5.9 language features; an appropriate Xcode/iOS SDK is required. No external Swift package dependencies. The exact Xcode version must be recorded after a successful build. No production signing or app icon is embedded. Build 8 bundles existing repository icons for development; release rights remain subject to review. The three root catalog JSONs are copied by Xcode as resources; data files are not duplicated in git.
 
 ## Checks from repo root
 
@@ -34,7 +34,7 @@ Close the project, fetch the branch with `git pull --ff-only`, reopen Xcode, res
 
 ## M1 languages
 
-English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Thai are selectable via the system app language. Translation review and in-app language preference are deferred to M6. The game catalog retains source names.
+English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Thai are selectable via the system app language. Translation review and in-app language preference are deferred to M6. The canonical game catalog retains source names. Build 8 adds provisional display translations and original-name search.
 
 ## Technology reference tests
 
@@ -48,4 +48,8 @@ Build 6: compact time format now matches web; tap time totals to see the full el
 
 ## Achievement reference tests (M4)
 
-Run `node ios/Scripts/generate_fate_fixtures.cjs` to recreate nine pinned Web scenarios, including 39 per-Fate results each, totals and filters. Expected native package suite: 33 XCTest cases. Stage progress is atomically saved and can be manually imported/exported as a group-ID-to-stage JSON object (same shape as web localStorage). Build 7 native acceptance pending.
+Run `node ios/Scripts/generate_fate_fixtures.cjs` to recreate nine pinned Web scenarios, including 39 per-Fate results each, totals and filters. Expected native package suite: 33 XCTest cases. Stage progress is atomically saved and can be manually imported/exported as a group-ID-to-stage JSON object (same shape as web localStorage). Build 7 accepted by Marcel (33/33 XCTest and manual checks).
+
+## M4.1 presentation checks
+
+Run `python3 ios/Scripts/verify_catalog_presentation.py` from the repository root. The check verifies the 600 game-name keys per locale and the existing icon references. See the M4.1 manual acceptance section of CURRENT_HANDOVER. The translations are provisional and not official game text.

@@ -8,11 +8,11 @@
   A00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalmonToolsApp.swift; sourceTree = "<group>"; };
   A00000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PalmonTools.app; sourceTree = BUILT_PRODUCTS_DIR; };
   A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000005, A0000000000000000000001C, A00000000000000000000006); sourceTree = "<group>"; };
-  A00000000000000000000005 = {isa = PBXGroup; children = (A00000000000000000000002, A0000000000000000000002B, A0000000000000000000002D, A0000000000000000000002F, A00000000000000000000017); path = App; sourceTree = "<group>"; };
+  A00000000000000000000005 = {isa = PBXGroup; children = (A00000000000000000000002, A0000000000000000000002B, A0000000000000000000002D, A0000000000000000000002F, A00000000000000000000031, A00000000000000000000017); path = App; sourceTree = "<group>"; };
   A00000000000000000000006 = {isa = PBXGroup; children = (A00000000000000000000003); name = Products; sourceTree = "<group>"; };
-  A00000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001, A0000000000000000000002C, A0000000000000000000002E, A00000000000000000000030); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001, A0000000000000000000002C, A0000000000000000000002E, A00000000000000000000030, A00000000000000000000032); runOnlyForDeploymentPostprocessing = 0; };
   A00000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000016); runOnlyForDeploymentPostprocessing = 0; };
-  A00000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A0000000000000000000001B, A00000000000000000000028, A00000000000000000000029, A0000000000000000000002A); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A0000000000000000000001B, A00000000000000000000028, A00000000000000000000029, A0000000000000000000002A, A00000000000000000000034, A00000000000000000000036, A00000000000000000000038); runOnlyForDeploymentPostprocessing = 0; };
   A0000000000000000000000A = {
    isa = PBXNativeTarget;
    buildConfigurationList = A0000000000000000000000B;
@@ -31,7 +31,7 @@
    name = Debug;
    buildSettings = {
     CODE_SIGN_STYLE = Automatic;
-    CURRENT_PROJECT_VERSION = 7;
+    CURRENT_PROJECT_VERSION = 8;
     GENERATE_INFOPLIST_FILE = YES;
     INFOPLIST_KEY_CFBundleDisplayName = "Palmon Tools";
     INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -41,7 +41,7 @@
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
     IPHONEOS_DEPLOYMENT_TARGET = 17.0;
     LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-    MARKETING_VERSION = 0.5.0;
+    MARKETING_VERSION = 0.5.1;
     ONLY_ACTIVE_ARCH = YES;
     SWIFT_ENABLE_EXPLICIT_MODULES = NO;
     PRODUCT_BUNDLE_IDENTIFIER = com.example.palmontools;
@@ -57,7 +57,7 @@
    name = Release;
    buildSettings = {
     CODE_SIGN_STYLE = Automatic;
-    CURRENT_PROJECT_VERSION = 7;
+    CURRENT_PROJECT_VERSION = 8;
     GENERATE_INFOPLIST_FILE = YES;
     INFOPLIST_KEY_CFBundleDisplayName = "Palmon Tools";
     INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -67,7 +67,7 @@
     "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
     IPHONEOS_DEPLOYMENT_TARGET = 17.0;
     LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-    MARKETING_VERSION = 0.5.0;
+    MARKETING_VERSION = 0.5.1;
     PRODUCT_BUNDLE_IDENTIFIER = com.example.palmontools;
     PRODUCT_NAME = "$(TARGET_NAME)";
     SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -97,7 +97,7 @@
   A00000000000000000000014 = {isa = XCLocalSwiftPackageReference; relativePath = Packages/PalmonCore; };
   A00000000000000000000015 = {isa = XCSwiftPackageProductDependency; package = A00000000000000000000014; productName = PalmonCore; };
   A00000000000000000000016 = {isa = PBXBuildFile; productRef = A00000000000000000000015; };
-  A00000000000000000000017 = {isa = PBXGroup; children = (A00000000000000000000018, A00000000000000000000025, A00000000000000000000026, A00000000000000000000027); path = Resources; sourceTree = "<group>"; };
+  A00000000000000000000017 = {isa = PBXGroup; children = (A00000000000000000000018, A00000000000000000000025, A00000000000000000000026, A00000000000000000000027, A00000000000000000000033, A00000000000000000000035, A00000000000000000000037); path = Resources; sourceTree = "<group>"; };
   A00000000000000000000018 = {isa = PBXVariantGroup; children = (A00000000000000000000019, A0000000000000000000001A, A0000000000000000000001E, A0000000000000000000001F, A00000000000000000000020, A00000000000000000000021, A00000000000000000000022); name = Localizable.strings; sourceTree = "<group>"; };
   A00000000000000000000019 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
   A0000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -120,6 +120,15 @@
   A0000000000000000000002E = {isa = PBXBuildFile; fileRef = A0000000000000000000002D; };
   A0000000000000000000002F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FateCalculatorView.swift; sourceTree = "<group>"; };
   A00000000000000000000030 = {isa = PBXBuildFile; fileRef = A0000000000000000000002F; };
+
+  A00000000000000000000031 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogPresentation.swift; sourceTree = "<group>"; };
+  A00000000000000000000032 = {isa = PBXBuildFile; fileRef = A00000000000000000000031; };
+  A00000000000000000000033 = {isa = PBXFileReference; lastKnownFileType = folder; name = tech_icons; path = "../tech_icons"; sourceTree = SOURCE_ROOT; };
+  A00000000000000000000034 = {isa = PBXBuildFile; fileRef = A00000000000000000000033; };
+  A00000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = folder; name = building_icons; path = "../building_icons"; sourceTree = SOURCE_ROOT; };
+  A00000000000000000000036 = {isa = PBXBuildFile; fileRef = A00000000000000000000035; };
+  A00000000000000000000037 = {isa = PBXFileReference; lastKnownFileType = folder; name = palmon_icons; path = "../palmon_icons"; sourceTree = SOURCE_ROOT; };
+  A00000000000000000000038 = {isa = PBXBuildFile; fileRef = A00000000000000000000037; };
  };
  rootObject = A0000000000000000000000E;
 }

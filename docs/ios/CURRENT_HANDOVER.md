@@ -1,15 +1,15 @@
 # Palmon Tools — CURRENT_HANDOVER
 
-**Date:** 2026-12-25 · **Milestone:** M4 accepted; M5 next · **App:** 0.5.0 (build 7)
+**Date:** 2026-12-25 · **Milestone:** M4.1 ready for native acceptance; M5 paused · **App:** 0.5.1 (build 8)
 **Repository:** Palmon-tools/palmon-calculator-tools
 **Verified source commit:** `9f5875bd8f99fe1b595d5944b5989d973241b4f3`
 **Source tree:** `e340ae37407c5d7899580059f79322f28ff131f5`
-**Branch:** `feature/ios-m4-achievements` (based on accepted M3 branch; main untouched)
+**Branch:** `feature/ios-m4-1-assets-localization` (based on accepted M4; main untouched)
 **Remote status:** branch creation initially returned HTTP 403. After Marcel reconnected GitHub through the web browser, branch creation succeeded. The foundation and Build 2 fix are committed on the separate M0 branch. M1 uses a milestone branch based on that accepted commit. Main remains unchanged. Marcel confirmed the Xcode build and all eight primary manual smoke checks passed on 2026-12-25. Standalone Swift package tests passed (3/3). Marcel accepted M0 and explicitly moved extended device, accessibility and language checks to M6.
 
 ## Product decisions
 
-Approved by Marcel: same repository (separate ios directory and branch); app display name **Palmon Tools**, allowing future tools; proposed native architecture, iOS 17+, adaptive iPhone/iPad, multilingual UI (English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, Thai; confirmed initial scope, Vietnamese and Indonesian excluded), local Codable persistence, GitHub dataset distribution with validated offline fallback, no backend and no monetization. Final bundle ID, signing team, public support contact and distribution rights are open. Placeholder bundle ID is **com.example.palmontools**, not suitable for distribution. No publisher assets copied into the app. User reported noncommercial image permission; written scope must be confirmed for redistribution, data, branding and App Store before release.
+Approved by Marcel: same repository (separate ios directory and branch); app display name **Palmon Tools**, allowing future tools; proposed native architecture, iOS 17+, adaptive iPhone/iPad, multilingual UI (English, German, Japanese, Korean, Simplified Chinese, Traditional Chinese, Thai; confirmed initial scope, Vietnamese and Indonesian excluded), local Codable persistence, GitHub dataset distribution with validated offline fallback, no backend and no monetization. Final bundle ID, signing team, public support contact and distribution rights are open. Placeholder bundle ID is **com.example.palmontools**, not suitable for distribution. No publisher assets were copied in M0–M4. M4.1 bundles existing repository icons for development; user reported noncommercial image permission; written scope must be confirmed for redistribution, data, branding and App Store before release.
 
 ## M0 delivered
 
@@ -61,8 +61,8 @@ Environment Linux, Python 3.12.16, Node 24.24.0, Git 2.56.1; Swift/Xcode absent.
 | M2 | Technology parity including modifiers/import/export, UI | Complete (17/17 native tests and manual acceptance) |
 | M3 | Buildings parity, cross-tool tech bonuses, targets, import/export | Complete (Build 6 accepted by Marcel) |
 | M4 | Fates stages, bonuses, filtering, required Palmon, UI | Complete (33/33 tests and manual acceptance) |
-| M4.1 | Existing authorized icons and verified official game-content translations | Planned; Marcel requested M5 first (art rights and official translation sources to verify) |
-| M5 | Profiles, persistence, updates, migration, backup/restore | Open |
+| M4.1 | Existing repository icons and provisional game-name translations | Implemented; awaiting native acceptance; official name review deferred |
+| M5 | Profiles, persistence, updates, migration, backup/restore | Paused until M4.1 accepted |
 | M5.1 | Home progress dashboard for research and building targets; remaining stages, resources and work time; move catalog diagnostics to Settings | Planned (Marcel approved) |
 | M5.2 | Contextual input help for titles, VIP, guild, skills, modifiers etc.; verified in-game location, value, units, effect, update guidance and optional authorized screenshots; all seven locales | Planned (Marcel approved) |
 | M6 | Quality, accessibility, localization, performance, CI | Open |
@@ -215,3 +215,20 @@ Marcel supplied app screenshot: Armigo Hut 31.1 → 35, displayed net 359d 5h 20
 ### M4 acceptance
 
 - 2026-12-25: Marcel confirmed Xcode build successful, 33/33 Swift tests and all manual checks passed. M4 accepted. Marcel requested M5 next. Existing Palmon/building/technology images and official translations remain M4.1 follow-up; no new game artwork or unsupported official translation claims.
+
+
+## M4.1 — offline icons and provisional game names (Build 8)
+
+- Marcel corrected the milestone order: M4.1 before M5. He approved provisional translations followed by comparison with the game. Existing M4 acceptance is preserved. M5 implementation and branch publication are paused.
+- App reuses the repository's existing PNG directories through Xcode folder references, with no copied or generated art files in git. Research trees and technology rows/details, building rows/details, required Palmon list thumbnails/detail rows. All 19 tree, 448 tech, 43 building and 100 required-Palmon icon references resolve in the verified Git tree. Building icon is per type, not guessed per level. Missing resources use a neutral SF Symbol. No network lookup.
+- 600 distinct catalog names in each of seven locale files: English source names, provisional German, Japanese, Korean, Simplified Chinese, Traditional Chinese and Thai. All 39 Fate names and 38 distinct Fate stat names, all research trees/technologies and building names, known named resources and upgrade tokens. Proper names and unknown resource IDs remain unchanged. No official translation claim. Original English entity names shown in detail for comparison; search matches both original and displayed text. Future official verification remains required. Modifier labels and contextual input help remain planned M5.2.
+- Calculation implementations, canonical JSON data, golden fixtures, saved IDs, exports and website unchanged. No migration needed; existing app bundle ID and progress stores unchanged. Asset redistribution/App Store rights require final M7 confirmation.
+- Verified here: canonical data validation, three byte-identical regenerated web pages and 13/13 smoke checks. Presentation validator checks localization-key coverage, icon references and project structure. Xcode and Swift unavailable in this environment; native build, actual PNG rendering and 33 XCTest cases still require Mac verification.
+
+### M4.1 manual acceptance
+
+1. Switch to feature/ios-m4-1-assets-localization, run the presentation validator and Swift package tests (33 expected). Build/run in Xcode and check Settings version 0.5.1 build 8.
+2. Open research trees, technology list/detail and building list/detail; check icons load correctly and original names are visible in details. In achievements, check all required Palmon icons and names for one 4-Palmon group, including an evolution condition.
+3. In German, check that achievement names, resources and bonus terms are localized. Search a German title and its English source name; both must find the same entry. Switch to English and at least one Asian locale to confirm localized content and layout. The remaining exhaustive locale review belongs to M6.
+4. Restart offline and confirm icons load, existing progress persists, and research/building/Fate totals stay identical to Build 7 for the same values. Check resource formatting M/B remains unchanged.
+5. Approve M4.1 before beginning M5. Final official terminology and image rights validation remain release gates.

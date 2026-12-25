@@ -79,7 +79,11 @@ struct FateCalculatorView:View {
     @State private var exporting=false
     @State private var document=FateDocument()
     private var rows:[Fate] {
-        model.calculator.filtered(model.progress,showHidden:showHidden,hideDone:hideDone,query:query)
+        model.calculator.filtered(model.progress,showHidden:showHidden,hideDone:hideDone,query:"").filter { fate in
+            GameText.matches(fate.name, query) ||
+            fate.heroes.contains { GameText.matches($0.name, query) } ||
+            fate.levels.contains { level in level.stats.contains { GameText.matches($0.name, query) } }
+        }
     }
     private var snapshot:FateSnapshot? { showHidden ? model.fullSnapshot : model.visibleSnapshot }
     var body:some View {
@@ -109,7 +113,12 @@ struct FateCalculatorView:View {
                     } label: {
                         HStack(alignment:.top) {
                             VStack(alignment:.leading,spacing:4) {
-                                Text(verbatim:fate.name).font(.headline)
+                                Text(verbatim:GameText.name(fate.name)).font(.headline)
+                                HStack(spacing: 3) {
+                                    ForEach(Array(fate.heroes.prefix(4).enumerated()), id: \.offset) { _, hero in
+                                        CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 32, fallback: "pawprint")
+                                    }
+                                }
                                 if fate.hidden { Text("Unreleased").font(.caption).foregroundStyle(.orange) }
                                 Text(verbatim:fate.heroes.map(\.name).joined(separator:" · ")).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                             }
@@ -163,6 +172,9 @@ private struct FateDetailView:View {
     private var st:Int {model.calculator.stage(fate,model.progress)}
     var body:some View {
         List {
+            if GameText.name(fate.name) != fate.name {
+                Text(verbatim:fate.name).font(.caption).foregroundStyle(.secondary)
+            }
             if let error=model.errorMessage {Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled)}
             if fate.hidden {Text("Unreleased achievement (hidden in game data)").foregroundStyle(.orange)}
             Section {
@@ -175,6 +187,7 @@ private struct FateDetailView:View {
             Section("Required Palmon") {
                 ForEach(Array(fate.heroes.enumerated()),id:\.offset) { _,hero in
                     HStack {
+                        CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 52, fallback: "pawprint")
                         Text(verbatim:hero.name)
                         Spacer()
                         if hero.evo>0 {LabeledContent("Evolution",value:hero.evo.formatted()).fixedSize()}
@@ -229,12 +242,12 @@ private struct FateDetailView:View {
                     }
                 }
             }
-        }.navigationTitle(fate.name)
+        }.navigationTitle(GameText.name(fate.name))
     }
     private func requirement(_ req:FatePrerequisite)->some View {
         HStack {
             VStack(alignment:.leading) {
-                Text(verbatim:req.name)
+                Text(verbatim:GameText.name(req.name))
                 LabeledContent("Required stage",value:req.stage).font(.caption)
             }
             Spacer()
@@ -250,7 +263,7 @@ private struct FateCostView:View {
         ForEach(costs.keys.sorted(),id:\.self) { key in
             LabeledContent {
                 ResourceAmountText(amount:costs[key,default:0])
-            } label:{Text(verbatim:key)}
+            } label:{Text(verbatim:GameText.name(key))}
         }
     }
 }
@@ -274,6 +287,6 @@ private struct FateStatRow:View {
             } else {
                 HStack(spacing:1) {Text(verbatim:"+");ResourceAmountText(amount:value)}
             }
-        } label:{Text(verbatim:name)}
+        } label:{Text(verbatim:GameText.name(name))}
     }
 }
