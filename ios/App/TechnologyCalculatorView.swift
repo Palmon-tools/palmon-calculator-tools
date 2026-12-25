@@ -132,7 +132,7 @@ struct TechnologyCalculatorView: View {
         return model.trees.flatMap { tree in
             tree.techs.filter { tech in
                 (!hideMaxed || model.level(tech) < tech.maxLevel) &&
-                (GameText.matches(tech.displayName, q) || GameText.matches(tree.displayName, q) || tech.nameKey.localizedCaseInsensitiveContains(q))
+                (GameText.matches(tech.displayName, q, key: tech.nameKey) || GameText.matches(tree.displayName, q, key: tree.nameKey) || tech.nameKey.localizedCaseInsensitiveContains(q))
             }
         }
     }
@@ -176,7 +176,7 @@ struct TechnologyCalculatorView: View {
                             TechnologyTreeView(model: model, tree: tree)
                         } label: {
                             VStack(alignment: .leading, spacing: 5) {
-                                HStack { CatalogIcon(folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask"); Text(verbatim: GameText.name(tree.displayName)).font(.headline) }
+                                HStack { CatalogIcon(folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask"); Text(verbatim: GameText.name(tree.displayName, key: tree.nameKey)).font(.headline) }
                                 let complete = tree.techs.filter { model.level($0) >= $0.maxLevel }.count
                                 ProgressView(value: Double(complete), total: Double(max(1, tree.techs.count)))
                                 HStack {
@@ -253,7 +253,7 @@ private struct TechnologyTreeView: View {
 
     var body: some View {
         List {
-            CatalogHeading(name: tree.displayName, folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask")
+            CatalogHeading(name: tree.displayName, key: tree.nameKey, folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask")
             if let error = model.errorMessage { Text(error).font(.footnote).foregroundStyle(.orange) }
             if let totals = model.snapshot?.trees[tree.id] {
                 Section("Remaining total") { TechnologyTotalsView(totals: totals) }
@@ -272,7 +272,7 @@ private struct TechnologyTreeView: View {
                     if !tree.unlockBuildingsAnyOf.isEmpty {
                         Text("Any of the following buildings").font(.caption).foregroundStyle(.secondary)
                         ForEach(Array(tree.unlockBuildingsAnyOf.enumerated()), id: \.offset) { _, p in
-                            Text(verbatim: "\(GameText.name(p.displayName)) · Lv. \(p.atLevel)")
+                            Text(verbatim: "\(GameText.name(p.displayName, key: p.nameKey)) · Lv. \(p.atLevel)")
                         }
                     }
                     if tree.openDayAfter > 0 {
@@ -294,7 +294,7 @@ private struct TechnologyTreeView: View {
                 }
             }
         }
-        .navigationTitle(GameText.name(tree.displayName))
+        .navigationTitle(GameText.name(tree.displayName, key: tree.nameKey))
         .toolbar {
             Menu {
                 Button("Max tree levels", role: .destructive) { maxAction = true; confirm = true }
@@ -317,7 +317,7 @@ private struct TechnologyRow: View {
         VStack(alignment: .leading, spacing: 8) {
             NavigationLink { TechnologyDetailView(model: model, tech: tech) } label: {
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack { CatalogIcon(folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask"); Text(verbatim: GameText.name(tech.displayName)).font(.headline) }
+                    HStack { CatalogIcon(folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask"); Text(verbatim: GameText.name(tech.displayName, key: tech.nameKey)).font(.headline) }
                     if let totals = model.snapshot?.technologies[tech.id] {
                         Text(timeText(totals.adjustedTimeSeconds)).font(.caption).foregroundStyle(.secondary)
                     }
@@ -347,7 +347,7 @@ private struct TechnologyDetailView: View {
     let tech: Technology
     var body: some View {
         List {
-            CatalogHeading(name: tech.displayName, folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask")
+            CatalogHeading(name: tech.displayName, key: tech.nameKey, folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask")
             if let error = model.errorMessage { Text(error).font(.footnote).foregroundStyle(.orange) }
             Section {
                 Picker("Current level", selection: Binding(
@@ -373,17 +373,17 @@ private struct TechnologyDetailView: View {
                         if !level.prerequisiteBuildings.isEmpty || !level.prerequisiteTechs.isEmpty {
                             Text("Requirements").font(.subheadline.bold())
                             ForEach(Array(level.prerequisiteBuildings.enumerated()), id: \.offset) { _, p in
-                                Text(verbatim: "\(GameText.name(p.displayName)) · Lv. \(p.atLevel)").font(.caption)
+                                Text(verbatim: "\(GameText.name(p.displayName, key: p.nameKey)) · Lv. \(p.atLevel)").font(.caption)
                             }
                             ForEach(Array(level.prerequisiteTechs.enumerated()), id: \.offset) { _, p in
-                                Text(verbatim: "\(GameText.name(p.displayName)) · Lv. \(p.atLevel)").font(.caption)
+                                Text(verbatim: "\(GameText.name(p.displayName, key: p.nameKey)) · Lv. \(p.atLevel)").font(.caption)
                             }
                         }
                     }.padding(.vertical, 4)
                 }
             }
         }
-        .navigationTitle(GameText.name(tech.displayName))
+        .navigationTitle(GameText.name(tech.displayName, key: tech.nameKey))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

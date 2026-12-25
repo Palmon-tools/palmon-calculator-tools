@@ -3,13 +3,15 @@ import UIKit
 
 // Presentation only: canonical source names and all calculation/persistence IDs remain unchanged.
 enum GameText {
-    static func name(_ source: String) -> String {
-        NSLocalizedString("game." + source, tableName: nil, bundle: .main, value: source, comment: "Provisional game name")
+    static func name(_ source: String, key: String? = nil) -> String {
+        let fallback = NSLocalizedString("game." + source, tableName: nil, bundle: .main, value: source, comment: "Catalog display name")
+        guard let key else { return fallback }
+        return NSLocalizedString("game.id." + key, tableName: nil, bundle: .main, value: fallback, comment: "Game-provided identifier")
     }
 
-    static func matches(_ source: String, _ query: String) -> Bool {
+    static func matches(_ source: String, _ query: String, key: String? = nil) -> Bool {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        return q.isEmpty || source.localizedCaseInsensitiveContains(q) || name(source).localizedCaseInsensitiveContains(q)
+        return q.isEmpty || source.localizedCaseInsensitiveContains(q) || name(source, key: key).localizedCaseInsensitiveContains(q)
     }
 }
 
@@ -36,6 +38,7 @@ struct CatalogIcon: View {
 
 struct CatalogHeading: View {
     let name: String
+    let key: String
     let folder: String
     let asset: String
     var fallback: String = "photo"
@@ -44,8 +47,8 @@ struct CatalogHeading: View {
         HStack(spacing: 12) {
             CatalogIcon(folder: folder, asset: asset, size: 64, fallback: fallback)
             VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: GameText.name(name)).font(.headline)
-                if GameText.name(name) != name {
+                Text(verbatim: GameText.name(name, key: key)).font(.headline)
+                if GameText.name(name, key: key) != name {
                     Text(verbatim: name).font(.caption).foregroundStyle(.secondary)
                 }
             }

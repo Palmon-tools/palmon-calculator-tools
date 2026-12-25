@@ -65,7 +65,7 @@ private enum FateAction {
     }
 }
 private func stageLabel(_ stage:Int)->String {
-    FateCalculator.roman[min(6,max(0,stage))]
+    GameText.name(FateCalculator.roman[min(6,max(0,stage))], key: "common_stage_\(min(6,max(0,stage)))_title")
 }
 
 struct FateCalculatorView:View {
@@ -80,8 +80,8 @@ struct FateCalculatorView:View {
     @State private var document=FateDocument()
     private var rows:[Fate] {
         model.calculator.filtered(model.progress,showHidden:showHidden,hideDone:hideDone,query:"").filter { fate in
-            GameText.matches(fate.name, query) ||
-            fate.heroes.contains { GameText.matches($0.name, query) } ||
+            GameText.matches(fate.name, query, key: "fate_group_\(fate.group)") ||
+            fate.heroes.contains { GameText.matches($0.name, query, key: "hero_\($0.id)") } ||
             fate.levels.contains { level in level.stats.contains { GameText.matches($0.name, query) } }
         }
     }
@@ -104,7 +104,7 @@ struct FateCalculatorView:View {
                 }
             }
             Section("Achievements") {
-                Toggle("Show unreleased achievements",isOn:$showHidden)
+                Toggle("Show achievements hidden in source data",isOn:$showHidden)
                 Toggle("Hide stage VI",isOn:$hideDone)
                 if rows.isEmpty { Text("No matching achievements").foregroundStyle(.secondary) }
                 ForEach(rows) { fate in
@@ -113,14 +113,14 @@ struct FateCalculatorView:View {
                     } label: {
                         HStack(alignment:.top) {
                             VStack(alignment:.leading,spacing:4) {
-                                Text(verbatim:GameText.name(fate.name)).font(.headline)
+                                Text(verbatim:GameText.name(fate.name, key: "fate_group_\(fate.group)")).font(.headline)
                                 HStack(spacing: 3) {
                                     ForEach(Array(fate.heroes.prefix(4).enumerated()), id: \.offset) { _, hero in
                                         CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 32, fallback: "pawprint")
                                     }
                                 }
-                                if fate.hidden { Text("Unreleased").font(.caption).foregroundStyle(.orange) }
-                                Text(verbatim:fate.heroes.map(\.name).joined(separator:" · ")).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                if fate.hidden { Text("Hidden in source data").font(.caption).foregroundStyle(.orange) }
+                                Text(verbatim:fate.heroes.map { GameText.name($0.name, key: "hero_\($0.id)") }.joined(separator:" · ")).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                             }
                             Spacer(minLength:8)
                             let st=model.calculator.stage(fate,model.progress)
@@ -162,7 +162,7 @@ struct FateCalculatorView:View {
                 case .imported(let p):model.commit(p)
                 }
             }
-        } message:{_ in Text("This changes all saved achievement stages, including unreleased achievements.")}
+        } message:{_ in Text("This changes all saved achievement stages, including achievements hidden in source data.")}
     }
 }
 
@@ -172,11 +172,11 @@ private struct FateDetailView:View {
     private var st:Int {model.calculator.stage(fate,model.progress)}
     var body:some View {
         List {
-            if GameText.name(fate.name) != fate.name {
+            if GameText.name(fate.name, key: "fate_group_\(fate.group)") != fate.name {
                 Text(verbatim:fate.name).font(.caption).foregroundStyle(.secondary)
             }
             if let error=model.errorMessage {Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled)}
-            if fate.hidden {Text("Unreleased achievement (hidden in game data)").foregroundStyle(.orange)}
+            if fate.hidden {Text("Hidden in source data; in-game availability unverified").foregroundStyle(.orange)}
             Section {
                 Picker("Current stage",selection:Binding(get:{st},set:{model.setStage(fate,$0)})) {
                     Text("Not activated").tag(0)
@@ -188,7 +188,12 @@ private struct FateDetailView:View {
                 ForEach(Array(fate.heroes.enumerated()),id:\.offset) { _,hero in
                     HStack {
                         CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 52, fallback: "pawprint")
-                        Text(verbatim:hero.name)
+                        VStack(alignment: .leading) {
+                            Text(verbatim:GameText.name(hero.name, key: "hero_\(hero.id)"))
+                            if GameText.name(hero.name, key: "hero_\(hero.id)") != hero.name {
+                                Text(verbatim:hero.name).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
                         Spacer()
                         if hero.evo>0 {LabeledContent("Evolution",value:hero.evo.formatted()).fixedSize()}
                     }
@@ -236,19 +241,19 @@ private struct FateDetailView:View {
                         if let req=level.requiresFate {requirement(req)}
                     } label: {
                         HStack {
-                            Text(verbatim:level.stage).font(.headline)
+                            Text(verbatim:stageLabel(level.quality)).font(.headline)
                             if st==level.quality {Text("Current stage").font(.caption).foregroundStyle(.green)}
                         }
                     }
                 }
             }
-        }.navigationTitle(GameText.name(fate.name))
+        }.navigationTitle(GameText.name(fate.name, key: "fate_group_\(fate.group)"))
     }
     private func requirement(_ req:FatePrerequisite)->some View {
         HStack {
             VStack(alignment:.leading) {
                 Text(verbatim:GameText.name(req.name))
-                LabeledContent("Required stage",value:req.stage).font(.caption)
+                LabeledContent("Required stage",value:stageLabel(FateCalculator.roman.firstIndex(of:req.stage) ?? 0)).font(.caption)
             }
             Spacer()
             Image(systemName:model.calculator.prerequisiteMet(req,model.progress) ? "checkmark.circle.fill" : "exclamationmark.circle")

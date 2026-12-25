@@ -279,7 +279,7 @@ private struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Section("Game names") {
-                Text("Game name translations are provisional. Original names remain available for comparison.").foregroundStyle(.secondary)
+                Text("Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison.").foregroundStyle(.secondary)
             }
             Section("Privacy") {
                 Text("This preview does not use a game account, analytics or a backend.")
