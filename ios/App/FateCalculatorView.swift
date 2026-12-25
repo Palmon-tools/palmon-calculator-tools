@@ -88,11 +88,11 @@ struct FateCalculatorView:View {
                     LabeledContent("Achievement power") { ResourceAmountText(amount:totals.power) }
                     FateCostView(costs:totals.remaining)
                     Text("Totals include all selected available achievements, independent of search and completion filters.").font(.caption).foregroundStyle(.secondary)
-                }
+                }.palmonRows()
                 Section("Total bonuses") {
                     if totals.stats.isEmpty { Text("No achievement activated yet.").foregroundStyle(.secondary) }
                     else { FateStatsView(stats:totals.stats) }
-                }
+                }.palmonRows()
             }
             Section("Achievements") {
                 Toggle("Hide stage VI",isOn:$hideDone)
@@ -114,11 +114,11 @@ struct FateCalculatorView:View {
                             Spacer(minLength:8)
                             let st=model.calculator.stage(fate,model.progress)
                             if st==0 { Text("Not activated").font(.caption).foregroundStyle(.secondary) }
-                            else { Text(verbatim:stageLabel(st)).font(.headline.monospacedDigit()).foregroundStyle(st==6 ? Color.green : Color.purple) }
+                            else { Text(verbatim:stageLabel(st)).font(.headline.monospacedDigit()).foregroundStyle(st==6 ? Color.green : PalmonTheme.violet) }
                         }
                     }
                 }
-            }
+            }.palmonRows()
             Section("Progress actions") {
                 Button("Import stages",systemImage:"square.and.arrow.down") {importing=true}
                 Button("Export stages",systemImage:"square.and.arrow.up") {
@@ -127,8 +127,9 @@ struct FateCalculatorView:View {
                 }
                 Button("Reset all achievements",role:.destructive) {action = .reset;confirm=true}
                 Button("Set all to stage VI",role:.destructive) {action = .max;confirm=true}
-            }.disabled(model.storageBlocked)
+            }.palmonRows().disabled(model.storageBlocked)
         }
+        .palmonPage().tint(PalmonTheme.gold)
         .navigationTitle("Achievements")
         .searchable(text:$query,prompt:"Search achievements, Palmon or bonuses")
         .fileImporter(isPresented:$importing,allowedContentTypes:[.json]) { result in
@@ -173,7 +174,7 @@ private struct FateDetailView:View {
                     }.disabled(model.storageBlocked)
                 }
                 if st==0 {Text("Activation at stage I is free once all required Palmon and conditions are met.").font(.caption).foregroundStyle(.secondary)}
-            }
+            }.palmonRows()
             Section("Required Palmon") {
                 ForEach(Array(fate.heroes.enumerated()),id:\.offset) { _,hero in
                     HStack {
@@ -188,7 +189,7 @@ private struct FateDetailView:View {
                         if hero.evo>0 {LabeledContent("Evolution",value:hero.evo.formatted()).fixedSize()}
                     }
                 }
-            }
+            }.palmonRows()
             Section("Requirements") {
                 if fate.baseLevel>0 {LabeledContent("Camp level",value:fate.baseLevel.formatted())}
                 if fate.openDay>0 && fate.openDay<9999 {LabeledContent("Server day",value:fate.openDay.formatted())}
@@ -197,13 +198,13 @@ private struct FateDetailView:View {
                 if let req=fate.requiresFate {requirement(req)}
                 if fate.baseLevel==0 && !(fate.openDay>0 && fate.openDay<9999) && fate.seasonDay.count<2 && fate.requiresFate==nil && !fate.hidden {Text("Available from start")}
                 Text("Requirements are planning information, not a restriction on editing your saved progress.").font(.caption).foregroundStyle(.secondary)
-            }
+            }.palmonRows()
             if let r=model.visibleSnapshot?.fates[String(fate.group)] {
                 Section("Current bonus") {
                     LabeledContent("Achievement power") {ResourceAmountText(amount:r.power)}
                     if r.stats.isEmpty {Text("No achievement activated yet.").foregroundStyle(.secondary)}
                     else {FateStatsView(stats:r.stats)}
-                }
+                }.palmonRows()
                 Section("Remaining total") {
                     if st==0 {Text("Activate for free")}
                     else if st==6 {Text("Max stage reached").foregroundStyle(.green)}
@@ -215,7 +216,7 @@ private struct FateDetailView:View {
                         Text("Remaining to stage VI").font(.caption.bold())
                         FateCostView(costs:r.remaining)
                     }
-                }
+                }.palmonRows()
             }
             Section("All stages") {
                 ForEach(fate.levels,id:\.quality) { level in
@@ -236,8 +237,8 @@ private struct FateDetailView:View {
                         }
                     }
                 }
-            }
-        }.navigationTitle(GameText.name(fate.name, key: "fate_group_\(fate.group)"))
+            }.palmonRows()
+        }.palmonPage().tint(PalmonTheme.gold).navigationTitle(GameText.name(fate.name, key: "fate_group_\(fate.group)"))
     }
     private func requirement(_ req:FatePrerequisite)->some View {
         HStack {
@@ -258,7 +259,7 @@ private struct FateCostView:View {
         ForEach(costs.keys.sorted(),id:\.self) { key in
             LabeledContent {
                 ResourceAmountText(amount:costs[key,default:0])
-            } label:{Text(verbatim:GameText.name(key))}
+            } label:{ResourceLabel(key: key)}
         }
     }
 }

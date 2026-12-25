@@ -2,6 +2,93 @@ import SwiftUI
 import UIKit
 import PalmonCore
 
+// A single adaptive palette shared by the dashboard, calculators and settings.
+enum PalmonTheme {
+    static func color(_ light: UInt32, _ dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            let rgb = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat((rgb >> 16) & 255) / 255,
+                           green: CGFloat((rgb >> 8) & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        })
+    }
+    static let canvas = color(0xF2F5F5, 0x091C2A)
+    static let surface = color(0xFFFFFF, 0x142C3B)
+    static let inset = color(0xE8F0F0, 0x203D4C)
+    static let ink = color(0x152D3E, 0xF4F7F9)
+    static let muted = color(0x495C67, 0xB8CCD7)
+    static let line = color(0xC5D4D9, 0x375364)
+    static let accent = color(0x007A70, 0x74E4C9)
+    static let amber = color(0x9B5900, 0xFFC47B)
+    static let gold = color(0x936500, 0xF5D17A)
+    static let violet = color(0x7450A3, 0xD6B2FF)
+    static let blue = color(0x286D94, 0x91CEFF)
+}
+
+enum AppAppearance: String, CaseIterable {
+    case system, light, dark
+    static let preferenceKey = "palmon.appearance"
+    var scheme: ColorScheme? {
+        switch self { case .system: nil; case .light: .light; case .dark: .dark }
+    }
+    var label: LocalizedStringKey {
+        switch self { case .system: "System appearance"; case .light: "Daylight"; case .dark: "Midnight" }
+    }
+}
+
+extension View {
+    func palmonCard(accent: Color = PalmonTheme.line) -> some View {
+        self.padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(PalmonTheme.surface, in: RoundedRectangle(cornerRadius: 20))
+            .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(accent.opacity(0.45), lineWidth: 1) }
+    }
+    // Keep native controls and scrolling semantics, but replace the generic gray page canvas.
+    func palmonPage() -> some View {
+        self.scrollContentBackground(.hidden)
+            .background(PalmonTheme.canvas.ignoresSafeArea())
+    }
+    func palmonRows() -> some View {
+        self.listRowBackground(PalmonTheme.surface)
+    }
+}
+
+struct ResourceLabel: View {
+    let key: String
+    private var style: (String, Color) {
+        switch key {
+        case "Gold": ("circle.hexagongrid.fill", PalmonTheme.gold)
+        case "Lumber": ("tree.fill", PalmonTheme.accent)
+        case "Steel": ("cube.fill", PalmonTheme.blue)
+        case "Electricity": ("bolt.fill", PalmonTheme.amber)
+        default: ("seal.fill", PalmonTheme.violet)
+        }
+    }
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: style.0).font(.subheadline.weight(.semibold))
+                .foregroundStyle(style.1).frame(width: 24, height: 24)
+                .background(style.1.opacity(0.10), in: RoundedRectangle(cornerRadius: 7))
+                .accessibilityHidden(true)
+            Text(verbatim: GameText.name(key))
+        }
+    }
+}
+
+struct PalmonProgressBar: View {
+    let fraction: Double
+    let accent: Color
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(PalmonTheme.inset)
+                Capsule().fill(LinearGradient(colors: [accent.opacity(0.7), accent], startPoint: .leading, endPoint: .trailing))
+                    .frame(width: proxy.size.width * CGFloat(min(1, max(0, fraction))))
+            }
+        }.frame(height: 10).accessibilityHidden(true)
+    }
+}
+
 /// Explicit app language for non-SwiftUI strings (game catalog names and search).
 /// The system option preserves iOS's normal bundle localization.
 enum AppText {
@@ -39,6 +126,23 @@ enum GameText {
     }
 }
 
+private enum CatalogImageCache {
+    static let images: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 96
+        cache.totalCostLimit = 16 * 1024 * 1024
+        return cache
+    }()
+    static func image(at url: URL) -> UIImage? {
+        let key = url.path as NSString
+        if let image = images.object(forKey: key) { return image }
+        guard let image = UIImage(contentsOfFile: url.path) else { return nil }
+        let cost = image.cgImage.map { $0.height * $0.bytesPerRow } ?? 0
+        images.setObject(image, forKey: key, cost: cost)
+        return image
+    }
+}
+
 struct CatalogIcon: View {
     let folder: String
     let asset: String
@@ -49,13 +153,14 @@ struct CatalogIcon: View {
         let basename = (asset as NSString).lastPathComponent
         Group {
             if let url = Bundle.main.url(forResource: basename, withExtension: "png", subdirectory: folder),
-               let uiImage = UIImage(contentsOfFile: url.path) {
+               let uiImage = CatalogImageCache.image(at: url) {
                 Image(uiImage: uiImage).resizable().scaledToFit()
             } else {
                 Image(systemName: fallback).resizable().scaledToFit().padding(10).foregroundStyle(.secondary)
             }
         }
         .frame(width: size, height: size)
+        .background(PalmonTheme.inset, in: RoundedRectangle(cornerRadius: size * 0.22))
         .accessibilityHidden(true)
     }
 }
@@ -85,17 +190,19 @@ struct InputHelpRow<Content: View>: View {
     let title: LocalizedStringKey
     let topic: InputHelpTopic
     let content: Content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showing = false
     init(_ title: LocalizedStringKey, topic: InputHelpTopic, @ViewBuilder content: () -> Content) {
         self.title = title; self.topic = topic; self.content = content()
     }
     var body: some View {
-        HStack(spacing: 8) {
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 8))
+        layout {
             content.frame(maxWidth: .infinity, alignment: .leading)
             Button { showing = true } label: {
                 Image(systemName: "info.circle")
                     .font(.body)
-                    .foregroundStyle(Color.teal)
+                    .foregroundStyle(PalmonTheme.accent)
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
@@ -133,7 +240,7 @@ private struct InputHelpSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(title).font(.title2.bold())
+                    Text(title).font(.title2.weight(.bold)).foregroundStyle(PalmonTheme.ink)
                     Text(LocalizedStringKey(topic.localizationKey))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .textSelection(.enabled)
@@ -157,6 +264,7 @@ private struct InputHelpSheet: View {
                 .frame(maxWidth: 620, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            .palmonPage()
             .navigationTitle("Input help")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

@@ -1450,3 +1450,9 @@
 "help.currentFate" = "填寫遊戲中目前成就階段。啟用前選未啟用（0），滿足條件後I階段免費，II–VI階段需要升級成本。";
 "Game screenshot" = "遊戲截圖";
 "Screenshot language may differ from the app." = "截圖語言可能與應用程式不同。";
+
+// Premium appearance
+"Appearance" = "外觀";
+"System appearance" = "跟隨系統";
+"Daylight" = "Daylight（淺色）";
+"Midnight" = "Midnight（深色）";

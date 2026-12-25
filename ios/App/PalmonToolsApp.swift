@@ -3,10 +3,12 @@ import PalmonCore
 
 @main
 struct PalmonToolsApp: App {
+    @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     var body: some Scene {
         WindowGroup {
             RootView()
-                .tint(.teal)
+                .tint(PalmonTheme.accent)
+                .preferredColorScheme((AppAppearance(rawValue: appearance) ?? .system).scheme)
         }
     }
 }
@@ -116,9 +118,9 @@ private extension CalculatorTool {
 
     var accent: Color {
         switch self {
-        case .technology: .teal
-        case .buildings: .orange
-        case .achievements: .purple
+        case .technology: PalmonTheme.accent
+        case .buildings: PalmonTheme.amber
+        case .achievements: PalmonTheme.gold
         }
     }
 }
@@ -128,18 +130,31 @@ private struct HomeView: View {
     @ObservedObject var buildingModel: BuildingViewModel
     let fateModel: FateViewModel
     let profileName: String?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("My progress").font(.title2.bold())
-                    if let profileName {
-                        Label(profileName, systemImage: "person.crop.circle")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .center, spacing: 10) {
+                        Image(systemName: "leaf.fill")
+                            .font(.title.weight(.semibold)).foregroundStyle(PalmonTheme.accent)
+                            .accessibilityHidden(true)
+                        Text("Palmon Tools").font(.system(.largeTitle, design: .serif, weight: .bold))
+                            .foregroundStyle(PalmonTheme.ink)
                     }
+                    if let profileName {
+                        Label(profileName, systemImage: "person.crop.circle.fill")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(PalmonTheme.ink)
+                            .padding(.horizontal, 12).padding(.vertical, 8)
+                            .background(PalmonTheme.inset, in: Capsule())
+                    }
+                    Text("My progress").font(.title2.weight(.bold))
+                        .foregroundStyle(PalmonTheme.ink)
+                        .accessibilityAddTraits(.isHeader)
                 }
+                LazyVGrid(columns: dynamicTypeSize.isAccessibilitySize ? [GridItem(.flexible(), alignment: .top)] : [GridItem(.adaptive(minimum: 270), spacing: 16, alignment: .top)], alignment: .leading, spacing: 16) {
                 DashboardCard(
                     tool: .technology,
                     progress: technologyModel.snapshot?.upgradeProgress,
@@ -156,22 +171,23 @@ private struct HomeView: View {
                     scope: "Progress to selected targets",
                     reachedTargets: buildingModel.snapshot.map { "\($0.reachedTargets.formatted()) / \(buildingModel.calculator.instances.count.formatted())" }
                 )
+                }
                 Text("Work times are summed, not calendar completion dates.")
                     .font(.footnote).foregroundStyle(.secondary)
                 NavigationLink(value: CalculatorTool.achievements) {
                     ToolRow(tool: .achievements)
-                        .padding(16)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        .palmonCard(accent: CalculatorTool.achievements.accent)
                 }
                 .buttonStyle(.plain)
             }
-            .frame(maxWidth: 620, alignment: .leading)
+            .frame(maxWidth: 1040, alignment: .leading)
             .padding()
             .frame(maxWidth: .infinity)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle("Palmon Tools")
-        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel) }
+        .background(PalmonTheme.canvas.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
+        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel).toolbar(.visible, for: .navigationBar) }
     }
 }
 
@@ -183,6 +199,7 @@ private struct DashboardCard: View {
     let scope: LocalizedStringKey
     var excludesSquad4 = false
     var reachedTargets: String? = nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showAllResources = false
 
     init(tool: CalculatorTool, progress: UpgradeProgress?, resources: ResourceAmounts, seconds: Double?,
@@ -206,13 +223,8 @@ private struct DashboardCard: View {
         VStack(alignment: .leading, spacing: 12) {
             NavigationLink(value: tool) {
                 HStack(spacing: 12) {
-                    Image(systemName: tool.symbol)
-                        .font(.title2)
-                        .foregroundStyle(tool.accent)
-                        .frame(width: 40, height: 40)
-                        .background(tool.accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
-                        .accessibilityHidden(true)
-                    Text(tool.title).font(.headline)
+                    ToolArtwork(tool: tool, size: 64)
+                    Text(tool.title).font(.system(.title2, design: .serif, weight: .bold)).foregroundStyle(PalmonTheme.ink)
                     Spacer(minLength: 4)
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
@@ -227,13 +239,13 @@ private struct DashboardCard: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(display.formatted(.percent.precision(.fractionLength(0...1))))
-                                .font(.title2.weight(.semibold)).monospacedDigit()
+                                .font(.system(.title, design: .rounded, weight: .bold)).monospacedDigit()
                                 .foregroundStyle(tool.accent)
                             Spacer()
                             Text(verbatim: "\(progress.completed.formatted()) / \(progress.total.formatted())")
                                 .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                         }
-                        ProgressView(value: fraction).tint(tool.accent).accessibilityHidden(true)
+                        PalmonProgressBar(fraction: fraction, accent: tool.accent)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel(Text(scope))
@@ -261,12 +273,12 @@ private struct DashboardCard: View {
                         LabeledContent {
                             ResourceAmountText(amount: resources[key, default: 0])
                         } label: {
-                            Text(verbatim: GameText.name(tool == .buildings && key == "resource_42" ? "Pharaoh Coin" : key))
+                            ResourceLabel(key: tool == .buildings && key == "resource_42" ? "Pharaoh Coin" : key)
                         }.font(.subheadline)
                     }
                     if resourceKeys.count > 4 {
                         Button {
-                            withAnimation(.easeInOut(duration: 0.18)) { showAllResources.toggle() }
+                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) { showAllResources.toggle() }
                         } label: {
                             HStack {
                                 Text(showAllResources ? LocalizedStringKey("Show fewer resources") : LocalizedStringKey("Show all resources"))
@@ -283,9 +295,18 @@ private struct DashboardCard: View {
                     .font(.subheadline).foregroundStyle(.secondary)
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .palmonCard(accent: tool.accent)
+    }
+}
+
+private struct ToolArtwork: View {
+    let tool: CalculatorTool
+    let size: CGFloat
+    private var asset: String {
+        switch tool { case .technology: "technology"; case .buildings: "buildings"; case .achievements: "achievements" }
+    }
+    var body: some View {
+        CatalogIcon(folder: "DesignArt", asset: asset, size: size, fallback: tool.symbol)
     }
 }
 
@@ -294,14 +315,9 @@ private struct ToolRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: tool.symbol)
-                .font(.title2)
-                .foregroundStyle(tool.accent)
-                .frame(width: 42, height: 42)
-                .background(tool.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
-                .accessibilityHidden(true)
+            ToolArtwork(tool: tool, size: 64)
             VStack(alignment: .leading, spacing: 4) {
-                Text(tool.title).font(.headline)
+                Text(tool.title).font(.system(.title2, design: .serif, weight: .bold)).foregroundStyle(PalmonTheme.ink)
                 Text(tool.description).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
@@ -318,20 +334,18 @@ private struct ToolListView: View {
     let buildingModel: BuildingViewModel?
     let fateModel: FateViewModel?
     var body: some View {
-        List(CalculatorTool.allCases) { tool in
-            NavigationLink(value: tool) {
-                Label {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(tool.title).font(.headline)
-                        Text(tool.description).font(.subheadline).foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    Image(systemName: tool.symbol).foregroundStyle(tool.accent)
+        ScrollView {
+            VStack(spacing: 14) {
+                ForEach(CalculatorTool.allCases) { tool in
+                    NavigationLink(value: tool) {
+                        ToolRow(tool: tool).palmonCard(accent: tool.accent)
+                    }.buttonStyle(.plain)
                 }
-            }
+            }.padding().frame(maxWidth: 760).frame(maxWidth: .infinity)
         }
+        .palmonPage()
         .navigationTitle("Tools")
-        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel) }
+        .navigationDestination(for: CalculatorTool.self) { ToolDestination(tool: $0, technologyModel: technologyModel, buildingModel: buildingModel, fateModel: fateModel).toolbar(.visible, for: .navigationBar) }
     }
 }
 
@@ -370,14 +384,22 @@ private struct SettingsView: View {
     @ObservedObject var manager: ProfileManager
     @Binding var languagePreference: String
     @State private var confirmRollback = false
+    @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     var body: some View {
         List {
+            Section("Appearance") {
+                Picker("Appearance", selection: $appearance) {
+                    ForEach(AppAppearance.allCases, id: \.rawValue) { option in
+                        Text(option.label).tag(option.rawValue)
+                    }
+                }
+            }.palmonRows()
             Section("About") {
                 LabeledContent("App version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")
                 LabeledContent("Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—")
                 Text("Unofficial, noncommercial fan project. Not affiliated with the game publisher.")
                     .foregroundStyle(.secondary)
-            }
+            }.palmonRows()
             Section("Language") {
                 Picker("App language", selection: Binding(
                     get: { AppLanguage.resolve(languagePreference).rawValue },
@@ -390,7 +412,7 @@ private struct SettingsView: View {
                 }
                 Text("Language changes immediately for all profiles. Number formatting follows your device region.")
                     .font(.caption).foregroundStyle(.secondary)
-            }
+            }.palmonRows()
             Section("Catalog updates") {
                 LabeledContent("Catalog release", value: String(manager.updateState.current.manifest.release))
                 Toggle("Automatic catalog updates", isOn: $manager.automaticUpdates)
@@ -407,7 +429,7 @@ private struct SettingsView: View {
                         .disabled(manager.updateBusy)
                 }
                 Text("Updates download public catalog data only. Your profiles stay on this device.").font(.caption).foregroundStyle(.secondary)
-            }
+            }.palmonRows()
             Section("Offline data ready") {
                 let summary = manager.catalog.summary
                 LabeledContent("Technologies", value: summary.technologyCount.formatted())
@@ -417,14 +439,15 @@ private struct SettingsView: View {
                 if let version = summary.technologyVersion {
                     LabeledContent("Technology data version", value: version)
                 }
-            }
+            }.palmonRows()
             Section("Game names") {
                 Text("Game names use the supplied game translation file. Missing names use its fallbacks; resource labels may be provisional. Original names remain available for comparison.").foregroundStyle(.secondary)
-            }
+            }.palmonRows()
             Section("Privacy") {
                 Text("This preview does not use a game account, analytics or a backend.")
-            }
+            }.palmonRows()
         }
+        .palmonPage()
         .navigationTitle("Settings")
         .confirmationDialog("Restore previous catalog?", isPresented: $confirmRollback, titleVisibility: .visible) {
             Button("Restore previous catalog", role: .destructive) { manager.rollbackCatalog() }

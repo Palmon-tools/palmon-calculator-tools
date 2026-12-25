@@ -128,10 +128,10 @@ struct TechnologyCalculatorView: View {
     var body: some View {
         List {
             if let error = model.errorMessage {
-                Section { Text(error).font(.footnote).foregroundStyle(.orange).textSelection(.enabled) }
+                Section { Text(error).font(.footnote).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
             }
             if model.storageBlocked {
-                Section { Text("Saved progress could not be opened. Editing is disabled to protect the file.").foregroundStyle(.secondary) }
+                Section { Text("Saved progress could not be opened. Editing is disabled to protect the file.").foregroundStyle(.secondary) }.palmonRows()
             }
             if let snapshot = model.snapshot {
                 Section("Remaining total") {
@@ -140,7 +140,7 @@ struct TechnologyCalculatorView: View {
                         Text("Squad 4 is excluded from overall totals.").font(.footnote).foregroundStyle(.secondary)
                     }
                     Text("Research work time, not an estimated completion date.").font(.footnote).foregroundStyle(.secondary)
-                }
+                }.palmonRows()
                 Section("Research modifiers") {
                     Button { showModifiers = true } label: {
                         HStack {
@@ -152,11 +152,11 @@ struct TechnologyCalculatorView: View {
                     }
                     .disabled(model.storageBlocked)
                     InputHelpRow("Flat time reduction per level", topic: .flatTime) { LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: snapshot.factors.flatSeconds) } }
-                }
+                }.palmonRows()
             }
             Section {
                 Toggle("Hide completed technologies", isOn: $hideMaxed)
-            }
+            }.palmonRows()
             if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 Section("Research trees") {
                     ForEach(filteredTrees) { tree in
@@ -166,7 +166,7 @@ struct TechnologyCalculatorView: View {
                             VStack(alignment: .leading, spacing: 5) {
                                 HStack { CatalogIcon(folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask"); Text(verbatim: GameText.name(tree.displayName, key: tree.nameKey)).font(.headline) }
                                 let complete = tree.techs.filter { model.level($0) >= $0.maxLevel }.count
-                                ProgressView(value: Double(complete), total: Double(max(1, tree.techs.count)))
+                                PalmonProgressBar(fraction: Double(complete) / Double(max(1, tree.techs.count)), accent: PalmonTheme.accent)
                                 HStack {
                                     Text(verbatim: "\(complete) / \(tree.techs.count)")
                                     Spacer()
@@ -178,14 +178,15 @@ struct TechnologyCalculatorView: View {
                             }
                         }
                     }
-                }
+                }.palmonRows()
             } else {
                 Section("Technologies") {
                     ForEach(matchingTechs) { tech in TechnologyRow(model: model, tech: tech) }
                     if matchingTechs.isEmpty { Text("No matching technologies").foregroundStyle(.secondary) }
-                }
+                }.palmonRows()
             }
         }
+        .palmonPage().tint(PalmonTheme.accent)
         .navigationTitle("Technology")
         .searchable(text: $query, prompt: Text("Search technologies"))
         .toolbar {
@@ -244,7 +245,7 @@ private struct TechnologyTreeView: View {
             CatalogHeading(name: tree.displayName, key: tree.nameKey, folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask")
             if let error = model.errorMessage { Text(error).font(.footnote).foregroundStyle(.orange) }
             if let totals = model.snapshot?.trees[tree.id] {
-                Section("Remaining total") { TechnologyTotalsView(totals: totals) }
+                Section("Remaining total") { TechnologyTotalsView(totals: totals) }.palmonRows()
             }
             if tree.label == "Squad 4" {
                 Section {
@@ -254,9 +255,9 @@ private struct TechnologyTreeView: View {
                             set: { value in var m = model.progress.modifiers; m.squad4Active = value; model.setModifiers(m) }
                         )).disabled(model.storageBlocked)
                     }
-                }
+                }.palmonRows()
             }
-            Section { Toggle("Hide completed technologies", isOn: $hideMaxed) }
+            Section { Toggle("Hide completed technologies", isOn: $hideMaxed) }.palmonRows()
             if !tree.unlockBuildingsAnyOf.isEmpty || tree.openDayAfter > 0 || tree.seasonRestriction.count == 2 {
                 Section("Requirements") {
                     if !tree.unlockBuildingsAnyOf.isEmpty {
@@ -271,7 +272,7 @@ private struct TechnologyTreeView: View {
                     if tree.seasonRestriction.count == 2 {
                         LabeledContent("Season / day", value: "\(tree.seasonRestriction[0]) / \(tree.seasonRestriction[1])")
                     }
-                }
+                }.palmonRows()
             }
             ForEach(Set(tree.techs.map(\.layers)).sorted(), id: \.self) { layer in
                 let visible = tree.techs.filter { $0.layers == layer && (!hideMaxed || model.level($0) < $0.maxLevel) }.sorted { $0.techType < $1.techType }
@@ -280,10 +281,11 @@ private struct TechnologyTreeView: View {
                         ForEach(visible) { tech in TechnologyRow(model: model, tech: tech) }
                     } header: {
                         HStack(spacing: 4) { Text("Layer"); Text(verbatim: String(layer)) }
-                    }
+                    }.palmonRows()
                 }
             }
         }
+        .palmonPage().tint(PalmonTheme.accent)
         .navigationTitle(GameText.name(tree.displayName, key: tree.nameKey))
         .toolbar {
             Menu {
@@ -351,9 +353,9 @@ private struct TechnologyDetailView: View {
                     }
                     .disabled(model.storageBlocked)
                 }
-            }
+            }.palmonRows()
             if let totals = model.snapshot?.technologies[tech.id] {
-                Section("Remaining total") { TechnologyTotalsView(totals: totals) }
+                Section("Remaining total") { TechnologyTotalsView(totals: totals) }.palmonRows()
             }
             Section("Level details") {
                 let upcoming = tech.levels.filter { $0.level > model.level(tech) && $0.level != 0 }
@@ -373,8 +375,9 @@ private struct TechnologyDetailView: View {
                         }
                     }.padding(.vertical, 4)
                 }
-            }
+            }.palmonRows()
         }
+        .palmonPage().tint(PalmonTheme.accent)
         .navigationTitle(GameText.name(tech.displayName, key: tech.nameKey))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -393,7 +396,7 @@ private struct TechnologyTotalsView: View {
             ForEach(keys, id: \.self) { key in
                 if let raw = totals.rawResources[key], let net = totals.adjustedResources[key] {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(verbatim: GameText.name(key))
+                        ResourceLabel(key: key)
                         Spacer()
                         VStack(alignment: .trailing) {
                             ResourceAmountText(amount: net)
@@ -461,7 +464,7 @@ private struct TechnologyModifiersView: View {
                     percentage("Guild technology", topic: .guildTechResearch, selection: $draft.allianceTechPct, values: Array(0...10).map(Double.init))
                     InputHelpRow("Lifetime pass (+30%)", topic: .lifetimePass) { Toggle("Lifetime pass (+30%)", isOn: $draft.lifetimePass) }
                     numeric("Limudroid research speed (%)", topic: .limudroidSpeed, value: $draft.limudroidPct)
-                }
+                }.palmonRows()
                 Section("Research queue") {
                     InputHelpRow("Research queue", topic: .queue) {
                         Picker("Research queue", selection: $draft.researchQueue) {
@@ -471,23 +474,24 @@ private struct TechnologyModifiersView: View {
                     }
                     numeric("Field Lab 1 speed (%)", topic: .fieldLab, value: $draft.fieldlabSpeedPct1)
                     numeric("Field Lab 2 speed (%)", topic: .fieldLab, value: $draft.fieldlabSpeedPct2)
-                }
+                }.palmonRows()
                 Section("Resource and time reductions") {
                     percentage("Thrifty Science (%)", topic: .thriftyScience, selection: $draft.builderClassPct, values: Array(0...5).map(Double.init))
                     choice("Scholarly Passion", topic: .scholarlyPassion, selection: $draft.scholarlyPassionMin, options: [0,36,72,108,144,180].map { (Double($0), timeText(Double($0) * 60)) })
                     numeric("Palmon time bonus (min)", topic: .palmonResearch, value: $draft.limudroidMinuteBonus)
                     Text("Do not include the automatic Adept Academic bonus in Palmon time.").font(.footnote).foregroundStyle(.secondary)
-                }
-                Section { InputHelpRow("Include Squad 4 in totals", topic: .squad4) { Toggle("Include Squad 4 in totals", isOn: $draft.squad4Active) } }
+                }.palmonRows()
+                Section { InputHelpRow("Include Squad 4 in totals", topic: .squad4) { Toggle("Include Squad 4 in totals", isOn: $draft.squad4Active) } }.palmonRows()
                 if let factors = model.snapshot?.factors {
                     Section("Automatic bonuses") {
                         InputHelpRow("Development resource reduction", topic: .developmentResearchCost) { LabeledContent("Development resource reduction", value: "\(factors.developmentResourcePct.formatted())%") }
                         InputHelpRow("Development research speed", topic: .developmentResearchSpeed) { LabeledContent("Development research speed", value: "\(factors.developmentSpeedPct.formatted())%") }
                         InputHelpRow("Guild Duel research speed", topic: .guildDuel) { LabeledContent("Guild Duel research speed", value: "\(factors.guildDuelSpeedPct.formatted())%") }
                         InputHelpRow("Adept Academic", topic: .adeptAcademic) { LabeledContent("Adept Academic", value: timeText(factors.adeptAcademicMinutes * 60)) }
-                    }
+                    }.palmonRows()
                 }
             }
+            .palmonPage().tint(PalmonTheme.accent)
             .navigationTitle("Research modifiers")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

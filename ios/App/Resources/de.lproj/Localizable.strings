@@ -1450,3 +1450,9 @@
 "help.currentFate" = "Trage die aktuelle Erfolgsstufe aus dem Spiel ein. Bis zur Aktivierung Nicht aktiviert (0) wählen; Stufe I ist bei erfüllten Bedingungen kostenlos. II–VI haben Upgrade-Kosten.";
 "Game screenshot" = "Spiel-Screenshot";
 "Screenshot language may differ from the app." = "Die Sprache des Screenshots kann von der App abweichen.";
+
+// Premium appearance
+"Appearance" = "Design";
+"System appearance" = "Systemdarstellung";
+"Daylight" = "Daylight (Hell)";
+"Midnight" = "Midnight (Dunkel)";

@@ -206,7 +206,7 @@ struct ProfilesView: View {
     var body: some View {
         List {
             if let error = manager.errorMessage {
-                Section { Text(verbatim: error).foregroundStyle(.orange).textSelection(.enabled) }
+                Section { Text(verbatim: error).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
             }
             if let library = manager.library {
                 Section("Local profiles") {
@@ -216,10 +216,11 @@ struct ProfilesView: View {
                                 manager.activate(profile.id)
                             } label: {
                                 HStack {
+                                    Image(systemName: "person.crop.circle.fill").foregroundStyle(PalmonTheme.accent).font(.title2).accessibilityHidden(true)
                                     Text(verbatim: profile.name).foregroundStyle(.primary)
                                     Spacer()
                                     if library.activeID == profile.id {
-                                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.teal)
+                                        Image(systemName: "checkmark.circle.fill").foregroundStyle(PalmonTheme.accent)
                                             .accessibilityLabel(Text("Active profile"))
                                     }
                                 }
@@ -239,7 +240,7 @@ struct ProfilesView: View {
                     Button("Create profile", systemImage: "plus.circle") {
                         draft = ""; renaming = nil; naming = true
                     }.disabled(library.profiles.count >= 100)
-                }
+                }.palmonRows()
             }
             Section("Backup") {
                 Button("Export profile backup", systemImage: "square.and.arrow.up") {
@@ -248,8 +249,9 @@ struct ProfilesView: View {
                 }.disabled(manager.library == nil)
                 Button("Restore profile backup", systemImage: "square.and.arrow.down") { importing = true }
                 Text("A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library.").font(.caption).foregroundStyle(.secondary)
-            }
+            }.palmonRows()
         }
+        .palmonPage()
         .navigationTitle("Profiles")
         .alert(renaming == nil ? Text("Create profile") : Text("Rename profile"), isPresented: $naming) {
             TextField("Profile name", text: $draft)

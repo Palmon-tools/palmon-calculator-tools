@@ -1450,3 +1450,9 @@
 "help.currentFate" = "Enter the current achievement stage shown in the game. Use Not activated (0) until activation; stage I is free when all requirements are met. Stages II–VI use their actual upgrade costs.";
 "Game screenshot" = "Game screenshot";
 "Screenshot language may differ from the app." = "Screenshot language may differ from the app.";
+
+// Premium appearance
+"Appearance" = "Appearance";
+"System appearance" = "System appearance";
+"Daylight" = "Daylight";
+"Midnight" = "Midnight";

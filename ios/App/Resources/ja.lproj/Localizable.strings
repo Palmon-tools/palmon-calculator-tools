@@ -1450,3 +1450,9 @@
 "help.currentFate" = "ゲーム内の現在の実績段階を入力します。解放前は未有効（0）を選び、条件を満たせば段階Iは無料です。II〜VIには強化費用があります。";
 "Game screenshot" = "ゲーム画面";
 "Screenshot language may differ from the app." = "画像の言語はアプリと異なる場合があります。";
+
+// Premium appearance
+"Appearance" = "外観";
+"System appearance" = "システムの外観";
+"Daylight" = "Daylight（ライト）";
+"Midnight" = "Midnight（ダーク）";

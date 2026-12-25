@@ -1450,3 +1450,9 @@
 "help.currentFate" = "กรอกขั้นความสำเร็จปัจจุบันในเกม เลือกยังไม่เปิดใช้งาน (0) จนกว่าจะเปิดใช้งาน ขั้น I ฟรีเมื่อครบเงื่อนไข ขั้น II–VI มีค่าอัปเกรด";
 "Game screenshot" = "ภาพหน้าจอเกม";
 "Screenshot language may differ from the app." = "ภาษาของภาพหน้าจออาจต่างจากแอป";
+
+// Premium appearance
+"Appearance" = "รูปแบบการแสดงผล";
+"System appearance" = "ตามระบบ";
+"Daylight" = "Daylight (สว่าง)";
+"Midnight" = "Midnight (มืด)";

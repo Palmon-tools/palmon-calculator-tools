@@ -111,7 +111,7 @@ struct BuildingCalculatorView: View {
     }
     var body: some View {
         List {
-            if let error=model.errorMessage { Section { Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled) } }
+            if let error=model.errorMessage { Section { Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows() }
             if model.storageBlocked { Text("Saved progress could not be opened. Editing is disabled to protect the file.") }
             if tech.storageBlocked { Text("Research progress unavailable; automatic bonuses may be incomplete.").foregroundStyle(.orange) }
             if let s=model.snapshot {
@@ -120,7 +120,7 @@ struct BuildingCalculatorView: View {
                     LabeledContent("Remaining upgrades",value:s.grand.stages.formatted())
                     BuildingTotalsView(totals:s.grand)
                     Text("Building work time, not an estimated completion date.").font(.caption).foregroundStyle(.secondary)
-                }
+                }.palmonRows()
                 Section("Automatic bonuses") {
                     InputHelpRow("Development resource reduction", topic: .developmentBuildingCost) { LabeledContent("Development resource reduction",value:s.factors.developmentResourcePct.formatted()+"%") }
                     InputHelpRow("Development building speed", topic: .developmentBuildingSpeed) { LabeledContent("Development building speed",value:s.factors.developmentSpeedPct.formatted()+"%") }
@@ -129,7 +129,7 @@ struct BuildingCalculatorView: View {
                     InputHelpRow("Flat time reduction per level", topic: .flatTime) { LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: s.factors.flatSeconds) } }
                     InputHelpRow("Additional desert building speed", topic: .desertGeneral) { LabeledContent("Additional desert building speed",value:model.progress.modifiers.desertGeneral.formatted()+"%") }
                     Button("Building modifiers",systemImage:"slider.horizontal.3") { modifiers=true }.disabled(model.storageBlocked)
-                }
+                }.palmonRows()
             }
             Section("Buildings") {
                 Toggle("Hide completed buildings",isOn:$hideDone)
@@ -146,7 +146,7 @@ struct BuildingCalculatorView: View {
                         }
                     }
                 }
-            }
+            }.palmonRows()
             Section("Progress actions") {
                 Button("Import levels",systemImage:"square.and.arrow.down") { importing=true }
                 Button("Export levels",systemImage:"square.and.arrow.up") {
@@ -157,8 +157,9 @@ struct BuildingCalculatorView: View {
                 Button("Max all levels",role:.destructive) { action = .max; confirm=true }
                 Button("Reset targets") { action = .defaultTargets; confirm=true }
                 Button("Max all targets") { action = .maxTargets; confirm=true }
-            }.disabled(model.storageBlocked)
+            }.palmonRows().disabled(model.storageBlocked)
         }
+        .palmonPage().tint(PalmonTheme.amber)
         .navigationTitle("Buildings")
         .searchable(text:$query,prompt:"Search buildings")
         .onAppear { model.refresh(tech.progress.levels) }
@@ -207,13 +208,13 @@ private struct BuildingDetailView:View {
             Section {
                 picker("Current level",target:false)
                 picker("Target level",target:true)
-            }
+            }.palmonRows()
             if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
             if let s=model.snapshot, let totals=s.instances[item.id] {
                 Section("Remaining total") {
                     InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted()+"%") }
                     BuildingTotalsView(totals:totals)
-                }
+                }.palmonRows()
                 Section("Level details") {
                     ForEach(model.calculator.upcoming(item,model.progress),id:\.levelLabel) { level in
                         DisclosureGroup {
@@ -228,9 +229,9 @@ private struct BuildingDetailView:View {
                             }
                         } label: { Text(verbatim:level.levelLabel) }
                     }
-                }
+                }.palmonRows()
             }
-        }.navigationTitle(GameText.name(item.building.displayName, key: item.building.nameKey) + (item.slot>1 ? " #\(item.slot)" : ""))
+        }.palmonPage().tint(PalmonTheme.amber).navigationTitle(GameText.name(item.building.displayName, key: item.building.nameKey) + (item.slot>1 ? " #\(item.slot)" : ""))
     }
 }
 private struct BuildingTotalsView:View {
@@ -240,7 +241,7 @@ private struct BuildingTotalsView:View {
             ForEach(totals.rawResources.keys.sorted(),id:\.self) { key in
                 if let raw=totals.rawResources[key],let net=totals.adjustedResources[key] {
                     HStack {
-                        Text(verbatim:GameText.name(key == "resource_42" ? "Pharaoh Coin" : key))
+                        ResourceLabel(key: key == "resource_42" ? "Pharaoh Coin" : key)
                         Spacer()
                         VStack(alignment:.trailing) {
                             ResourceAmountText(amount:net)
@@ -286,7 +287,7 @@ private struct BuildingModifiersView:View {
                     picker("Guild official",topic:.guildBuilding,\.guildOfficialPct,[0,2])
                     picker("Sanctum buff",topic:.sanctumBuilding,\.sanctumPct,[0,20,21,22])
                     picker("Guild technology",topic:.guildTechBuilding,\.allianceTechPct,(0...10).map(Double.init))
-                }
+                }.palmonRows()
                 Section("Resource and time reductions") {
                     picker("Cost Cutter",topic:.costCutter,\.builderClassPct,five)
                     picker("Master Builder",topic:.masterBuilder,\.masterBuilderPct,five.map{$0*5})
@@ -297,7 +298,7 @@ private struct BuildingModifiersView:View {
                         }
                     }
                     Text("Do not include the automatic Master Mason bonus in Palmon time.").font(.caption).foregroundStyle(.secondary)
-                }
+                }.palmonRows()
                 Section("Desert technology") {
                     picker("Advanced Engineering I",topic:.desertGeneral,\.desertAdvEng,five)
                     picker("Advanced Engineering II",topic:.desertGeneral,\.desertAdvEng2,five)
@@ -311,9 +312,9 @@ private struct BuildingModifiersView:View {
                     picker("Colossus Build",topic:.colossus,\.desertColossus,five)
                     picker("Barracks Fort",topic:.barracks,\.desertBarracks,five)
                     picker("Build Calculus",topic:.buildCalculus,\.desertCalculus,five.map{$0*0.5})
-                }
+                }.palmonRows()
                 if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
-            }.navigationTitle("Building modifiers")
+            }.palmonPage().tint(PalmonTheme.amber).navigationTitle("Building modifiers")
                 .toolbar {
                     ToolbarItem(placement:.cancellationAction) { Button("Cancel") { dismiss() } }
                     ToolbarItem(placement:.confirmationAction) { Button("Save") { if model.setModifiers(draft) { dismiss() } } }

@@ -1450,3 +1450,9 @@
 "help.currentFate" = "填写游戏中当前成就阶段。激活前选未激活（0），满足条件后I阶段免费，II–VI阶段需要升级成本。";
 "Game screenshot" = "游戏截图";
 "Screenshot language may differ from the app." = "截图语言可能与应用不同。";
+
+// Premium appearance
+"Appearance" = "外观";
+"System appearance" = "跟随系统";
+"Daylight" = "Daylight（浅色）";
+"Midnight" = "Midnight（深色）";

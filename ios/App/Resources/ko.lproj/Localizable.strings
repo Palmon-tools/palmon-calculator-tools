@@ -1450,3 +1450,9 @@
 "help.currentFate" = "게임의 현재 업적 단계를 입력하세요. 활성화 전에는 미활성(0)을 선택하세요. 조건 충족 시 I단계는 무료이며 II–VI단계는 강화 비용이 듭니다.";
 "Game screenshot" = "게임 스크린샷";
 "Screenshot language may differ from the app." = "스크린샷의 언어는 앱과 다를 수 있습니다.";
+
+// Premium appearance
+"Appearance" = "화면 스타일";
+"System appearance" = "시스템 설정";
+"Daylight" = "Daylight (라이트)";
+"Midnight" = "Midnight (다크)";
