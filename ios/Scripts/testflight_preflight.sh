@@ -2,6 +2,9 @@
 # Xcode on macOS only. No signing, archive, or upload; preserves the development app.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != --web-release ) ]]; then
+  echo 'Usage: bash ios/Scripts/testflight_preflight.sh [--web-release]' >&2; exit 2
+fi
 if [[ "$(uname -s)" != Darwin ]]; then
   echo 'Run this script on your Mac with Xcode 26 or newer.' >&2; exit 2
 fi
@@ -12,7 +15,7 @@ major="${sdk%%.*}"
 if [[ ! "$major" =~ ^[0-9]+$ || "$major" -lt 26 ]]; then
   echo "Select Xcode with iOS 26+ SDK; found $sdk." >&2; exit 2
 fi
-bash ios/Scripts/qa.sh
+bash ios/Scripts/qa.sh "$@"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 xcodebuild -project ios/PalmonTools.xcodeproj -scheme PalmonTools \

@@ -2,17 +2,24 @@
 # Run from any directory in a complete checkout. Building reference stays temporary.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-if [[ $# -gt 1 || ( $# -eq 1 && "$1" != --static-only ) ]]; then
-  echo "Usage: bash ios/Scripts/qa.sh [--static-only]" >&2; exit 2
-fi
+static_only=false
+web_mode=auto
+for arg in "$@"; do
+  case "$arg" in
+    --static-only) static_only=true ;;
+    --web-release) web_mode=release ;;
+    *) echo "Usage: bash ios/Scripts/qa.sh [--static-only] [--web-release]" >&2; exit 2 ;;
+  esac
+done
 python3 ios/Scripts/verify_premium_design.py
 python3 ios/Scripts/verify_release.py
 python3 ios/Scripts/verify_input_help.py
 python3 ios/Scripts/validate_canonical_catalogs.py
 python3 ios/Scripts/verify_catalog_presentation.py
 python3 ios/Scripts/verify_web_baseline.py
-python3 ios/Scripts/verify_web_release.py
-if [[ ${1:-} == --static-only ]]; then
+python3 ios/Scripts/test_verify_web_release.py
+python3 ios/Scripts/verify_web_release.py --mode "$web_mode"
+if [[ "$static_only" == true ]]; then
   echo 'Static checks complete; Swift tests and Xcode build not run.'
   exit 0
 fi

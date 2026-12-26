@@ -276,3 +276,6 @@ Owner supplied Mac log (25 Dec 2026): 56 XCTest tests, zero failures, all suites
 ## M9 — Build 23 native staging (26 Dec 2026)
 - Native Settings links for future privacy/legal notice, seven localized labels, DE/EN language-aware anchors. No new calculation or data changes. The linked pages are not yet approved or deployed; the full texts and web integration remain private.
 - Build 22 native preflight passed. Build 23 requires a new Mac preflight. Existing main unchanged; no release, external TestFlight or Pages deployment. Publisher clarification pending.
+
+### Build 23 technical follow-up — web publication gate
+The draft-only assertion in `verify_web_release.py` has been corrected: automatic checks recognize consistent draft/final pages, and the explicit `--web-release` preflight blocks incomplete or draft legal pages. Eleven regression tests added. Native app build number stays 23. No legal-text upload, deploy, main merge or external distribution. See APP_STORE_RELEASE.md for final release command.
