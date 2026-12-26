@@ -104,3 +104,9 @@ Apple references:
 Build 22 preflight status: first Mac run reported 264 building parity assertions due to impossible synthetic dropdown values. Corrected test fixtures and validation only; rerun required. Do not archive or upload until the full preflight succeeds.
 
 Build 22 retest: Mac log confirms 56 XCTest tests, 0 failures; Release simulator build succeeded using Xcode 26.2/iOS Simulator SDK 26.2, arm64 and x86_64; privacy manifest lint and compiled-resource checks passed. No device archive or distribution performed. AppIntents extraction warning reflects no linked AppIntents framework. Next: capture genuine store screenshots, finalize privacy/rights and validate signed archive.
+
+## 26 Dec 2026 — Build 23 native legal navigation (staging)
+- Build 22 native preflight passed. Owner has prepared App Store screenshots: 42 iPhone (seven languages) and 2 iPad (DE/EN). Publisher clarification requested; response pending. No new distribution authorized.
+- Build 23 adds Settings links for the future privacy and legal-notice URLs, with seven UI localizations and German/English target anchors. These links must be tested once reviewed legal pages are deployed. Not release-ready while they are unavailable. The bilingual legal copy and web navigation changes remain private pending review; do not merge to main or deploy Pages.
+- Run Mac preflight `bash ios/Scripts/testflight_preflight.sh` again; no signed device archive or upload as part of this staging change. No changed calculator logic, game data, profile storage or updater.
+- App Privacy and age rating questionnaires require actual provider data-flow and content review before submission: https://developer.apple.com/app-store/app-privacy-details/ and https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/.

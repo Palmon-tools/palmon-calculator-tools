@@ -14,12 +14,12 @@ for name in ('technology', 'buildings', 'achievements'):
 pbx = (root / 'ios/PalmonTools.xcodeproj/project.pbxproj').read_text()
 assert 'path = DesignArt;' in pbx
 assert re.search(r'PBXResourcesBuildPhase;[^\n]*A00000000000000000000040', pbx)
-assert 'CURRENT_PROJECT_VERSION = 22;' in pbx
+assert 'CURRENT_PROJECT_VERSION = 23;' in pbx
 for language in ('en', 'de', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'th'):
     text = (app / 'Resources' / (language + '.lproj') / 'Localizable.strings').read_text()
     for key in ('Appearance', 'System appearance', 'Daylight', 'Midnight'):
         assert len(re.findall(r'^"' + key + r'"\s*=', text, re.M)) == 1, (language, key)
-print('PASS: 3 bundled illustrations, 7 appearance localizations, Build 22 resource wiring')
+print('PASS: 3 bundled illustrations, 7 appearance localizations, Build 23 resource wiring')
 
 resources = app / 'ResourceArt'
 expected = {'gold', 'lumber', 'steel', 'electricity', 'pharaoh-coin', 'mastery-sigil', 'triumph-badge', 'electric-totem', 'earth-totem', 'fire-totem', 'water-totem'}

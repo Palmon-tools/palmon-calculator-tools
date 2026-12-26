@@ -272,3 +272,7 @@ This section supersedes earlier milestone status and placeholder identifiers in 
 ## Build 22 — native preflight passed
 
 Owner supplied Mac log (25 Dec 2026): 56 XCTest tests, zero failures, all suites passed. Unsigned Release simulator build succeeded with Xcode 26.2/iOS Simulator SDK 26.2; compiled assets, privacy manifest lint and export compliance flag passed. AppIntents metadata extraction skipped because no AppIntents framework is linked. This is native simulator preflight, not a signed device archive or approval of external distribution. Proceed to genuine App Store screenshot capture (STORE_SCREENSHOTS.md), then legal/privacy gates and archive validation.
+
+## M9 — Build 23 native staging (26 Dec 2026)
+- Native Settings links for future privacy/legal notice, seven localized labels, DE/EN language-aware anchors. No new calculation or data changes. The linked pages are not yet approved or deployed; the full texts and web integration remain private.
+- Build 22 native preflight passed. Build 23 requires a new Mac preflight. Existing main unchanged; no release, external TestFlight or Pages deployment. Publisher clarification pending.

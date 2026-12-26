@@ -30,7 +30,7 @@ assert png[:8] == b'\x89PNG\r\n\x1a\n'
 width, height, bits, color = struct.unpack('>IIBB', png[16:26])
 assert (width, height, bits, color) == (1024, 1024, 8, 2), 'App icon must be opaque RGB'
 assert project.count('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;') == 2
-assert project.count('CURRENT_PROJECT_VERSION = 22;') == 2
+assert project.count('CURRENT_PROJECT_VERSION = 23;') == 2
 assert plistlib.loads((app / 'Info.plist').read_bytes()) == {'ITSAppUsesNonExemptEncryption': False}
 assert project.count('INFOPLIST_FILE = App/Info.plist;') == 2
 assert project.count('MARKETING_VERSION = 0.8.0;') == 2
@@ -43,6 +43,14 @@ for lang in ('de','en','ja','ko','zh-Hans','zh-Hant','th'):
 ids = re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);', project)
 assert ids == ["com.palmontools.app", "com.palmontools.app"]
 assert "mailto:kontakt.yutiforge@gmail.com" in (app / "PalmonToolsApp.swift").read_text()
+swift = (app / 'PalmonToolsApp.swift').read_text()
+assert 'legalURL("privacy.html")' in swift and 'legalURL("impressum.html")' in swift
+assert 'https://palmon-tools.github.io/palmon-calculator-tools/' in swift
+for lang in ('de','en','ja','ko','zh-Hans','zh-Hant','th'):
+    strings = (app / f'Resources/{lang}.lproj/Localizable.strings').read_text()
+    for key in ('Legal information','Legal notice','Legal texts are available in German and English. Internet connection required.'):
+        assert len(re.findall(r'^"'+re.escape(key)+r'"\s*=\s*"[^"\n]+";', strings,re.M)) == 1, (lang,key)
+print('PASS: native legal navigation and seven localized labels; live URL checks pending.')
 print('PASS: original 1024px RGB app icon, privacy manifest, seven privacy descriptions, Xcode wiring and version.')
 print("PASS: confirmed permanent bundle ID and support contact. Signing team still requires selection in Xcode.")
 print('Release rights, Apple upload/processing, app privacy answers and device validation require separate review.')

@@ -398,6 +398,13 @@ private struct SettingsView: View {
     @ObservedObject var manager: ProfileManager
     @Binding var languagePreference: String
     @State private var confirmRollback = false
+    @Environment(\.locale) private var locale
+
+    private func legalURL(_ page: String) -> URL? {
+        let language = AppLanguage.resolve(languagePreference).locale(system: locale)
+        let anchor = language.language.languageCode?.identifier == "de" ? "de" : "en"
+        return URL(string: "https://palmon-tools.github.io/palmon-calculator-tools/\(page)#\(anchor)")
+    }
     @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     var body: some View {
         List {
@@ -418,6 +425,16 @@ private struct SettingsView: View {
                         Link(destination: supportURL) { Text(verbatim: "kontakt.yutiforge@gmail.com") }
                     } label: { Text("Support") }
                 }
+            }.palmonRows()
+            Section("Legal information") {
+                if let url = legalURL("privacy.html") {
+                    Link(destination: url) { Label("Privacy", systemImage: "hand.raised") }
+                }
+                if let url = legalURL("impressum.html") {
+                    Link(destination: url) { Label("Legal notice", systemImage: "doc.text") }
+                }
+                Text("Legal texts are available in German and English. Internet connection required.")
+                    .font(.caption).foregroundStyle(.secondary)
             }.palmonRows()
             Section("Language") {
                 Picker("App language", selection: Binding(
