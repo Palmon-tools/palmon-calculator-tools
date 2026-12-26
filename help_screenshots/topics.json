@@ -1,0 +1,102 @@
+{
+  "currentResearch": [
+    "S1.jpg"
+  ],
+  "currentBuilding": [
+    "S2.jpg"
+  ],
+  "targetBuilding": [
+    "S2.jpg"
+  ],
+  "currentFate": [
+    "S3.jpg"
+  ],
+  "title": [
+    "S4.jpg"
+  ],
+  "aid": [
+    "S5-2.jpg",
+    "S5.jpg"
+  ],
+  "vip": [
+    "S6.jpg"
+  ],
+  "lifetimePass": [
+    "S7.jpg"
+  ],
+  "monthlyPass": [
+    "S7.jpg"
+  ],
+  "guildResearch": [
+    "S8.jpg"
+  ],
+  "guildBuilding": [
+    "S8.jpg"
+  ],
+  "guildTechResearch": [
+    "S10.jpg"
+  ],
+  "guildTechBuilding": [
+    "S10.jpg"
+  ],
+  "limudroidSpeed": [
+    "S11.jpg"
+  ],
+  "queue": [
+    "S12.jpg"
+  ],
+  "fieldLab": [
+    "S12.jpg"
+  ],
+  "palmonResearch": [
+    "S13.jpg"
+  ],
+  "palmonBuilding": [
+    "S14.jpg"
+  ],
+  "thriftyScience": [
+    "S16.jpg"
+  ],
+  "scholarlyPassion": [
+    "S16.jpg"
+  ],
+  "costCutter": [
+    "S16.jpg"
+  ],
+  "masterBuilder": [
+    "S16.jpg"
+  ],
+  "buildersPassion": [
+    "S16.jpg"
+  ],
+  "desertGeneral": [
+    "S17.jpg"
+  ],
+  "sandcraft": [
+    "S17.jpg"
+  ],
+  "prospect": [
+    "S17.jpg"
+  ],
+  "oracle": [
+    "S17.jpg"
+  ],
+  "colossus": [
+    "S17.jpg"
+  ],
+  "barracks": [
+    "S17.jpg"
+  ],
+  "buildCalculus": [
+    "S17.jpg"
+  ],
+  "desertOfficial": [
+    "S4-2.jpg"
+  ],
+  "sanctumResearch": [
+    "S9.jpg"
+  ],
+  "sanctumBuilding": [
+    "S9.jpg"
+  ]
+}

@@ -697,7 +697,7 @@ def main():
     js = (JS_TEMPLATE
           .replace("__OPT_IN_TREES__", json.dumps({"Squad 4": "squad4Active"}))
           .replace("__DATA__", json.dumps({"techByKey": tech_by_key, "treeTechs": tree_techs}, ensure_ascii=False)))
-    parts.append(f"<script>{js}</script></body></html>")
+    parts.append(f"<script>{js}</script><script src='help_content.js' defer></script></body></html>")
 
     out_path = ROOT / "techtrees_calculator.html"
     out_path.write_text("".join(parts), encoding="utf-8")
