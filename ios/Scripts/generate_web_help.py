@@ -13,7 +13,7 @@ mapping = json.loads((root / 'help_screenshots/topics.json').read_text())
 texts = {}
 for lang in langs:
     raw = (root / f'ios/App/Resources/{lang}.lproj/Localizable.strings').read_text()
-    strings = {json.loads('"'+k+'"'):json.loads('"'+v+'"') for k,v in re.findall(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";',raw,re.M) if k.startswith('help.') or k in titles.values() or k in ('Input help','Done','Game screenshot','Screenshot language may differ from the app.','Automatic bonuses','Construction aid','Research bonuses','Field Lab 2 speed (%)','Research speed','Language','Home','Privacy','Support','Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.')}
+    strings = {json.loads('"'+k+'"'):json.loads('"'+v+'"') for k,v in re.findall(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";',raw,re.M) if k.startswith('help.') or k in titles.values() or k in ('Input help','Done','Game screenshot','Screenshot language may differ from the app.','Automatic bonuses','Construction aid','Research bonuses','Field Lab 2 speed (%)','Research speed','Language','Home','Privacy','Legal notice','Support','Legal texts are available in German and English. Internet connection required.','Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher.')}
     texts[lang] = {'topics': {topic: {'title':strings[key], 'text':strings['help.'+topic]} for topic,key in titles.items()},
                    'ui': {key:val for key,val in strings.items() if not key.startswith('help.')}}
 content = json.dumps({'languages':texts,'screenshots':mapping},ensure_ascii=False,separators=(',',':'))
