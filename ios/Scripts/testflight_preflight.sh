@@ -26,4 +26,6 @@ test -f "$app/PrivacyInfo.xcprivacy"
 plutil -lint "$app/PrivacyInfo.xcprivacy"
 test -f "$app/Assets.car"
 [[ "$(plutil -extract ITSAppUsesNonExemptEncryption raw -o - "$app/Info.plist")" == false ]]
-echo 'Release simulator build + compiled resources passed. Next: confirm signing, archive and distribution approval with the project owner.'
+[[ "$(plutil -extract CFBundleShortVersionString raw -o - "$app/Info.plist")" == 1.0.0 ]]
+[[ "$(plutil -extract CFBundleVersion raw -o - "$app/Info.plist")" == 24 ]]
+echo 'Release simulator build + compiled resources and version 1.0.0 (24) passed. Next: confirm signing, archive and distribution approval with the project owner.'

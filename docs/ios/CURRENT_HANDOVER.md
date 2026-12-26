@@ -279,3 +279,9 @@ Owner supplied Mac log (25 Dec 2026): 56 XCTest tests, zero failures, all suites
 
 ### Build 23 technical follow-up — web publication gate
 The draft-only assertion in `verify_web_release.py` has been corrected: automatic checks recognize consistent draft/final pages, and the explicit `--web-release` preflight blocks incomplete or draft legal pages. Eleven regression tests added. Native app build number stays 23. No legal-text upload, deploy, main merge or external distribution. See APP_STORE_RELEASE.md for final release command.
+
+## M10 — release candidate staging (26 Dec 2026)
+- Marketing version 1.0.0, build 24, permanent bundle ID unchanged. Update both target configurations, static release verifier and compiled Info.plist preflight checks. No change to calculation logic, catalog data, translations, images, UI, profile storage, signing configuration, or web files.
+- Owner reported Build 23 functional acceptance; legal links remain untestable in production until deployment. Owner reported store metadata and screenshots completed in seven languages, app review contact/notes configured, pricing free and mainland China excluded. No independent App Store Connect or signed archive verification.
+- Owner reported publisher permission to use data; retain the exact written reply and verify the scope for App Store distribution and in-game screenshots/icons/translations. No assumption of broader permission from this statement alone.
+- RC is staging only: native preflight, signed archive checks, internal TestFlight smoke test, approved DE/EN legal pages and live URLs, final App Privacy answers, content rights and owner release authorization remain gates. No main merge, Pages deployment, external distribution or App Review submission.
