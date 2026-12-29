@@ -38,3 +38,30 @@ Manual acceptance: Settings reports 0.6.1 (12), release 1; online check reports 
 ## Next milestones
 
 M5.1 remaining research/building targets, resources and cumulative work time, dashboard scoped to active profile, relocate catalog diagnostics to Settings. M5.2 verified contextual bonus/help text in all seven languages. Then M6 device, accessibility, localization, parity, performance and CI; M7 signing, distribution rights, TestFlight and release.
+
+## M11.4 / A05 — Future data releases: mandatory manual gate (29 Dec 2026)
+
+This section supersedes the older 45-test count and M5 release instructions above.
+The production baseline remains catalog release 1. No synthetic data or test release
+is published. No automated CI or cloud tests are configured (owner decision).
+
+Before preparing a real update:
+
+- [ ] Work in an isolated branch/checkout. Save a profile export and the current data source/manifest/release SHA. Keep all existing IDs stable; document added, removed or renamed trees, research IDs/levels, building types/slots/decimal stages and achievement groups/stages. Review all costs, times, buffs and prerequisites against supplied game data.
+- [ ] Review changes to protected exclusions (one tomato farm, one pumpkin farm, no Storehouse or Guild Hall, only actual visible achievements); confirm changed counts with the owner. Never remove/treat new content as optional merely because counts differ from the current baseline.
+- [ ] Regenerate all three web calculators from canonical JSON. Review intentional dataset/algorithm changes in both Web and Swift, especially building slots, Squad 4 and automatic bonuses. Validate all catalog references and integer amounts via the canonical validator. Its current 36-achievement baseline and slot/exclusion rules are intentional; update them only for a reviewed real game change.
+- [ ] Compare translations.json and the seven bundled Localizable.strings tables for each new/renamed tree, research, building, achievement, Palmon, resource, stat and stage. Check search, name keys and all required icon asset paths; verify image rights and any intentional missing-Squad-4 image fallback. Update help text/screenshots if an input or bonus changes. Run verify_catalog_presentation.py and verify_input_help.py in the full checkout. These are strict gates, not permissions to remove assertions.
+- [ ] Decide release type: a data-only update is acceptable only if the existing app formulas, profile schema, slot exclusions, terminology, translations, images and help remain correct. New presentation assets, algorithm or schema changes require a tested app build; keep the prior public manifest in place until the matching app release is available, and separately assess old-client compatibility because the manifest v1 has no minimum-app-version gate. If older clients cannot safely read a new release, do not advance the v1 manifest; design a versioned feed/migration first. Fallback names/icons are resilience mechanisms, not a substitute for complete release assets.
+- [ ] After review, deliberately update the pinned research/achievement generator reference SHA and committed fixtures to the new approved web source when its bytes change; regenerate building references too. Never silently change the reference to make a failed test green. Then run local qa.sh and testflight_preflight.sh --web-release, plus native manual testing on iPhone/iPad. Current candidate contains 66 XCTest methods; native execution is pending.
+- [ ] Test all profile types before installing: multiple saved profiles, maxed/partly completed levels, changed targets and modifiers. Test update, restart offline and rollback; if the older catalog cannot represent progress on a newly added ID/level, refuse rollback rather than clamp. Do not write profile files during update/rollback. Validate failures, unavailable network, and retry suppression.
+- [ ] Only after approval, publish the reviewed dataset commit and matching web presentation. Verify actual public source commit/files, SHA-256 and live links; generate the strictly increasing manifest pinned to that immutable commit. Publish the manifest as the final activation step, not before. Check real devices and retain previous immutable release for rollback. Update the iOS bundled manifest/dataset together before next archive.
+- [ ] If rollback of a public data release is needed, never reuse or decrease an advertised release number; publish a new, checked higher release pointing to compatible corrected content. On an individual device, use the built-in previous-catalog action only if its saved progress is compatible.
+
+### Synthetic development checks
+
+CatalogUpdateTests now changes an actual research resource cost and adds a synthetic
+research ID with an intentionally missing icon in memory, neither in production JSON
+nor in the app bundle. Check update/restart/rollback totals and immutable profile bytes;
+confirm old profiles accept new content but a profile using the new ID blocks rollback.
+The native tests do not exercise SwiftUI fallback rendering: verify the source-name and
+SF Symbol fallback manually in an isolated development fixture before a future update.
