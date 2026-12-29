@@ -124,6 +124,7 @@ enum AppText {
     static var language: AppLanguage {
         AppLanguage.resolve(UserDefaults.standard.string(forKey: AppLanguage.preferenceKey))
     }
+    static var locale: Locale { language.locale(system: .current) }
     static var bundle: Bundle {
         let choice = language
         guard choice != .system,
@@ -139,6 +140,10 @@ enum AppText {
         let translated = names.components(separatedBy: " / ").map { GameText.name($0) }.joined(separator: " / ")
         return condition.map { translated + " (" + string($0) + ")" } ?? translated
     }
+}
+
+extension AppFailure {
+    var message: String { rendered { AppText.string($0) } }
 }
 
 // Presentation only: canonical source names and all calculation/persistence IDs remain unchanged.

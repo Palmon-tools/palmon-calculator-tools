@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "Profiles restored. Older recovery copies could not be safely removed.";
 "Recovery copies could not be completely cleared." = "Recovery copies could not be completely cleared.";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid.";
+
+/* Stable application errors */
+"error.profileBackup" = "Invalid or unsupported profile backup.";
+"error.profileName" = "Enter a profile name with 1–80 characters.";
+"error.profileMissing" = "Profile not found.";
+"error.lastProfile" = "The last profile cannot be deleted.";
+"error.profileCatalog" = "This catalog would change saved progress in profile: %@";
+"error.staleSession" = "The profile has changed. Reopen this calculator.";
+"error.fileTooLarge" = "The file exceeds the allowed size.";
+"error.schemaVersion" = "Unsupported progress version: %@";
+"error.invalidImport" = "This file could not be read as a valid backup or import.";
+"error.noKnownEntries" = "No recognized progress entries were found.";
+"error.calculation" = "The calculation exceeds the supported numeric range.";
+"error.modifiers" = "The bonus values are outside the supported range.";
+"error.schema" = "This progress format is not supported.";
+"error.catalogMissing" = "Catalog file missing: %@";
+"error.catalogFile" = "Invalid or damaged catalog file: %@";
+"error.catalogInvalid" = "The catalog could not be validated.";
+"error.network" = "Could not download data. Check your connection and try again.";
+"error.catalogNotNewer" = "No newer catalog release is available.";
+"error.noRollback" = "No previous catalog release is available.";
+"error.storage" = "Could not access local storage. Check the file and available device storage.";
+"error.unexpected" = "An unexpected error occurred. Please try again.";
+"error.appResources" = "App resources are unavailable.";

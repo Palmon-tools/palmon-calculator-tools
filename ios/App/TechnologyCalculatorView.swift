@@ -6,7 +6,7 @@ import PalmonCore
 final class TechnologyViewModel: ObservableObject {
     @Published private(set) var progress = TechnologyProgress()
     @Published private(set) var snapshot: TechnologySnapshot?
-    @Published var errorMessage: String?
+    @Published var errorMessage: AppFailure?
     @Published private(set) var storageBlocked = false
     let calculator: TechnologyCalculator
     private let persist: (TechnologyProgress) throws -> Void
@@ -16,7 +16,7 @@ final class TechnologyViewModel: ObservableObject {
         self.persist = persist
         progress = initial
         do { snapshot = try calculator.evaluate(progress) }
-        catch { errorMessage = error.localizedDescription; storageBlocked = true }
+        catch { errorMessage = AppFailure.classify(error); storageBlocked = true }
     }
 
     var trees: [TechnologyTree] { calculator.catalog.trees }
@@ -33,7 +33,7 @@ final class TechnologyViewModel: ObservableObject {
             errorMessage = nil
             return true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = AppFailure.classify(error)
             return false
         }
     }
@@ -128,7 +128,7 @@ struct TechnologyCalculatorView: View {
     var body: some View {
         List {
             if let error = model.errorMessage {
-                Section { Text(error).font(.footnote).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
+                Section { Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
             }
             if model.storageBlocked {
                 Section { Text("Saved progress could not be opened. Editing is disabled to protect the file.").foregroundStyle(.secondary) }.palmonRows()
@@ -146,7 +146,7 @@ struct TechnologyCalculatorView: View {
                         HStack {
                             Text("Research modifiers")
                             Spacer()
-                            Text("+\(snapshot.factors.speedBonusPct.formatted(.number.precision(.fractionLength(0...2))))%")
+                            Text("+\(snapshot.factors.speedBonusPct.formatted(.number.precision(.fractionLength(0...2)).locale(AppText.locale)))%")
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -195,7 +195,7 @@ struct TechnologyCalculatorView: View {
                     Button("Import levels", systemImage: "square.and.arrow.down") { importing = true }
                     Button("Export levels", systemImage: "square.and.arrow.up") {
                         do { exportDocument = LegacyTechnologyDocument(data: try model.exportData()); exporting = true }
-                        catch { model.errorMessage = error.localizedDescription }
+                        catch { model.errorMessage = AppFailure.classify(error) }
                     }
                     Divider()
                     Button("Max all levels", role: .destructive) { action = .maxAll; confirmAction = true }
@@ -214,10 +214,10 @@ struct TechnologyCalculatorView: View {
                 guard size <= 5 * 1024 * 1024 else { throw TechnologyProgressError.invalidImport }
                 action = .importLevels(try model.readImport(Data(contentsOf: url)))
                 confirmAction = true
-            } catch { model.errorMessage = error.localizedDescription }
+            } catch { model.errorMessage = AppFailure.classify(error) }
         }
         .fileExporter(isPresented: $exporting, document: exportDocument, contentType: .json, defaultFilename: "current_levels") { result in
-            if case .failure(let error) = result { model.errorMessage = error.localizedDescription }
+            if case .failure(let error) = result { model.errorMessage = AppFailure.classify(error) }
         }
         .confirmationDialog("Confirm progress change", isPresented: $confirmAction, titleVisibility: .visible, presenting: action) { item in
             Button(item.title, role: .destructive) {
@@ -243,7 +243,7 @@ private struct TechnologyTreeView: View {
     var body: some View {
         List {
             CatalogHeading(name: tree.displayName, key: tree.nameKey, folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask")
-            if let error = model.errorMessage { Text(error).font(.footnote).foregroundStyle(.orange) }
+            if let error = model.errorMessage { Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange) }
             if let totals = model.snapshot?.trees[tree.id] {
                 Section("Remaining total") { TechnologyTotalsView(totals: totals) }.palmonRows()
             }
@@ -346,7 +346,7 @@ private struct TechnologyDetailView: View {
     var body: some View {
         List {
             CatalogHeading(name: tech.displayName, key: tech.nameKey, folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask")
-            if let error = model.errorMessage { Text(error).font(.footnote).foregroundStyle(.orange) }
+            if let error = model.errorMessage { Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange) }
             Section {
                 InputHelpRow("Current level", topic: .currentResearch) {
                     Picker("Current level", selection: Binding(
@@ -436,12 +436,12 @@ struct DurationAmountText: View {
         Button {
             exact.toggle()
         } label: {
-            Text(verbatim: exact ? DurationDisplay.exact(seconds) : DurationDisplay.webCompact(seconds))
+            Text(verbatim: exact ? DurationDisplay.exact(seconds, locale: AppText.locale) : DurationDisplay.webCompact(seconds))
                 .monospacedDigit()
                 .multilineTextAlignment(.trailing)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: DurationDisplay.exact(seconds)))
+        .accessibilityLabel(Text(verbatim: DurationDisplay.exact(seconds, locale: AppText.locale)))
         .accessibilityHint(Text("Tap to show exact time"))
     }
 }
@@ -459,7 +459,7 @@ private struct TechnologyModifiersView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if let error = model.errorMessage { Text(error).foregroundStyle(.orange).font(.footnote) }
+                if let error = model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange).font(.footnote) }
                 Section("Research bonuses") {
                     choice("Title", topic: .title, selection: $draft.title, options: [(0,"—"),(60,AppText.title("Scientist / Warden",condition:"Cross-server win")+" +60%"),(50,AppText.title("Scientist")+" +50%"),(40,AppText.title("Scientist",condition:"S3 defence lost")+" +40%"),(30,AppText.title("Architect",condition:"Cross-server win")+" +30%"),(25,AppText.title("Architect")+" / "+AppText.title("Consort",condition:"Cross-server win")+" +25%"),(20,AppText.title("Consort")+" / "+AppText.title("Architect",condition:"S3 defence lost")+" +20%"),(15,AppText.title("Consort",condition:"S3 defence lost")+" +15%")])
                     choice("Desert official", topic: .desertOfficial, selection: $draft.desertOfficialPct, options: [(0,"—"),(40,GameText.name("Sage of Oasis")+" +40%")])
@@ -490,9 +490,9 @@ private struct TechnologyModifiersView: View {
                 Section { InputHelpRow("Include Squad 4 in totals", topic: .squad4) { Toggle("Include Squad 4 in totals", isOn: $draft.squad4Active) } }.palmonRows()
                 if let factors = model.snapshot?.factors {
                     Section("Automatic bonuses") {
-                        InputHelpRow("Development resource reduction", topic: .developmentResearchCost) { LabeledContent("Development resource reduction", value: "\(factors.developmentResourcePct.formatted())%") }
-                        InputHelpRow("Development research speed", topic: .developmentResearchSpeed) { LabeledContent("Development research speed", value: "\(factors.developmentSpeedPct.formatted())%") }
-                        InputHelpRow("Guild Duel research speed", topic: .guildDuel) { LabeledContent("Guild Duel research speed", value: "\(factors.guildDuelSpeedPct.formatted())%") }
+                        InputHelpRow("Development resource reduction", topic: .developmentResearchCost) { LabeledContent("Development resource reduction", value: "\(factors.developmentResourcePct.formatted(.number.locale(AppText.locale)))%") }
+                        InputHelpRow("Development research speed", topic: .developmentResearchSpeed) { LabeledContent("Development research speed", value: "\(factors.developmentSpeedPct.formatted(.number.locale(AppText.locale)))%") }
+                        InputHelpRow("Guild Duel research speed", topic: .guildDuel) { LabeledContent("Guild Duel research speed", value: "\(factors.guildDuelSpeedPct.formatted(.number.locale(AppText.locale)))%") }
                         InputHelpRow("Adept Academic", topic: .adeptAcademic) { LabeledContent("Adept Academic", value: timeText(factors.adeptAcademicMinutes * 60)) }
                     }.palmonRows()
                 }
@@ -518,12 +518,12 @@ private struct TechnologyModifiersView: View {
         }
     }
     private func percentage(_ title: LocalizedStringKey, topic: InputHelpTopic, selection: Binding<Double>, values: [Double]) -> some View {
-        choice(title, topic: topic, selection: selection, options: values.map { ($0, "\($0.formatted())%") })
+        choice(title, topic: topic, selection: selection, options: values.map { ($0, "\($0.formatted(.number.locale(AppText.locale)))%") })
     }
     private func numeric(_ title: LocalizedStringKey, topic: InputHelpTopic, value: Binding<Double>) -> some View {
         InputHelpRow(title, topic: topic) {
             LabeledContent(title) {
-                TextField("0", value: value, format: .number.precision(.fractionLength(0...2)).locale(.current))
+                TextField("0", value: value, format: .number.precision(.fractionLength(0...2)).locale(AppText.locale))
                     .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
             }
         }

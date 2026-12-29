@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "プロフィールを復元しました。古い復元用コピーを安全に削除できませんでした。";
 "Recovery copies could not be completely cleared." = "復元用コピーを完全に削除できませんでした。";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "復元前のプロフィールのコピーをこの端末に保存します。 復元が成功し、以前のプロフィール一覧が有効だった場合、古い復元用コピーは削除されます。";
+
+/* Stable application errors */
+"error.profileBackup" = "無効または未対応のプロフィールバックアップです。";
+"error.profileName" = "プロフィール名は1〜80文字で入力してください。";
+"error.profileMissing" = "プロフィールが見つかりません。";
+"error.lastProfile" = "最後のプロフィールは削除できません。";
+"error.profileCatalog" = "このカタログはプロフィール「%@」の保存済み進行状況を変更してしまいます。";
+"error.staleSession" = "プロフィールが変更されました。この計算ツールを開き直してください。";
+"error.fileTooLarge" = "ファイルが許容サイズを超えています。";
+"error.schemaVersion" = "未対応の進行状況バージョン：%@";
+"error.invalidImport" = "有効なバックアップまたはインポートファイルとして読み込めませんでした。";
+"error.noKnownEntries" = "認識できる進行状況の項目がありません。";
+"error.calculation" = "計算結果が対応する数値範囲を超えています。";
+"error.modifiers" = "ボーナス値が対応範囲外です。";
+"error.schema" = "この進行状況の形式には対応していません。";
+"error.catalogMissing" = "カタログファイルがありません：%@";
+"error.catalogFile" = "無効または破損したカタログファイル：%@";
+"error.catalogInvalid" = "カタログを検証できませんでした。";
+"error.network" = "データをダウンロードできませんでした。接続を確認して再試行してください。";
+"error.catalogNotNewer" = "新しいカタログはありません。";
+"error.noRollback" = "以前のカタログはありません。";
+"error.storage" = "端末内のストレージにアクセスできません。ファイルと空き容量を確認してください。";
+"error.unexpected" = "予期しないエラーが発生しました。再試行してください。";
+"error.appResources" = "アプリのリソースを利用できません。";

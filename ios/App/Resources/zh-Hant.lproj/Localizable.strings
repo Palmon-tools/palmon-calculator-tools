@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "個人檔案已復原，但無法安全刪除較早的復原副本。";
 "Recovery copies could not be completely cleared." = "無法完全刪除復原副本。";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "還原前將在此裝置保留原檔案庫的復原副本。 復原成功後，如果先前的個人檔案庫有效，則會刪除較早的復原副本。";
+
+/* Stable application errors */
+"error.profileBackup" = "個人檔案備份無效或不受支援。";
+"error.profileName" = "請輸入1–80個字元的個人檔案名稱。";
+"error.profileMissing" = "找不到個人檔案。";
+"error.lastProfile" = "無法刪除最後一個個人檔案。";
+"error.profileCatalog" = "此資料目錄會變更個人檔案 %@ 中已儲存的進度。";
+"error.staleSession" = "個人檔案已變更，請重新開啟此計算器。";
+"error.fileTooLarge" = "檔案超過允許的大小。";
+"error.schemaVersion" = "不支援的進度版本：%@";
+"error.invalidImport" = "無法將此檔案讀取為有效備份或匯入檔案。";
+"error.noKnownEntries" = "未找到可辨識的進度項目。";
+"error.calculation" = "計算結果超出支援的數值範圍。";
+"error.modifiers" = "加成數值超出支援的範圍。";
+"error.schema" = "不支援此進度格式。";
+"error.catalogMissing" = "缺少資料目錄檔案：%@";
+"error.catalogFile" = "資料目錄檔案無效或損毀：%@";
+"error.catalogInvalid" = "無法驗證資料目錄。";
+"error.network" = "無法下載資料。請檢查連線並重試。";
+"error.catalogNotNewer" = "沒有更新的資料目錄版本。";
+"error.noRollback" = "沒有先前的資料目錄版本。";
+"error.storage" = "無法存取本機儲存空間。請檢查檔案及裝置可用空間。";
+"error.unexpected" = "發生意外錯誤，請重試。";
+"error.appResources" = "App 資源無法使用。";

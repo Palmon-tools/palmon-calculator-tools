@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "Profile wiederhergestellt. Ältere Wiederherstellungskopien konnten nicht sicher entfernt werden.";
 "Recovery copies could not be completely cleared." = "Wiederherstellungskopien konnten nicht vollständig gelöscht werden.";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "Vor der Wiederherstellung bleibt eine Kopie der bisherigen Profilsammlung auf diesem Gerät erhalten. Nach erfolgreicher Wiederherstellung werden ältere Wiederherstellungskopien entfernt, sofern der vorherige Profilbestand gültig war.";
+
+/* Stable application errors */
+"error.profileBackup" = "Ungültige oder nicht unterstützte Profilsicherung.";
+"error.profileName" = "Gib einen Profilnamen mit 1–80 Zeichen ein.";
+"error.profileMissing" = "Profil nicht gefunden.";
+"error.lastProfile" = "Das letzte Profil kann nicht gelöscht werden.";
+"error.profileCatalog" = "Dieser Datenkatalog würde den gespeicherten Fortschritt im Profil %@ verändern.";
+"error.staleSession" = "Das Profil wurde geändert. Öffne diesen Rechner erneut.";
+"error.fileTooLarge" = "Die Datei überschreitet die zulässige Größe.";
+"error.schemaVersion" = "Nicht unterstützte Fortschrittsversion: %@";
+"error.invalidImport" = "Diese Datei konnte nicht als gültige Sicherung oder Importdatei gelesen werden.";
+"error.noKnownEntries" = "Es wurden keine bekannten Fortschrittseinträge gefunden.";
+"error.calculation" = "Die Berechnung überschreitet den unterstützten Zahlenbereich.";
+"error.modifiers" = "Die Bonuswerte liegen außerhalb des unterstützten Bereichs.";
+"error.schema" = "Dieses Fortschrittsformat wird nicht unterstützt.";
+"error.catalogMissing" = "Katalogdatei fehlt: %@";
+"error.catalogFile" = "Ungültige oder beschädigte Katalogdatei: %@";
+"error.catalogInvalid" = "Der Datenkatalog konnte nicht überprüft werden.";
+"error.network" = "Daten konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.";
+"error.catalogNotNewer" = "Es ist kein neuerer Datenkatalog verfügbar.";
+"error.noRollback" = "Es ist kein vorheriger Datenkatalog verfügbar.";
+"error.storage" = "Auf den lokalen Speicher konnte nicht zugegriffen werden. Prüfe die Datei und den freien Gerätespeicher.";
+"error.unexpected" = "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.";
+"error.appResources" = "App-Ressourcen sind nicht verfügbar.";

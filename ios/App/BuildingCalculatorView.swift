@@ -10,10 +10,10 @@ struct ResourceAmountText: View {
         Button {
             exact.toggle()
         } label: {
-            Text(verbatim: exact ? amount.formatted() : ResourceDisplay.compact(amount)).monospacedDigit()
+            Text(verbatim: exact ? amount.formatted(.number.locale(AppText.locale)) : ResourceDisplay.compact(amount, locale: AppText.locale)).monospacedDigit()
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: amount.formatted()))
+        .accessibilityLabel(Text(verbatim: amount.formatted(.number.locale(AppText.locale))))
         .accessibilityHint(Text("Tap to show exact amount"))
     }
 }
@@ -21,7 +21,7 @@ struct ResourceAmountText: View {
 final class BuildingViewModel: ObservableObject {
     @Published private(set) var progress=BuildingProgress()
     @Published private(set) var snapshot: BuildingSnapshot?
-    @Published var errorMessage: String?
+    @Published var errorMessage: AppFailure?
     @Published private(set) var storageBlocked=false
     let calculator: BuildingCalculator
     private let persist: (BuildingProgress) throws -> Void
@@ -36,7 +36,7 @@ final class BuildingViewModel: ObservableObject {
         guard levels != techLevels || snapshot == nil else { return }
         techLevels=levels
         do { snapshot=try calculator.evaluate(progress,technologyLevels:levels); errorMessage=nil }
-        catch { errorMessage=error.localizedDescription; snapshot=nil }
+        catch { errorMessage=AppFailure.classify(error); snapshot=nil }
     }
     func current(_ item:BuildingInstance)->Decimal { calculator.current(item,progress) }
     func target(_ item:BuildingInstance)->Decimal { calculator.target(item,progress) }
@@ -47,7 +47,7 @@ final class BuildingViewModel: ObservableObject {
             let evaluated=try calculator.evaluate(p,technologyLevels:techLevels)
             try persist(p)
             progress=p; snapshot=evaluated; errorMessage=nil; return true
-        } catch { errorMessage=error.localizedDescription; return false }
+        } catch { errorMessage=AppFailure.classify(error); return false }
     }
     func set(_ item:BuildingInstance, level:Decimal, target:Bool) {
         var p=progress
@@ -111,23 +111,23 @@ struct BuildingCalculatorView: View {
     }
     var body: some View {
         List {
-            if let error=model.errorMessage { Section { Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows() }
+            if let error=model.errorMessage { Section { Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows() }
             if model.storageBlocked { Text("Saved progress could not be opened. Editing is disabled to protect the file.") }
             if tech.storageBlocked { Text("Research progress unavailable; automatic bonuses may be incomplete.").foregroundStyle(.orange) }
             if let s=model.snapshot {
                 Section("Remaining total") {
                     LabeledContent("Targets reached",value:"\(s.reachedTargets)/\(model.calculator.instances.count)")
-                    LabeledContent("Remaining upgrades",value:s.grand.stages.formatted())
+                    LabeledContent("Remaining upgrades",value:s.grand.stages.formatted(.number.locale(AppText.locale)))
                     BuildingTotalsView(totals:s.grand)
                     Text("Building work time, not an estimated completion date.").font(.caption).foregroundStyle(.secondary)
                 }.palmonRows()
                 Section("Automatic bonuses") {
-                    InputHelpRow("Development resource reduction", topic: .developmentBuildingCost) { LabeledContent("Development resource reduction",value:s.factors.developmentResourcePct.formatted()+"%") }
-                    InputHelpRow("Development building speed", topic: .developmentBuildingSpeed) { LabeledContent("Development building speed",value:s.factors.developmentSpeedPct.formatted()+"%") }
-                    InputHelpRow("Master Mason (min)", topic: .masterMason) { LabeledContent("Master Mason (min)",value:s.factors.masterMasonMinutes.formatted()) }
-                    InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:s.factors.speedBonusPct.formatted()+"%") }
+                    InputHelpRow("Development resource reduction", topic: .developmentBuildingCost) { LabeledContent("Development resource reduction",value:s.factors.developmentResourcePct.formatted(.number.locale(AppText.locale))+"%") }
+                    InputHelpRow("Development building speed", topic: .developmentBuildingSpeed) { LabeledContent("Development building speed",value:s.factors.developmentSpeedPct.formatted(.number.locale(AppText.locale))+"%") }
+                    InputHelpRow("Master Mason (min)", topic: .masterMason) { LabeledContent("Master Mason (min)",value:s.factors.masterMasonMinutes.formatted(.number.locale(AppText.locale))) }
+                    InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:s.factors.speedBonusPct.formatted(.number.locale(AppText.locale))+"%") }
                     InputHelpRow("Flat time reduction per level", topic: .flatTime) { LabeledContent("Flat time reduction per level") { DurationAmountText(seconds: s.factors.flatSeconds) } }
-                    InputHelpRow("Additional desert building speed", topic: .desertGeneral) { LabeledContent("Additional desert building speed",value:model.progress.modifiers.desertGeneral.formatted()+"%") }
+                    InputHelpRow("Additional desert building speed", topic: .desertGeneral) { LabeledContent("Additional desert building speed",value:model.progress.modifiers.desertGeneral.formatted(.number.locale(AppText.locale))+"%") }
                     Button("Building modifiers",systemImage:"slider.horizontal.3") { modifiers=true }.disabled(model.storageBlocked)
                 }.palmonRows()
             }
@@ -151,7 +151,7 @@ struct BuildingCalculatorView: View {
                 Button("Import levels",systemImage:"square.and.arrow.down") { importing=true }
                 Button("Export levels",systemImage:"square.and.arrow.up") {
                     do { document=BuildingDocument(data:try BuildingLegacyFormat.exportProgress(model.progress,calculator:model.calculator)); exporting=true }
-                    catch { model.errorMessage=error.localizedDescription }
+                    catch { model.errorMessage=AppFailure.classify(error) }
                 }
                 Button("Reset all levels",role:.destructive) { action = .reset; confirm=true }
                 Button("Max all levels",role:.destructive) { action = .max; confirm=true }
@@ -172,10 +172,10 @@ struct BuildingCalculatorView: View {
                 let size=try url.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0
                 guard size <= 5*1024*1024 else { throw BuildingError.invalidImport }
                 action = .imported(try BuildingLegacyFormat.importProgress(Data(contentsOf:url),calculator:model.calculator,modifiers:model.progress.modifiers)); confirm=true
-            } catch { model.errorMessage=error.localizedDescription }
+            } catch { model.errorMessage=AppFailure.classify(error) }
         }
         .fileExporter(isPresented:$exporting,document:document,contentType:.json,defaultFilename:"current_building_levels") { result in
-            if case .failure(let e)=result { model.errorMessage=e.localizedDescription }
+            if case .failure(let e)=result { model.errorMessage=AppFailure.classify(e) }
         }
         .confirmationDialog("Confirm progress change",isPresented:$confirm,titleVisibility:.visible,presenting:action) { a in
             Button(a.title,role:.destructive) {
@@ -209,10 +209,10 @@ private struct BuildingDetailView:View {
                 picker("Current level",target:false)
                 picker("Target level",target:true)
             }.palmonRows()
-            if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
+            if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange) }
             if let s=model.snapshot, let totals=s.instances[item.id] {
                 Section("Remaining total") {
-                    InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted()+"%") }
+                    InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted(.number.locale(AppText.locale))+"%") }
                     BuildingTotalsView(totals:totals)
                 }.palmonRows()
                 Section("Level details") {
@@ -269,7 +269,7 @@ private struct BuildingModifiersView:View {
         InputHelpRow(label, topic: topic) {
             Picker(label,selection:Binding(get:{draft[keyPath:key]},set:{draft[keyPath:key]=$0})) {
                 ForEach(values,id:\.self) { v in
-                    Text(verbatim:(names[v].map { AppText.string($0) + " · " } ?? "") + v.formatted()+unit).tag(v)
+                    Text(verbatim:(names[v].map { AppText.string($0) + " · " } ?? "") + v.formatted(.number.locale(AppText.locale))+unit).tag(v)
                 }
             }
         }
@@ -294,7 +294,7 @@ private struct BuildingModifiersView:View {
                     picker("Builder's Passion",topic:.buildersPassion,\.builderPassionMin,five.map{$0*36},unit:" min")
                     InputHelpRow("Palmon time bonus (min)", topic: .palmonBuilding) {
                         LabeledContent("Palmon time bonus (min)") {
-                            TextField("0",value:$draft.palmonBuildMin,format:.number.precision(.fractionLength(0...4)).locale(.current)).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                            TextField("0",value:$draft.palmonBuildMin,format:.number.precision(.fractionLength(0...4)).locale(AppText.locale)).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                         }
                     }
                     Text("Do not include the automatic Master Mason bonus in Palmon time.").font(.caption).foregroundStyle(.secondary)
@@ -313,7 +313,7 @@ private struct BuildingModifiersView:View {
                     picker("Barracks Fort",topic:.barracks,\.desertBarracks,five)
                     picker("Build Calculus",topic:.buildCalculus,\.desertCalculus,five.map{$0*0.5})
                 }.palmonRows()
-                if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange) }
+                if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange) }
             }.palmonPage().tint(PalmonTheme.amber).navigationTitle("Building modifiers")
                 .toolbar {
                     ToolbarItem(placement:.cancellationAction) { Button("Cancel") { dismiss() } }

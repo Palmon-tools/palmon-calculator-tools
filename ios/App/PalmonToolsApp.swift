@@ -21,7 +21,7 @@ struct RootView: View {
     @AppStorage(AppLanguage.preferenceKey) private var languagePreference = AppLanguage.system.rawValue
     @Environment(\.locale) private var systemLocale
     @State private var manager: ProfileManager?
-    @State private var loadError: String?
+    @State private var loadError: AppFailure?
 
     var body: some View {
         Group {
@@ -30,7 +30,7 @@ struct RootView: View {
             } else if let loadError {
                 ContentUnavailableView {
                     Label("Catalog could not be loaded", systemImage: "exclamationmark.triangle")
-                } description: { Text(verbatim: loadError) }
+                } description: { Text(verbatim: loadError.message) }
             } else {
                 ProgressView("Loading offline data…")
             }
@@ -38,7 +38,7 @@ struct RootView: View {
         .environment(\.locale, AppLanguage.resolve(languagePreference).locale(system: systemLocale))
         .task {
             guard manager == nil, loadError == nil else { return }
-            guard let resources = Bundle.main.resourceURL else { loadError = "App resources unavailable"; return }
+            guard let resources = Bundle.main.resourceURL else { loadError = AppFailure(key: "error.appResources"); return }
             do {
                 let folder = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("PalmonTools", isDirectory: true)
                 let updateStore = CatalogUpdateStore(directory: folder)
@@ -49,7 +49,7 @@ struct RootView: View {
                 let newManager = ProfileManager(catalog: loaded.catalog, updateState: loaded.state, updateStore: updateStore, recovered: loaded.recovered)
                 manager = newManager
                 if newManager.automaticUpdates { await newManager.checkForCatalogUpdate(manual: false) }
-            } catch { loadError = error.localizedDescription }
+            } catch { loadError = AppFailure.classify(error) }
         }
     }
 }
@@ -179,7 +179,7 @@ private struct HomeView: View {
                     resources: buildingModel.snapshot?.grand.adjustedResources ?? [:],
                     seconds: buildingModel.snapshot.map { Double($0.grand.adjustedTimeSeconds) },
                     scope: "Progress to selected targets",
-                    reachedTargets: buildingModel.snapshot.map { "\($0.reachedTargets.formatted()) / \(buildingModel.calculator.instances.count.formatted())" }
+                    reachedTargets: buildingModel.snapshot.map { "\($0.reachedTargets.formatted(.number.locale(AppText.locale))) / \(buildingModel.calculator.instances.count.formatted(.number.locale(AppText.locale)))" }
                 )
                 }
                 Text("Work times are summed, not calendar completion dates.")
@@ -251,22 +251,22 @@ private struct DashboardCard: View {
                 if let fraction = progress.fractionCompleted, let display = progress.displayFraction {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(alignment: .firstTextBaseline) {
-                            Text(display.formatted(.percent.precision(.fractionLength(0...1))))
+                            Text(display.formatted(.percent.precision(.fractionLength(0...1)).locale(AppText.locale)))
                                 .font(.system(.title, design: .rounded, weight: .bold)).monospacedDigit()
                                 .foregroundStyle(tool.accent)
                             Spacer()
-                            Text(verbatim: "\(progress.completed.formatted()) / \(progress.total.formatted())")
+                            Text(verbatim: "\(progress.completed.formatted(.number.locale(AppText.locale))) / \(progress.total.formatted(.number.locale(AppText.locale)))")
                                 .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                         }
                         PalmonProgressBar(fraction: fraction, accent: tool.accent)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel(Text(scope))
-                    .accessibilityValue(Text(verbatim: display.formatted(.percent.precision(.fractionLength(0...1))) + ", " + progress.completed.formatted() + " / " + progress.total.formatted()))
+                    .accessibilityValue(Text(verbatim: display.formatted(.percent.precision(.fractionLength(0...1)).locale(AppText.locale)) + ", " + progress.completed.formatted(.number.locale(AppText.locale)) + " / " + progress.total.formatted(.number.locale(AppText.locale))))
                 } else {
                     Text("No upgrades planned").font(.subheadline).foregroundStyle(.secondary)
                 }
-                LabeledContent("Remaining upgrades", value: progress.remaining.formatted())
+                LabeledContent("Remaining upgrades", value: progress.remaining.formatted(.number.locale(AppText.locale)))
                     .font(.subheadline)
                 if let reachedTargets, progress.total > 0 {
                     LabeledContent("Targets reached", value: reachedTargets).font(.subheadline)
@@ -458,7 +458,7 @@ private struct SettingsView: View {
                 if manager.updateBusy { ProgressView("Checking catalog…") }
                 if let status = manager.updateStatus { Text(status).font(.footnote).foregroundStyle(.secondary) }
                 if let error = manager.updateError {
-                    Text(verbatim: error).font(.footnote).foregroundStyle(.orange).textSelection(.enabled)
+                    Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange).textSelection(.enabled)
                 }
                 if let previous = manager.updateState.previous, previous.manifest.release < manager.updateState.current.manifest.release {
                     Button("Restore previous catalog", role: .destructive) { confirmRollback = true }
@@ -468,10 +468,10 @@ private struct SettingsView: View {
             }.palmonRows()
             Section("Offline data ready") {
                 let summary = manager.catalog.summary
-                LabeledContent("Technologies", value: summary.technologyCount.formatted())
-                LabeledContent("Building types", value: summary.enabledBuildingTypeCount.formatted())
-                LabeledContent("Building slots", value: summary.buildingInstanceCount.formatted())
-                LabeledContent("Achievements", value: summary.fateCount.formatted())
+                LabeledContent("Technologies", value: summary.technologyCount.formatted(.number.locale(AppText.locale)))
+                LabeledContent("Building types", value: summary.enabledBuildingTypeCount.formatted(.number.locale(AppText.locale)))
+                LabeledContent("Building slots", value: summary.buildingInstanceCount.formatted(.number.locale(AppText.locale)))
+                LabeledContent("Achievements", value: summary.fateCount.formatted(.number.locale(AppText.locale)))
                 if let version = summary.technologyVersion {
                     LabeledContent("Technology data version", value: version)
                 }

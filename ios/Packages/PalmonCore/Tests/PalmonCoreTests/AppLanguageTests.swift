@@ -50,4 +50,38 @@ final class AppLanguageTests: XCTestCase {
         XCTAssertTrue(keys.contains("help.palmonBuilding"))
         XCTAssertTrue(keys.contains("help.currentFate"))
     }
+
+    func testStableErrorClassificationForImportStorageAndCatalog() {
+        XCTAssertEqual(AppFailure.classify(TechnologyProgressError.invalidImport).key, "error.invalidImport")
+        XCTAssertEqual(AppFailure.classify(BuildingError.unknownKeys).key, "error.noKnownEntries")
+        XCTAssertEqual(AppFailure.classify(FateCalculationError.unsupportedVersion).key, "error.schema")
+        XCTAssertEqual(AppFailure.classify(ProfileError.staleSession).key, "error.staleSession")
+        XCTAssertEqual(AppFailure.classify(CocoaError(.fileWriteOutOfSpace)).key, "error.storage")
+        XCTAssertEqual(AppFailure.classify(URLError(.notConnectedToInternet)).key, "error.network")
+        XCTAssertEqual(AppFailure.classify(CatalogUpdateError.invalidFile("techtrees_final.json")),
+                       AppFailure(key: "error.catalogFile", argument: "techtrees_final.json"))
+        XCTAssertEqual(AppFailure.classify(TechnologyProgressError.unsupportedVersion(99)),
+                       AppFailure(key: "error.schemaVersion", argument: "99"))
+    }
+
+    func testExistingErrorCanRenderInAnotherLanguageWithoutChangingArgument() {
+        let message = AppFailure.classify(ProfileError.incompatibleCatalog("Player %@"))
+        XCTAssertEqual(message.rendered { _ in "Profile: %@" }, "Profile: Player %@")
+        XCTAssertEqual(message.rendered { _ in "Profil %@ ist betroffen." }, "Profil Player %@ ist betroffen.")
+        let decoder = DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "private technical details"))
+        XCTAssertEqual(AppFailure.classify(decoder), AppFailure(key: "error.invalidImport"))
+    }
+
+    func testExplicitLocaleControlsResourceAndDecimalPresentation() {
+        let germanDevice = Locale(identifier: "de_DE")
+        let englishDevice = Locale(identifier: "en_US")
+        let en = AppLanguage.en.locale(system: germanDevice)
+        let de = AppLanguage.de.locale(system: englishDevice)
+        XCTAssertEqual(ResourceDisplay.compact(1_250_000, locale: en), "1.25 M")
+        XCTAssertEqual(ResourceDisplay.compact(1_250_000_000, locale: de), "1,25 B")
+        XCTAssertEqual(DurationDisplay.exact(1.25, locale: en), "1.25s")
+        XCTAssertEqual(DurationDisplay.exact(1.25, locale: de), "1,25s")
+        XCTAssertEqual(DurationDisplay.webCompact(90061), "1d 1h")
+        XCTAssertEqual(AppLanguage.system.locale(system: germanDevice), germanDevice)
+    }
 }

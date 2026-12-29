@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "档案已恢复，但无法安全删除较早的恢复副本。";
 "Recovery copies could not be completely cleared." = "无法完全删除恢复副本。";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "恢复前将在此设备保留原档案库的恢复副本。 恢复成功后，如果先前的档案库有效，则会删除较早的恢复副本。";
+
+/* Stable application errors */
+"error.profileBackup" = "档案备份无效或不受支持。";
+"error.profileName" = "请输入1–80个字符的档案名称。";
+"error.profileMissing" = "找不到档案。";
+"error.lastProfile" = "无法删除最后一个档案。";
+"error.profileCatalog" = "此数据目录会更改档案 %@ 中已保存的进度。";
+"error.staleSession" = "档案已更改，请重新打开此计算器。";
+"error.fileTooLarge" = "文件超过允许的大小。";
+"error.schemaVersion" = "不支持的进度版本：%@";
+"error.invalidImport" = "无法将此文件读取为有效备份或导入文件。";
+"error.noKnownEntries" = "未找到可识别的进度条目。";
+"error.calculation" = "计算结果超出支持的数值范围。";
+"error.modifiers" = "加成数值超出支持的范围。";
+"error.schema" = "不支持此进度格式。";
+"error.catalogMissing" = "缺少数据目录文件：%@";
+"error.catalogFile" = "数据目录文件无效或损坏：%@";
+"error.catalogInvalid" = "无法验证数据目录。";
+"error.network" = "无法下载数据。请检查连接并重试。";
+"error.catalogNotNewer" = "没有更新的数据目录版本。";
+"error.noRollback" = "没有之前的数据目录版本。";
+"error.storage" = "无法访问本地存储。请检查文件和设备可用空间。";
+"error.unexpected" = "发生意外错误，请重试。";
+"error.appResources" = "应用资源不可用。";

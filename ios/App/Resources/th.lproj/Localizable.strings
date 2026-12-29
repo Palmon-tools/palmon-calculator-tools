@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "กู้คืนโปรไฟล์แล้ว แต่ไม่สามารถลบสำเนาสำหรับกู้คืนเก่าได้อย่างปลอดภัย";
 "Recovery copies could not be completely cleared." = "ไม่สามารถลบสำเนาสำหรับกู้คืนได้ทั้งหมด";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "ก่อนกู้คืนจะเก็บสำเนาโปรไฟล์เดิมไว้บนอุปกรณ์นี้ เมื่อกู้คืนสำเร็จ สำเนาสำหรับกู้คืนเก่าจะถูกลบหากชุดโปรไฟล์ก่อนหน้าถูกต้อง";
+
+/* Stable application errors */
+"error.profileBackup" = "ข้อมูลสำรองโปรไฟล์ไม่ถูกต้องหรือไม่รองรับ";
+"error.profileName" = "กรอกชื่อโปรไฟล์ 1–80 ตัวอักษร";
+"error.profileMissing" = "ไม่พบโปรไฟล์";
+"error.lastProfile" = "ไม่สามารถลบโปรไฟล์สุดท้ายได้";
+"error.profileCatalog" = "ชุดข้อมูลนี้จะเปลี่ยนความคืบหน้าที่บันทึกไว้ในโปรไฟล์ %@";
+"error.staleSession" = "โปรไฟล์มีการเปลี่ยนแปลง โปรดเปิดเครื่องคำนวณนี้อีกครั้ง";
+"error.fileTooLarge" = "ไฟล์มีขนาดเกินที่อนุญาต";
+"error.schemaVersion" = "เวอร์ชันความคืบหน้าที่ไม่รองรับ: %@";
+"error.invalidImport" = "ไม่สามารถอ่านไฟล์นี้เป็นข้อมูลสำรองหรือไฟล์นำเข้าที่ถูกต้องได้";
+"error.noKnownEntries" = "ไม่พบรายการความคืบหน้าที่รู้จัก";
+"error.calculation" = "ผลการคำนวณเกินช่วงตัวเลขที่รองรับ";
+"error.modifiers" = "ค่าโบนัสอยู่นอกช่วงที่รองรับ";
+"error.schema" = "ไม่รองรับรูปแบบความคืบหน้านี้";
+"error.catalogMissing" = "ไม่พบไฟล์ชุดข้อมูล: %@";
+"error.catalogFile" = "ไฟล์ชุดข้อมูลไม่ถูกต้องหรือเสียหาย: %@";
+"error.catalogInvalid" = "ไม่สามารถตรวจสอบชุดข้อมูลได้";
+"error.network" = "ดาวน์โหลดข้อมูลไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง";
+"error.catalogNotNewer" = "ไม่มีชุดข้อมูลเวอร์ชันใหม่กว่า";
+"error.noRollback" = "ไม่มีชุดข้อมูลเวอร์ชันก่อนหน้า";
+"error.storage" = "เข้าถึงพื้นที่จัดเก็บในอุปกรณ์ไม่ได้ โปรดตรวจสอบไฟล์และพื้นที่ว่าง";
+"error.unexpected" = "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองอีกครั้ง";
+"error.appResources" = "ไม่สามารถใช้ทรัพยากรของแอปได้";

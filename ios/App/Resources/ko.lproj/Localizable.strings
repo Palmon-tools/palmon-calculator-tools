@@ -1472,3 +1472,27 @@
 "Profiles restored. Older recovery copies could not be safely removed." = "프로필을 복원했습니다. 이전 복구 사본을 안전하게 삭제하지 못했습니다.";
 "Recovery copies could not be completely cleared." = "복구 사본을 완전히 삭제하지 못했습니다.";
 "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "복원하기 전에 이전 프로필 목록의 복구 사본을 이 기기에 보관합니다. 복원이 성공하고 이전 프로필 모음이 유효한 경우 이전 복구 사본이 삭제됩니다.";
+
+/* Stable application errors */
+"error.profileBackup" = "잘못되었거나 지원되지 않는 프로필 백업입니다.";
+"error.profileName" = "프로필 이름을 1~80자로 입력하세요.";
+"error.profileMissing" = "프로필을 찾을 수 없습니다.";
+"error.lastProfile" = "마지막 프로필은 삭제할 수 없습니다.";
+"error.profileCatalog" = "이 카탈로그는 프로필 %@의 저장된 진행 상황을 변경합니다.";
+"error.staleSession" = "프로필이 변경되었습니다. 계산기를 다시 여세요.";
+"error.fileTooLarge" = "파일이 허용 크기를 초과합니다.";
+"error.schemaVersion" = "지원되지 않는 진행 상황 버전: %@";
+"error.invalidImport" = "유효한 백업 또는 가져오기 파일로 읽을 수 없습니다.";
+"error.noKnownEntries" = "인식된 진행 상황 항목이 없습니다.";
+"error.calculation" = "계산 결과가 지원되는 숫자 범위를 초과합니다.";
+"error.modifiers" = "보너스 값이 지원 범위를 벗어났습니다.";
+"error.schema" = "지원되지 않는 진행 상황 형식입니다.";
+"error.catalogMissing" = "카탈로그 파일 없음: %@";
+"error.catalogFile" = "잘못되었거나 손상된 카탈로그 파일: %@";
+"error.catalogInvalid" = "카탈로그를 검증할 수 없습니다.";
+"error.network" = "데이터를 다운로드할 수 없습니다. 연결을 확인하고 다시 시도하세요.";
+"error.catalogNotNewer" = "더 최신 카탈로그가 없습니다.";
+"error.noRollback" = "이전 카탈로그가 없습니다.";
+"error.storage" = "로컬 저장소에 접근할 수 없습니다. 파일과 기기의 여유 공간을 확인하세요.";
+"error.unexpected" = "예기치 않은 오류가 발생했습니다. 다시 시도하세요.";
+"error.appResources" = "앱 리소스를 사용할 수 없습니다.";

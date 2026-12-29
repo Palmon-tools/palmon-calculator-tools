@@ -7,7 +7,7 @@ final class FateViewModel: ObservableObject {
     @Published private(set) var progress=FateProgress()
     @Published private(set) var visibleSnapshot:FateSnapshot?
     @Published private(set) var storageBlocked=false
-    @Published var errorMessage:String?
+    @Published var errorMessage:AppFailure?
     let calculator:FateCalculator
     private let persist:(FateProgress) throws -> Void
     init(catalog:FateCatalog, initial:FateProgress, persist:@escaping (FateProgress) throws -> Void) {
@@ -15,7 +15,7 @@ final class FateViewModel: ObservableObject {
         self.persist=persist
         progress=calculator.normalized(initial)
         do { visibleSnapshot=try calculator.evaluate(progress) }
-        catch { errorMessage=error.localizedDescription;storageBlocked=true }
+        catch { errorMessage=AppFailure.classify(error);storageBlocked=true }
     }
     @discardableResult func commit(_ candidate:FateProgress)->Bool {
         guard !storageBlocked else { return false }
@@ -25,7 +25,7 @@ final class FateViewModel: ObservableObject {
             try persist(p)
             progress=p;visibleSnapshot=visible;errorMessage=nil
             return true
-        } catch { errorMessage=error.localizedDescription;return false }
+        } catch { errorMessage=AppFailure.classify(error);return false }
     }
     func setStage(_ fate:Fate,_ stage:Int) {
         var p=progress;p.stages[String(fate.group)]=min(6,max(0,stage));commit(p)
@@ -79,12 +79,12 @@ struct FateCalculatorView:View {
     private var snapshot:FateSnapshot? { model.visibleSnapshot }
     var body:some View {
         List {
-            if let error=model.errorMessage { Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled) }
+            if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled) }
             if model.storageBlocked { Text("Saved progress could not be opened. Editing is disabled to protect the file.") }
             if let totals=snapshot?.totals {
                 Section("Achievement overview") {
                     LabeledContent("Activated",value:"\(totals.active)/\(totals.count)")
-                    LabeledContent("At stage VI",value:totals.maxed.formatted())
+                    LabeledContent("At stage VI",value:totals.maxed.formatted(.number.locale(AppText.locale)))
                     LabeledContent("Achievement power") { ResourceAmountText(amount:totals.power) }
                     FateCostView(costs:totals.remaining)
                     Text("Totals include all selected available achievements, independent of search and completion filters.").font(.caption).foregroundStyle(.secondary)
@@ -123,7 +123,7 @@ struct FateCalculatorView:View {
                 Button("Import stages",systemImage:"square.and.arrow.down") {importing=true}
                 Button("Export stages",systemImage:"square.and.arrow.up") {
                     do {document=FateDocument(data:try FateLegacyFormat.exportStages(model.progress,calculator:model.calculator));exporting=true}
-                    catch {model.errorMessage=error.localizedDescription}
+                    catch {model.errorMessage=AppFailure.classify(error)}
                 }
                 Button("Reset all achievements",role:.destructive) {action = .reset;confirm=true}
                 Button("Set all to stage VI",role:.destructive) {action = .max;confirm=true}
@@ -139,10 +139,10 @@ struct FateCalculatorView:View {
                 let size=try url.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0
                 guard size<=5*1024*1024 else {throw FateCalculationError.invalidImport}
                 action = .imported(try FateLegacyFormat.importStages(Data(contentsOf:url),calculator:model.calculator));confirm=true
-            } catch {model.errorMessage=error.localizedDescription}
+            } catch {model.errorMessage=AppFailure.classify(error)}
         }
         .fileExporter(isPresented:$exporting,document:document,contentType:.json,defaultFilename:"current_fate_stages") {result in
-            if case .failure(let e)=result {model.errorMessage=e.localizedDescription}
+            if case .failure(let e)=result {model.errorMessage=AppFailure.classify(e)}
         }
         .confirmationDialog("Confirm progress change",isPresented:$confirm,titleVisibility:.visible,presenting:action) { a in
             Button(a.title,role:.destructive) {
@@ -165,7 +165,7 @@ private struct FateDetailView:View {
             if GameText.name(fate.name, key: "fate_group_\(fate.group)") != fate.name {
                 Text(verbatim:fate.name).font(.caption).foregroundStyle(.secondary)
             }
-            if let error=model.errorMessage {Text(verbatim:error).foregroundStyle(.orange).textSelection(.enabled)}
+            if let error=model.errorMessage {Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled)}
             Section {
                 InputHelpRow("Current stage", topic: .currentFate) {
                     Picker("Current stage",selection:Binding(get:{st},set:{model.setStage(fate,$0)})) {
@@ -186,13 +186,13 @@ private struct FateDetailView:View {
                             }
                         }
                         Spacer()
-                        if hero.evo>0 {LabeledContent("Evolution",value:hero.evo.formatted()).fixedSize()}
+                        if hero.evo>0 {LabeledContent("Evolution",value:hero.evo.formatted(.number.locale(AppText.locale))).fixedSize()}
                     }
                 }
             }.palmonRows()
             Section("Requirements") {
-                if fate.baseLevel>0 {LabeledContent("Camp level",value:fate.baseLevel.formatted())}
-                if fate.openDay>0 && fate.openDay<9999 {LabeledContent("Server day",value:fate.openDay.formatted())}
+                if fate.baseLevel>0 {LabeledContent("Camp level",value:fate.baseLevel.formatted(.number.locale(AppText.locale)))}
+                if fate.openDay>0 && fate.openDay<9999 {LabeledContent("Server day",value:fate.openDay.formatted(.number.locale(AppText.locale)))}
                 if fate.seasonDay.count>=2 {LabeledContent("Season / day",value:"\(fate.seasonDay[0]) / \(fate.seasonDay[1])")}
                 if fate.openDay>0 && fate.openDay<9999 && fate.seasonDay.count>=2 {Text("Server day or season/day condition.").font(.caption).foregroundStyle(.secondary)}
                 if let req=fate.requiresFate {requirement(req)}
@@ -279,7 +279,7 @@ private struct FateStatRow:View {
     var body:some View {
         LabeledContent {
             if pct {
-                Text(verbatim:(Double(value)/100).formatted(.number.precision(.fractionLength(2)))+"%").monospacedDigit()
+                Text(verbatim:(Double(value)/100).formatted(.number.precision(.fractionLength(2)).locale(AppText.locale))+"%").monospacedDigit()
             } else {
                 HStack(spacing:1) {Text(verbatim:"+");ResourceAmountText(amount:value)}
             }

@@ -17,12 +17,12 @@ final class ProfileManager: ObservableObject {
     private let store: ProfileLibraryStore?
     @Published private(set) var library: ProfileLibrary?
     @Published private(set) var session: Session?
-    @Published var errorMessage: String?
+    @Published var errorMessage: AppFailure?
 
     @Published private(set) var updateState: CatalogUpdateState
     @Published private(set) var updateBusy = false
     @Published private(set) var updateStatus: LocalizedStringKey?
-    @Published private(set) var updateError: String?
+    @Published private(set) var updateError: AppFailure?
     @Published var automaticUpdates: Bool = UserDefaults.standard.object(forKey: "automaticCatalogUpdates") as? Bool ?? true {
         didSet { UserDefaults.standard.set(automaticUpdates, forKey: "automaticCatalogUpdates") }
     }
@@ -41,7 +41,7 @@ final class ProfileManager: ObservableObject {
             let state = try store.loadOrMigrate(defaultName: AppText.string("Default profile"), catalog: catalog)
             library = state
             rebuildSession()
-        } catch { errorMessage = error.localizedDescription }
+        } catch { errorMessage = AppFailure.classify(error) }
     }
 
     /// Revalidate the latest profiles immediately before changing the catalog.
@@ -89,7 +89,7 @@ final class ProfileManager: ObservableObject {
             if !Task.isCancelled {
                 updateStatus = "Offline catalog retained"
                 // The localized status is always shown; technical details help diagnose a manual check.
-                if manual { updateError = error.localizedDescription }
+                if manual { updateError = AppFailure.classify(error) }
             }
         }
     }
@@ -102,7 +102,7 @@ final class ProfileManager: ObservableObject {
             let candidate = try next.current.validatedCatalog()
             try applyCatalog(next, catalog: candidate)
             updateStatus = "Previous catalog restored"
-        } catch { updateError = error.localizedDescription }
+        } catch { updateError = AppFailure.classify(error) }
     }
 
     private func rebuildSession() {
@@ -145,7 +145,7 @@ final class ProfileManager: ObservableObject {
             library = state
             if rebuild || changed { rebuildSession() }
             errorMessage = nil
-        } catch { errorMessage = error.localizedDescription }
+        } catch { errorMessage = AppFailure.classify(error) }
     }
 
     func create(_ name: String) { change { try $0.create(name: name) } }
@@ -174,8 +174,8 @@ final class ProfileManager: ObservableObject {
             let pruned = try store.restore(state)
             library = state
             rebuildSession()
-            errorMessage = pruned ? nil : AppText.string("Profiles restored. Older recovery copies could not be safely removed.")
-        } catch { errorMessage = error.localizedDescription }
+            errorMessage = pruned ? nil : AppFailure(key: "Profiles restored. Older recovery copies could not be safely removed.")
+        } catch { errorMessage = AppFailure.classify(error) }
     }
 
     func clearRecoveryCopies() {
@@ -184,7 +184,7 @@ final class ProfileManager: ObservableObject {
             try store.clearRecoveryCopies()
             errorMessage = nil
         } catch {
-            errorMessage = AppText.string("Recovery copies could not be completely cleared.")
+            errorMessage = AppFailure(key: "Recovery copies could not be completely cleared.")
         }
     }
 }
@@ -217,7 +217,7 @@ struct ProfilesView: View {
     var body: some View {
         List {
             if let error = manager.errorMessage {
-                Section { Text(verbatim: error).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
+                Section { Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
             }
             if let library = manager.library {
                 Section("Local profiles") {
@@ -256,7 +256,7 @@ struct ProfilesView: View {
             Section("Backup") {
                 Button("Export profile backup", systemImage: "square.and.arrow.up") {
                     do { document = ProfileBackupDocument(data: try manager.exportBackup()); exporting = true }
-                    catch { manager.errorMessage = error.localizedDescription }
+                    catch { manager.errorMessage = AppFailure.classify(error) }
                 }.disabled(manager.library == nil)
                 Button("Restore profile backup", systemImage: "square.and.arrow.down") { importing = true }
                 Text("A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library.").font(.caption).foregroundStyle(.secondary)
@@ -290,7 +290,7 @@ struct ProfilesView: View {
             Text("Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept.")
         }
         .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "palmontools-profiles") { result in
-            if case .failure(let error) = result { manager.errorMessage = error.localizedDescription }
+            if case .failure(let error) = result { manager.errorMessage = AppFailure.classify(error) }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             do {
@@ -299,7 +299,7 @@ struct ProfilesView: View {
                 defer { if access { url.stopAccessingSecurityScopedResource() } }
                 pendingBackup = try manager.readBackup(url)
                 confirmRestore = true
-            } catch { manager.errorMessage = error.localizedDescription }
+            } catch { manager.errorMessage = AppFailure.classify(error) }
         }
         .confirmationDialog("Replace all local profiles?", isPresented: $confirmRestore, titleVisibility: .visible) {
             Button("Restore profile backup", role: .destructive) {
