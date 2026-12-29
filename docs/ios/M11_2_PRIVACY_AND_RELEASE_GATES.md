@@ -78,3 +78,9 @@ After A01, replace wording with verified actual retention, controls and deletion
 - https://www.gesetze-im-internet.de/ddg/__5.html
 
 Completion: M11.2 review and Build 25 planning prepared; actual provider responses, classification, privacy label, correction approval and rights confirmation remain release gates. Follow with M11.3 feedback management without changing live code or collecting personal tester data on GitHub.
+
+## Owner decisions (29 Dec 2026)
+- Palmon Tools is explicitly operated independently of Yutiforge. Noncommercial restrictions remain confirmed. This supports an app-specific non-trader assessment; the actual App Store Connect declaration and legal conclusion still need verification. No change to other apps/account status.
+- Owner agrees that Apple crash and performance analytics may be used, but they are not required. Recommendation: start with privacy-preserving aggregate Apple reports; no additional analytics/advertising SDK and no app feature dependent on analytics. Assess actual production diagnostic fields/retention and any individual report access before completing Apple's privacy label; keep TestFlight handling distinct. Not enabled or configured here.
+- Owner expressly approves publication of the current-build recovery disclosure in DE/EN. Text added only to section 6 of privacy.html in feature commit `7085c76e659589058ba8832f6a38f6eb028f5f77` and main commit `4d992f4ac9ec972df3184a29f052f65fe927416a`. Strict gate and 11/11 regressions passed. A01 recovery deletion/retention controls remain Build 25 scope. Earlier draft-only notes above are historical for this particular disclosure.
+- GitHub raw/Pages role and endpoint retention, consumer Gmail relationship, actual Apple privacy label and public App Store rights scope remain release gates. Do not equate approval of wording with legal certification.
