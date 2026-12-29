@@ -128,7 +128,7 @@ struct TechnologyCalculatorView: View {
     var body: some View {
         List {
             if let error = model.errorMessage {
-                Section { Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
+                Section { Text(verbatim: error.message).font(.footnote).foregroundStyle(PalmonTheme.amber).textSelection(.enabled) }.palmonRows()
             }
             if model.storageBlocked {
                 Section { Text("Saved progress could not be opened. Editing is disabled to protect the file.").foregroundStyle(.secondary) }.palmonRows()
@@ -243,7 +243,7 @@ private struct TechnologyTreeView: View {
     var body: some View {
         List {
             CatalogHeading(name: tree.displayName, key: tree.nameKey, folder: "tech_icons", asset: tree.iconSpritePath, fallback: "flask")
-            if let error = model.errorMessage { Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange) }
+            if let error = model.errorMessage { Text(verbatim: error.message).font(.footnote).foregroundStyle(PalmonTheme.amber) }
             if let totals = model.snapshot?.trees[tree.id] {
                 Section("Remaining total") { TechnologyTotalsView(totals: totals) }.palmonRows()
             }
@@ -346,7 +346,7 @@ private struct TechnologyDetailView: View {
     var body: some View {
         List {
             CatalogHeading(name: tech.displayName, key: tech.nameKey, folder: "tech_icons", asset: tech.iconSpritePath, fallback: "flask")
-            if let error = model.errorMessage { Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange) }
+            if let error = model.errorMessage { Text(verbatim: error.message).font(.footnote).foregroundStyle(PalmonTheme.amber) }
             Section {
                 InputHelpRow("Current level", topic: .currentResearch) {
                     Picker("Current level", selection: Binding(
@@ -401,19 +401,7 @@ private struct TechnologyTotalsView: View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(keys, id: \.self) { key in
                 if let raw = totals.rawResources[key], let net = totals.adjustedResources[key] {
-                    HStack(alignment: .firstTextBaseline) {
-                        ResourceLabel(key: key)
-                        Spacer()
-                        VStack(alignment: .trailing) {
-                            ResourceAmountText(amount: net)
-                            if raw != net {
-                                HStack(spacing: 4) {
-                                    Text("Raw")
-                                    ResourceAmountText(amount: raw)
-                                }.font(.caption).foregroundStyle(.secondary)
-                            }
-                        }
-                    }
+                    ResourceBreakdownRow(key: key, raw: raw, net: net)
                 }
             }
             LabeledContent("Research work time") { DurationAmountText(seconds: totals.adjustedTimeSeconds) }
@@ -439,6 +427,8 @@ struct DurationAmountText: View {
             Text(verbatim: exact ? DurationDisplay.exact(seconds, locale: AppText.locale) : DurationDisplay.webCompact(seconds))
                 .monospacedDigit()
                 .multilineTextAlignment(.trailing)
+                .fixedSize(horizontal: false, vertical: true)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: DurationDisplay.exact(seconds, locale: AppText.locale)))
@@ -459,7 +449,7 @@ private struct TechnologyModifiersView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if let error = model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange).font(.footnote) }
+                if let error = model.errorMessage { Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber).font(.footnote) }
                 Section("Research bonuses") {
                     choice("Title", topic: .title, selection: $draft.title, options: [(0,"—"),(60,AppText.title("Scientist / Warden",condition:"Cross-server win")+" +60%"),(50,AppText.title("Scientist")+" +50%"),(40,AppText.title("Scientist",condition:"S3 defence lost")+" +40%"),(30,AppText.title("Architect",condition:"Cross-server win")+" +30%"),(25,AppText.title("Architect")+" / "+AppText.title("Consort",condition:"Cross-server win")+" +25%"),(20,AppText.title("Consort")+" / "+AppText.title("Architect",condition:"S3 defence lost")+" +20%"),(15,AppText.title("Consort",condition:"S3 defence lost")+" +15%")])
                     choice("Desert official", topic: .desertOfficial, selection: $draft.desertOfficialPct, options: [(0,"—"),(40,GameText.name("Sage of Oasis")+" +40%")])

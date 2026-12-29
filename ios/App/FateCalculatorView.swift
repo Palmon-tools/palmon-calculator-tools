@@ -61,6 +61,7 @@ private func stageLabel(_ stage:Int)->String {
 }
 
 struct FateCalculatorView:View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ObservedObject var model:FateViewModel
     @State private var hideDone=false
     @State private var query=""
@@ -79,7 +80,7 @@ struct FateCalculatorView:View {
     private var snapshot:FateSnapshot? { model.visibleSnapshot }
     var body:some View {
         List {
-            if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled) }
+            if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber).textSelection(.enabled) }
             if model.storageBlocked { Text("Saved progress could not be opened. Editing is disabled to protect the file.") }
             if let totals=snapshot?.totals {
                 Section("Achievement overview") {
@@ -101,7 +102,7 @@ struct FateCalculatorView:View {
                     NavigationLink {
                         FateDetailView(model:model,fate:fate)
                     } label: {
-                        HStack(alignment:.top) {
+                        AdaptiveValueRow {
                             VStack(alignment:.leading,spacing:4) {
                                 Text(verbatim:GameText.name(fate.name, key: "fate_group_\(fate.group)")).font(.headline)
                                 HStack(spacing: 3) {
@@ -109,12 +110,12 @@ struct FateCalculatorView:View {
                                         CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 32, fallback: "pawprint")
                                     }
                                 }
-                                Text(verbatim:fate.heroes.map { GameText.name($0.name, key: "hero_\($0.id)") }.joined(separator:" · ")).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                Text(verbatim:fate.heroes.map { GameText.name($0.name, key: "hero_\($0.id)") }.joined(separator:" · ")).font(.caption).foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                             }
-                            Spacer(minLength:8)
+                        } trailing: {
                             let st=model.calculator.stage(fate,model.progress)
                             if st==0 { Text("Not activated").font(.caption).foregroundStyle(.secondary) }
-                            else { Text(verbatim:stageLabel(st)).font(.headline.monospacedDigit()).foregroundStyle(st==6 ? Color.green : PalmonTheme.violet) }
+                            else { Text(verbatim:stageLabel(st)).font(.headline.monospacedDigit()).foregroundStyle(st==6 ? PalmonTheme.success : PalmonTheme.violet) }
                         }
                     }
                 }
@@ -165,7 +166,7 @@ private struct FateDetailView:View {
             if GameText.name(fate.name, key: "fate_group_\(fate.group)") != fate.name {
                 Text(verbatim:fate.name).font(.caption).foregroundStyle(.secondary)
             }
-            if let error=model.errorMessage {Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled)}
+            if let error=model.errorMessage {Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber).textSelection(.enabled)}
             Section {
                 InputHelpRow("Current stage", topic: .currentFate) {
                     Picker("Current stage",selection:Binding(get:{st},set:{model.setStage(fate,$0)})) {
@@ -177,16 +178,21 @@ private struct FateDetailView:View {
             }.palmonRows()
             Section("Required Palmon") {
                 ForEach(Array(fate.heroes.enumerated()),id:\.offset) { _,hero in
-                    HStack {
-                        CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 52, fallback: "pawprint")
-                        VStack(alignment: .leading) {
-                            Text(verbatim:GameText.name(hero.name, key: "hero_\(hero.id)"))
-                            if GameText.name(hero.name, key: "hero_\(hero.id)") != hero.name {
-                                Text(verbatim:hero.name).font(.caption).foregroundStyle(.secondary)
+                    AdaptiveValueRow {
+                        HStack {
+                            CatalogIcon(folder: "palmon_icons", asset: String(hero.id), size: 52, fallback: "pawprint")
+                            VStack(alignment: .leading) {
+                                Text(verbatim:GameText.name(hero.name, key: "hero_\(hero.id)"))
+                                if GameText.name(hero.name, key: "hero_\(hero.id)") != hero.name {
+                                    Text(verbatim:hero.name).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
                         }
-                        Spacer()
-                        if hero.evo>0 {LabeledContent("Evolution",value:hero.evo.formatted(.number.locale(AppText.locale))).fixedSize()}
+                    } trailing: {
+                        if hero.evo>0 {
+                            LabeledContent("Evolution",value:hero.evo.formatted(.number.locale(AppText.locale)))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
             }.palmonRows()
@@ -207,7 +213,7 @@ private struct FateDetailView:View {
                 }.palmonRows()
                 Section("Remaining total") {
                     if st==0 {Text("Activate for free")}
-                    else if st==6 {Text("Max stage reached").foregroundStyle(.green)}
+                    else if st==6 {Text("Max stage reached").foregroundStyle(PalmonTheme.success)}
                     else if let cost=model.calculator.nextCost(fate,model.progress) {
                         LabeledContent("Next stage",value:stageLabel(st+1))
                         FateCostView(costs:[cost.item:cost.count])
@@ -233,7 +239,7 @@ private struct FateDetailView:View {
                     } label: {
                         HStack {
                             Text(verbatim:stageLabel(level.quality)).font(.headline)
-                            if st==level.quality {Text("Current stage").font(.caption).foregroundStyle(.green)}
+                            if st==level.quality {Text("Current stage").font(.caption).foregroundStyle(PalmonTheme.success)}
                         }
                     }
                 }
@@ -248,7 +254,7 @@ private struct FateDetailView:View {
             }
             Spacer()
             Image(systemName:model.calculator.prerequisiteMet(req,model.progress) ? "checkmark.circle.fill" : "exclamationmark.circle")
-                .foregroundStyle(model.calculator.prerequisiteMet(req,model.progress) ? Color.green : Color.orange)
+                .foregroundStyle(model.calculator.prerequisiteMet(req,model.progress) ? PalmonTheme.success : PalmonTheme.amber)
                 .accessibilityLabel(model.calculator.prerequisiteMet(req,model.progress) ? Text("Requirement met") : Text("Requirement not met"))
         }
     }
@@ -257,9 +263,11 @@ private struct FateCostView:View {
     let costs:ResourceAmounts
     var body:some View {
         ForEach(costs.keys.sorted(),id:\.self) { key in
-            LabeledContent {
-                ResourceAmountText(amount:costs[key,default:0])
-            } label:{ResourceLabel(key: key)}
+            AdaptiveValueRow {
+                ResourceLabel(key: key)
+            } trailing: {
+                ResourceAmountText(amount: costs[key, default: 0]).foregroundStyle(.secondary)
+            }
         }
     }
 }

@@ -20,9 +20,10 @@ enum PalmonTheme {
     static let line = color(0xC5D4D9, 0x375364)
     static let accent = color(0x007A70, 0x74E4C9)
     static let amber = color(0x9B5900, 0xFFC47B)
-    static let gold = color(0x936500, 0xF5D17A)
+    static let gold = color(0x895D00, 0xF5D17A)
     static let violet = color(0x7450A3, 0xD6B2FF)
     static let blue = color(0x286D94, 0x91CEFF)
+    static let success = color(0x166534, 0x86EFAC)
 }
 
 enum AppAppearance: String, CaseIterable {
@@ -50,6 +51,56 @@ extension View {
     }
     func palmonRows() -> some View {
         self.listRowBackground(PalmonTheme.surface)
+    }
+}
+
+/// Keep standard rows compact; give values their own line at accessibility text sizes.
+struct AdaptiveValueRow<Leading: View, Trailing: View>: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let leading: Leading
+    let trailing: Trailing
+
+    init(@ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing) {
+        self.leading = leading()
+        self.trailing = trailing()
+    }
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        layout {
+            leading
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
+            trailing
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct ResourceBreakdownRow: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let key: String
+    let raw: Int64
+    let net: Int64
+
+    var body: some View {
+        AdaptiveValueRow {
+            ResourceLabel(key: key)
+        } trailing: {
+            VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing) {
+                ResourceAmountText(amount: net)
+                if raw != net {
+                    let layout = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                        : AnyLayout(HStackLayout(spacing: 4))
+                    layout {
+                        Text("Raw")
+                        ResourceAmountText(amount: raw)
+                    }.font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
     }
 }
 

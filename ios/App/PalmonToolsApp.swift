@@ -250,11 +250,11 @@ private struct DashboardCard: View {
                 Text(scope).font(.caption).foregroundStyle(.secondary)
                 if let fraction = progress.fractionCompleted, let display = progress.displayFraction {
                     VStack(alignment: .leading, spacing: 6) {
-                        HStack(alignment: .firstTextBaseline) {
+                        AdaptiveValueRow {
                             Text(display.formatted(.percent.precision(.fractionLength(0...1)).locale(AppText.locale)))
                                 .font(.system(.title, design: .rounded, weight: .bold)).monospacedDigit()
                                 .foregroundStyle(tool.accent)
-                            Spacer()
+                        } trailing: {
                             Text(verbatim: "\(progress.completed.formatted(.number.locale(AppText.locale))) / \(progress.total.formatted(.number.locale(AppText.locale)))")
                                 .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                         }
@@ -283,10 +283,11 @@ private struct DashboardCard: View {
                     Text("No remaining resources").font(.subheadline).foregroundStyle(.secondary)
                 } else {
                     ForEach(Array(resourceKeys.prefix(showAllResources ? resourceKeys.count : 4)), id: \.self) { key in
-                        LabeledContent {
-                            ResourceAmountText(amount: resources[key, default: 0])
-                        } label: {
+                        AdaptiveValueRow {
                             ResourceLabel(key: tool == .buildings && key == "resource_42" ? "Pharaoh Coin" : key)
+                        } trailing: {
+                            ResourceAmountText(amount: resources[key, default: 0])
+                                .foregroundStyle(.secondary)
                         }.font(.subheadline)
                     }
                     if resourceKeys.count > 4 {
@@ -298,8 +299,11 @@ private struct DashboardCard: View {
                                 Spacer()
                                 Image(systemName: showAllResources ? "chevron.up" : "chevron.down")
                                     .font(.caption.weight(.semibold))
+                                    .accessibilityHidden(true)
                             }
                             .font(.subheadline)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                         }.buttonStyle(.plain).foregroundStyle(tool.accent)
                             .accessibilityIdentifier("home.resources.\(tool.rawValue)")
                     }
@@ -458,7 +462,7 @@ private struct SettingsView: View {
                 if manager.updateBusy { ProgressView("Checking catalog…") }
                 if let status = manager.updateStatus { Text(status).font(.footnote).foregroundStyle(.secondary) }
                 if let error = manager.updateError {
-                    Text(verbatim: error.message).font(.footnote).foregroundStyle(.orange).textSelection(.enabled)
+                    Text(verbatim: error.message).font(.footnote).foregroundStyle(PalmonTheme.amber).textSelection(.enabled)
                 }
                 if let previous = manager.updateState.previous, previous.manifest.release < manager.updateState.current.manifest.release {
                     Button("Restore previous catalog", role: .destructive) { confirmRollback = true }

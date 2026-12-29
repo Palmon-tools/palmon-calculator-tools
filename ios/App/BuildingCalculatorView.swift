@@ -10,7 +10,11 @@ struct ResourceAmountText: View {
         Button {
             exact.toggle()
         } label: {
-            Text(verbatim: exact ? amount.formatted(.number.locale(AppText.locale)) : ResourceDisplay.compact(amount, locale: AppText.locale)).monospacedDigit()
+            Text(verbatim: exact ? amount.formatted(.number.locale(AppText.locale)) : ResourceDisplay.compact(amount, locale: AppText.locale))
+                .monospacedDigit()
+                .multilineTextAlignment(.trailing)
+                .fixedSize(horizontal: false, vertical: true)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: amount.formatted(.number.locale(AppText.locale))))
@@ -111,9 +115,9 @@ struct BuildingCalculatorView: View {
     }
     var body: some View {
         List {
-            if let error=model.errorMessage { Section { Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows() }
+            if let error=model.errorMessage { Section { Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber).textSelection(.enabled) }.palmonRows() }
             if model.storageBlocked { Text("Saved progress could not be opened. Editing is disabled to protect the file.") }
-            if tech.storageBlocked { Text("Research progress unavailable; automatic bonuses may be incomplete.").foregroundStyle(.orange) }
+            if tech.storageBlocked { Text("Research progress unavailable; automatic bonuses may be incomplete.").foregroundStyle(PalmonTheme.amber) }
             if let s=model.snapshot {
                 Section("Remaining total") {
                     LabeledContent("Targets reached",value:"\(s.reachedTargets)/\(model.calculator.instances.count)")
@@ -209,7 +213,7 @@ private struct BuildingDetailView:View {
                 picker("Current level",target:false)
                 picker("Target level",target:true)
             }.palmonRows()
-            if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange) }
+            if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber) }
             if let s=model.snapshot, let totals=s.instances[item.id] {
                 Section("Remaining total") {
                     InputHelpRow("Building speed", topic: .totalSpeed) { LabeledContent("Building speed",value:(s.factors.speedBonusPct + model.progress.modifiers.desertSpeed(item.building.buildType)).formatted(.number.locale(AppText.locale))+"%") }
@@ -240,14 +244,7 @@ private struct BuildingTotalsView:View {
         VStack(alignment:.leading,spacing:6) {
             ForEach(totals.rawResources.keys.sorted(),id:\.self) { key in
                 if let raw=totals.rawResources[key],let net=totals.adjustedResources[key] {
-                    HStack {
-                        ResourceLabel(key: key == "resource_42" ? "Pharaoh Coin" : key)
-                        Spacer()
-                        VStack(alignment:.trailing) {
-                            ResourceAmountText(amount:net)
-                            if raw != net { HStack { Text("Raw"); ResourceAmountText(amount:raw) }.font(.caption).foregroundStyle(.secondary) }
-                        }
-                    }
+                    ResourceBreakdownRow(key: key, raw: raw, net: net)
                 }
             }
             LabeledContent("Building work time") { DurationAmountText(seconds: Double(totals.adjustedTimeSeconds)) }
@@ -313,7 +310,7 @@ private struct BuildingModifiersView:View {
                     picker("Barracks Fort",topic:.barracks,\.desertBarracks,five)
                     picker("Build Calculus",topic:.buildCalculus,\.desertCalculus,five.map{$0*0.5})
                 }.palmonRows()
-                if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(.orange) }
+                if let error=model.errorMessage { Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber) }
             }.palmonPage().tint(PalmonTheme.amber).navigationTitle("Building modifiers")
                 .toolbar {
                     ToolbarItem(placement:.cancellationAction) { Button("Cancel") { dismiss() } }

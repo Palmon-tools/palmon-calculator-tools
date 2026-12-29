@@ -217,7 +217,7 @@ struct ProfilesView: View {
     var body: some View {
         List {
             if let error = manager.errorMessage {
-                Section { Text(verbatim: error.message).foregroundStyle(.orange).textSelection(.enabled) }.palmonRows()
+                Section { Text(verbatim: error.message).foregroundStyle(PalmonTheme.amber).textSelection(.enabled) }.palmonRows()
             }
             if let library = manager.library {
                 Section("Local profiles") {
@@ -244,7 +244,10 @@ struct ProfilesView: View {
                                     deleting = profile; confirmDelete = true
                                 } label: { Label("Delete profile", systemImage: "trash") }.disabled(library.profiles.count <= 1)
                             } label: {
-                                Image(systemName: "ellipsis.circle").accessibilityLabel(Text("Profile actions"))
+                                Image(systemName: "ellipsis.circle")
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
+                                    .accessibilityLabel(Text("Profile actions"))
                             }
                         }
                     }
