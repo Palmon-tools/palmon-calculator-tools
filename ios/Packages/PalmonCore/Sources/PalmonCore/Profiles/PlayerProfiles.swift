@@ -139,13 +139,77 @@ public struct ProfileLibraryStore:Sendable {
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
         try bytes.write(to:fileURL,options:.atomic)
     }
-    /// Keep a byte-for-byte recovery copy of the old library before explicitly restoring.
-    public func restore(_ state:ProfileLibrary)throws {
-        _=try encodeBackup(state)
-        if FileManager.default.fileExists(atPath:fileURL.path) {
-            let recovery=directory.appendingPathComponent("profiles-before-restore-\(UUID().uuidString).json")
-            try FileManager.default.copyItem(at:fileURL,to:recovery)
+    private static let recoveryPrefix = "profiles-before-restore-"
+    private static let legacyRecoveryNames: Set<String> = [
+        "technology-progress-v1.json", "building-progress-v1.json", "fate-progress-v1.json"
+    ]
+
+    /// Match only files produced by this store or its three legacy stores.
+    /// Never traverse directories or follow symbolic links during cleanup.
+    private func recoveryFiles(includeLegacy: Bool) throws -> [URL] {
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
+        return try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: Array(keys))
+            .filter { url in
+                let name = url.lastPathComponent
+                let isRestore = name.hasPrefix(Self.recoveryPrefix) && name.hasSuffix(".json") &&
+                    UUID(uuidString: String(name.dropFirst(Self.recoveryPrefix.count).dropLast(5))) != nil
+                guard isRestore || (includeLegacy && Self.legacyRecoveryNames.contains(name)) else { return false }
+                let values = try url.resourceValues(forKeys: keys)
+                return values.isRegularFile == true && values.isSymbolicLink != true
+            }
+    }
+
+    /// Keep the previous library before writing the replacement. Prune older
+    /// restore copies only after a successful atomic write and a valid previous
+    /// library. Failure must not remove any existing recovery material.
+    /// Returns false if older copies could not safely be pruned; restore itself
+    /// has succeeded in that case, so callers must still adopt the new state.
+    @discardableResult
+    public func restore(_ state: ProfileLibrary) throws -> Bool {
+        try restore(state) { data, url in try data.write(to: url, options: .atomic) }
+    }
+
+    // The writer is injectable internally to test failures after copying.
+    @discardableResult
+    func restore(_ state: ProfileLibrary, write: (Data, URL) throws -> Void) throws -> Bool {
+        let data = try encodeBackup(state)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        var recovery: URL?
+        var previousValid = false
+        if FileManager.default.fileExists(atPath: fileURL.path) {
+            let values = try fileURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+            guard values.isRegularFile == true, values.isSymbolicLink != true else { throw ProfileError.invalidLibrary }
+            if let size = values.fileSize, size <= Self.maxBytes {
+                previousValid = (try? decodeBackup(Data(contentsOf: fileURL))) != nil
+            }
+            let copy = directory.appendingPathComponent("\(Self.recoveryPrefix)\(UUID().uuidString).json")
+            try FileManager.default.copyItem(at: fileURL, to: copy)
+            recovery = copy
         }
-        try save(state)
+        try write(data, fileURL)
+        guard let recovery else { return true }
+        guard previousValid else { return false }
+        do {
+            for url in try recoveryFiles(includeLegacy: false) where url.lastPathComponent != recovery.lastPathComponent {
+                try FileManager.default.removeItem(at: url)
+            }
+            return true
+        } catch {
+            // The replacement is already committed. Keep the new recovery copy
+            // and let the UI report that old copies may remain.
+            return false
+        }
+    }
+
+    /// Explicit deletion is allowed only with an intact active library.
+    /// User exports, unknown files, and the active library are never removed.
+    public func clearRecoveryCopies() throws {
+        let values = try fileURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        guard values.isRegularFile == true, values.isSymbolicLink != true,
+              let size = values.fileSize, size <= Self.maxBytes else { throw ProfileError.invalidLibrary }
+        _ = try decodeBackup(Data(contentsOf: fileURL))
+        for url in try recoveryFiles(includeLegacy: true) {
+            try FileManager.default.removeItem(at: url)
+        }
     }
 }

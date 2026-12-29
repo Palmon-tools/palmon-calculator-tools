@@ -1464,3 +1464,11 @@
 "Legal information" = "Rechtliche Informationen";
 "Legal notice" = "Impressum";
 "Legal texts are available in German and English. Internet connection required." = "Rechtstexte sind auf Deutsch und Englisch verfügbar. Internetverbindung erforderlich.";
+
+/* Local recovery management */
+"Clear recovery copies" = "Wiederherstellungskopien löschen";
+"Clear local recovery copies?" = "Lokale Wiederherstellungskopien löschen?";
+"Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept." = "Wiederherstellungskopien können gelöschte Profile enthalten. Lösche sie, um lokale Wiederherstellungs- und Migrationskopien zu entfernen. Aktuelle Profile und exportierte Sicherungen bleiben erhalten.";
+"Profiles restored. Older recovery copies could not be safely removed." = "Profile wiederhergestellt. Ältere Wiederherstellungskopien konnten nicht sicher entfernt werden.";
+"Recovery copies could not be completely cleared." = "Wiederherstellungskopien konnten nicht vollständig gelöscht werden.";
+"A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "Vor der Wiederherstellung bleibt eine Kopie der bisherigen Profilsammlung auf diesem Gerät erhalten. Nach erfolgreicher Wiederherstellung werden ältere Wiederherstellungskopien entfernt, sofern der vorherige Profilbestand gültig war.";

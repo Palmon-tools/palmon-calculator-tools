@@ -1464,3 +1464,11 @@
 "Legal information" = "法律信息";
 "Legal notice" = "运营者信息";
 "Legal texts are available in German and English. Internet connection required." = "法律文本提供德语和英语版本，需要互联网连接。";
+
+/* Local recovery management */
+"Clear recovery copies" = "删除恢复副本";
+"Clear local recovery copies?" = "删除本地恢复副本？";
+"Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept." = "恢复副本可能包含已删除的档案。删除后将移除本地恢复和迁移副本。当前档案及已导出的备份将保留。";
+"Profiles restored. Older recovery copies could not be safely removed." = "档案已恢复，但无法安全删除较早的恢复副本。";
+"Recovery copies could not be completely cleared." = "无法完全删除恢复副本。";
+"A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "恢复前将在此设备保留原档案库的恢复副本。 恢复成功后，如果先前的档案库有效，则会删除较早的恢复副本。";

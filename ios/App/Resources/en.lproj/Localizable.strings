@@ -1464,3 +1464,11 @@
 "Legal information" = "Legal information";
 "Legal notice" = "Legal notice";
 "Legal texts are available in German and English. Internet connection required." = "Legal texts are available in German and English. Internet connection required.";
+
+/* Local recovery management */
+"Clear recovery copies" = "Clear recovery copies";
+"Clear local recovery copies?" = "Clear local recovery copies?";
+"Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept." = "Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept.";
+"Profiles restored. Older recovery copies could not be safely removed." = "Profiles restored. Older recovery copies could not be safely removed.";
+"Recovery copies could not be completely cleared." = "Recovery copies could not be completely cleared.";
+"A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid.";

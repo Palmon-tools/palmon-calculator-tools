@@ -1464,3 +1464,11 @@
 "Legal information" = "ข้อมูลทางกฎหมาย";
 "Legal notice" = "ข้อมูลผู้ให้บริการ";
 "Legal texts are available in German and English. Internet connection required." = "เอกสารทางกฎหมายมีภาษาเยอรมันและอังกฤษ ต้องเชื่อมต่ออินเทอร์เน็ต";
+
+/* Local recovery management */
+"Clear recovery copies" = "ลบสำเนาสำหรับกู้คืน";
+"Clear local recovery copies?" = "ลบสำเนาสำหรับกู้คืนในอุปกรณ์หรือไม่";
+"Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept." = "สำเนาสำหรับกู้คืนอาจมีโปรไฟล์ที่ถูกลบแล้ว การลบจะนำสำเนาสำหรับกู้คืนและย้ายข้อมูลในอุปกรณ์ออก โปรไฟล์ปัจจุบันและข้อมูลสำรองที่ส่งออกจะยังคงอยู่";
+"Profiles restored. Older recovery copies could not be safely removed." = "กู้คืนโปรไฟล์แล้ว แต่ไม่สามารถลบสำเนาสำหรับกู้คืนเก่าได้อย่างปลอดภัย";
+"Recovery copies could not be completely cleared." = "ไม่สามารถลบสำเนาสำหรับกู้คืนได้ทั้งหมด";
+"A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "ก่อนกู้คืนจะเก็บสำเนาโปรไฟล์เดิมไว้บนอุปกรณ์นี้ เมื่อกู้คืนสำเร็จ สำเนาสำหรับกู้คืนเก่าจะถูกลบหากชุดโปรไฟล์ก่อนหน้าถูกต้อง";

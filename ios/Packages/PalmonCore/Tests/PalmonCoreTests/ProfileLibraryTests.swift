@@ -94,4 +94,109 @@ final class ProfileLibraryTests: XCTestCase {
             XCTAssertEqual(try Data(contentsOf:store.fileURL),data)
         }
     }
+
+    private func restoreCopies(_ store: ProfileLibraryStore) throws -> [URL] {
+        try FileManager.default.contentsOfDirectory(at: store.directory, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent.hasPrefix("profiles-before-restore-") &&
+                UUID(uuidString: String($0.deletingPathExtension().lastPathComponent.dropFirst("profiles-before-restore-".count))) != nil }
+    }
+
+    func testRepeatedSuccessfulRestoresKeepOnlyPreviousLibrary() throws {
+        let cat = try catalog()
+        try withStore { store in
+            var state = try store.loadOrMigrate(defaultName: "First", catalog: cat)
+            for name in ["Second", "Third", "Fourth"] {
+                let previous = try Data(contentsOf: store.fileURL)
+                try state.rename(state.activeID, name: name)
+                XCTAssertTrue(try store.restore(state))
+                let copies = try restoreCopies(store)
+                XCTAssertEqual(copies.count, 1)
+                XCTAssertEqual(try Data(contentsOf: XCTUnwrap(copies.first)), previous)
+                XCTAssertEqual(try store.loadOrMigrate(defaultName: "Ignored", catalog: cat), state)
+            }
+        }
+    }
+
+    func testFailedRestoreNeverPrunesAndActiveLibraryStaysIntact() throws {
+        let cat = try catalog()
+        try withStore { store in
+            var state = try store.loadOrMigrate(defaultName: "First", catalog: cat)
+            try state.create(name: "Second")
+            try store.restore(state)
+            let earlier = try XCTUnwrap(restoreCopies(store).first)
+            let earlierData = try Data(contentsOf: earlier)
+            let active = try Data(contentsOf: store.fileURL)
+            try state.create(name: "Third")
+            XCTAssertThrowsError(try store.restore(state) { _, _ in
+                throw CocoaError(.fileWriteOutOfSpace)
+            })
+            XCTAssertEqual(try Data(contentsOf: store.fileURL), active)
+            XCTAssertEqual(try Data(contentsOf: earlier), earlierData)
+            let copies = try restoreCopies(store)
+            XCTAssertEqual(copies.count, 2)
+            XCTAssertTrue(try copies.contains { try Data(contentsOf: $0) == active })
+            XCTAssertTrue(try store.restore(state))
+            XCTAssertEqual(try restoreCopies(store).count, 1)
+        }
+    }
+
+    func testCorruptPreviousLibraryDoesNotDiscardEarlierRecovery() throws {
+        let cat = try catalog()
+        try withStore { store in
+            var state = try store.loadOrMigrate(defaultName: "First", catalog: cat)
+            try state.create(name: "Second")
+            try store.restore(state)
+            let earlier = try XCTUnwrap(restoreCopies(store).first)
+            let earlierData = try Data(contentsOf: earlier)
+            try Data("broken".utf8).write(to: store.fileURL)
+            XCTAssertFalse(try store.restore(state))
+            XCTAssertEqual(try Data(contentsOf: earlier), earlierData)
+            XCTAssertEqual(try store.loadOrMigrate(defaultName: "Ignored", catalog: cat), state)
+            XCTAssertEqual(try restoreCopies(store).count, 2)
+        }
+    }
+
+    func testExplicitClearRemovesOnlyRecoveryAndMigrationFiles() throws {
+        let cat = try catalog()
+        try withStore { store in
+            let legacy = store.directory.appendingPathComponent("technology-progress-v1.json")
+            try TechnologyProgressStore(fileURL: legacy).save(.init())
+            var state = try store.loadOrMigrate(defaultName: "First", catalog: cat)
+            try state.create(name: "Deleted")
+            try store.save(state)
+            try store.restore(state)
+            try state.delete(state.activeID)
+            try store.save(state)
+            let active = try Data(contentsOf: store.fileURL)
+            let export = store.directory.appendingPathComponent("palmontools-profiles.json")
+            let unknown = store.directory.appendingPathComponent("profiles-before-restore-not-a-uuid.json")
+            for url in [export, unknown] { try active.write(to: url) }
+            let directory = store.directory.appendingPathComponent("profiles-before-restore-\(UUID().uuidString).json")
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+            let symlink = store.directory.appendingPathComponent("profiles-before-restore-\(UUID().uuidString).json")
+            try FileManager.default.createSymbolicLink(at: symlink, withDestinationURL: export)
+            try store.clearRecoveryCopies()
+            try store.clearRecoveryCopies()
+            XCTAssertFalse(FileManager.default.fileExists(atPath: legacy.path))
+            let remaining = try restoreCopies(store)
+            XCTAssertEqual(Set(remaining.map(\.lastPathComponent)), Set([directory.lastPathComponent, symlink.lastPathComponent]))
+            XCTAssertEqual(try Data(contentsOf: store.fileURL), active)
+            XCTAssertEqual(try Data(contentsOf: export), active)
+            XCTAssertEqual(try Data(contentsOf: unknown), active)
+            XCTAssertEqual(try store.loadOrMigrate(defaultName: "Ignored", catalog: cat), state)
+        }
+    }
+
+    func testClearRefusesWhenActiveLibraryIsCorrupt() throws {
+        let cat = try catalog()
+        try withStore { store in
+            let state = try store.loadOrMigrate(defaultName: "First", catalog: cat)
+            try store.restore(state)
+            let copy = try XCTUnwrap(restoreCopies(store).first)
+            let previous = try Data(contentsOf: copy)
+            try Data("broken".utf8).write(to: store.fileURL)
+            XCTAssertThrowsError(try store.clearRecoveryCopies())
+            XCTAssertEqual(try Data(contentsOf: copy), previous)
+        }
+    }
 }

@@ -1464,3 +1464,11 @@
 "Legal information" = "法的情報";
 "Legal notice" = "運営者情報";
 "Legal texts are available in German and English. Internet connection required." = "法的文書はドイツ語と英語で利用できます。インターネット接続が必要です。";
+
+/* Local recovery management */
+"Clear recovery copies" = "復元用コピーを削除";
+"Clear local recovery copies?" = "端末内の復元用コピーを削除しますか？";
+"Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept." = "復元用コピーには削除済みのプロフィールが含まれる場合があります。削除すると端末内の復元用・移行用コピーが消去されます。現在のプロフィールとエクスポート済みのバックアップは保持されます。";
+"Profiles restored. Older recovery copies could not be safely removed." = "プロフィールを復元しました。古い復元用コピーを安全に削除できませんでした。";
+"Recovery copies could not be completely cleared." = "復元用コピーを完全に削除できませんでした。";
+"A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid." = "復元前のプロフィールのコピーをこの端末に保存します。 復元が成功し、以前のプロフィール一覧が有効だった場合、古い復元用コピーは削除されます。";

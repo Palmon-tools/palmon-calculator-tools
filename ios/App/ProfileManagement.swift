@@ -171,11 +171,21 @@ final class ProfileManager: ObservableObject {
         do {
             guard let store else { throw ProfileError.invalidLibrary }
             try state.verifyCompatibility(with: catalog)
-            try store.restore(state)
+            let pruned = try store.restore(state)
             library = state
             rebuildSession()
-            errorMessage = nil
+            errorMessage = pruned ? nil : AppText.string("Profiles restored. Older recovery copies could not be safely removed.")
         } catch { errorMessage = error.localizedDescription }
+    }
+
+    func clearRecoveryCopies() {
+        do {
+            guard library != nil, let store else { throw ProfileError.invalidLibrary }
+            try store.clearRecoveryCopies()
+            errorMessage = nil
+        } catch {
+            errorMessage = AppText.string("Recovery copies could not be completely cleared.")
+        }
     }
 }
 
@@ -202,6 +212,7 @@ struct ProfilesView: View {
     @State private var document = ProfileBackupDocument()
     @State private var pendingBackup: ProfileLibrary?
     @State private var confirmRestore = false
+    @State private var confirmClearRecovery = false
 
     var body: some View {
         List {
@@ -249,6 +260,13 @@ struct ProfilesView: View {
                 }.disabled(manager.library == nil)
                 Button("Restore profile backup", systemImage: "square.and.arrow.down") { importing = true }
                 Text("A backup contains all local profiles, progress, targets and modifiers. Restore replaces the current profile library.").font(.caption).foregroundStyle(.secondary)
+                Button(role: .destructive) {
+                    confirmClearRecovery = true
+                } label: {
+                    Label("Clear recovery copies", systemImage: "trash")
+                }.disabled(manager.library == nil)
+                Text("Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept.")
+                    .font(.caption).foregroundStyle(.secondary)
             }.palmonRows()
         }
         .palmonPage()
@@ -265,6 +283,12 @@ struct ProfilesView: View {
             Button("Delete profile", role: .destructive) { manager.delete(profile.id) }
             Button("Cancel", role: .cancel) {}
         } message: { profile in Text(verbatim: profile.name) }
+        .confirmationDialog("Clear local recovery copies?", isPresented: $confirmClearRecovery, titleVisibility: .visible) {
+            Button("Clear recovery copies", role: .destructive) { manager.clearRecoveryCopies() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept.")
+        }
         .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "palmontools-profiles") { result in
             if case .failure(let error) = result { manager.errorMessage = error.localizedDescription }
         }
@@ -284,7 +308,7 @@ struct ProfilesView: View {
             }
             Button("Cancel", role: .cancel) { pendingBackup = nil }
         } message: {
-            Text("A recovery copy of the previous profile library is kept on this device before restore.")
+            Text("A recovery copy of the previous profile library is kept on this device before restore. After a successful restore, older restore copies are removed if the previous library was valid.")
         }
     }
 }
