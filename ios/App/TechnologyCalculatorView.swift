@@ -257,7 +257,14 @@ private struct TechnologyTreeView: View {
                     }
                 }.palmonRows()
             }
-            Section { Toggle("Hide completed technologies", isOn: $hideMaxed) }.palmonRows()
+            Section {
+                Toggle("Hide completed technologies", isOn: $hideMaxed)
+                Button("Max tree levels", systemImage: "checkmark.circle") {
+                    maxAction = true
+                    confirm = true
+                }
+                .disabled(model.storageBlocked)
+            }.palmonRows()
             if !tree.unlockBuildingsAnyOf.isEmpty || tree.openDayAfter > 0 || tree.seasonRestriction.count == 2 {
                 Section("Requirements") {
                     if !tree.unlockBuildingsAnyOf.isEmpty {
@@ -289,7 +296,6 @@ private struct TechnologyTreeView: View {
         .navigationTitle(GameText.name(tree.displayName, key: tree.nameKey))
         .toolbar {
             Menu {
-                Button("Max tree levels", role: .destructive) { maxAction = true; confirm = true }
                 Button("Reset tree levels", role: .destructive) { maxAction = false; confirm = true }
             } label: { Image(systemName: "ellipsis.circle").accessibilityLabel("Progress actions") }
             .disabled(model.storageBlocked)
