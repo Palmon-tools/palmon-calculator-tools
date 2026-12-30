@@ -237,8 +237,8 @@ private struct TechnologyTreeView: View {
     @ObservedObject var model: TechnologyViewModel
     let tree: TechnologyTree
     @State private var hideMaxed = false
-    @State private var maxAction = false
-    @State private var confirm = false
+    @State private var confirmMaxTree = false
+    @State private var confirmResetTree = false
 
     var body: some View {
         List {
@@ -260,10 +260,13 @@ private struct TechnologyTreeView: View {
             Section {
                 Toggle("Hide completed technologies", isOn: $hideMaxed)
                 Button("Max tree levels", systemImage: "checkmark.circle") {
-                    maxAction = true
-                    confirm = true
+                    confirmMaxTree = true
                 }
                 .disabled(model.storageBlocked)
+                // Anchor the native confirmation to the action row, not the entire list.
+                .confirmationDialog("Confirm progress change", isPresented: $confirmMaxTree, titleVisibility: .visible) {
+                    Button("Max tree levels", role: .destructive) { model.setTree(tree, maxed: true) }
+                }
             }.palmonRows()
             if !tree.unlockBuildingsAnyOf.isEmpty || tree.openDayAfter > 0 || tree.seasonRestriction.count == 2 {
                 Section("Requirements") {
@@ -296,13 +299,12 @@ private struct TechnologyTreeView: View {
         .navigationTitle(GameText.name(tree.displayName, key: tree.nameKey))
         .toolbar {
             Menu {
-                Button("Reset tree levels", role: .destructive) { maxAction = false; confirm = true }
+                Button("Reset tree levels", role: .destructive) { confirmResetTree = true }
             } label: { Image(systemName: "ellipsis.circle").accessibilityLabel("Progress actions") }
             .disabled(model.storageBlocked)
         }
-        .confirmationDialog("Confirm progress change", isPresented: $confirm, titleVisibility: .visible) {
-            if maxAction { Button("Max tree levels", role: .destructive) { model.setTree(tree, maxed: true) } }
-            else { Button("Reset tree levels", role: .destructive) { model.setTree(tree, maxed: false) } }
+        .confirmationDialog("Confirm progress change", isPresented: $confirmResetTree, titleVisibility: .visible) {
+            Button("Reset tree levels", role: .destructive) { model.setTree(tree, maxed: false) }
         }
     }
 }
