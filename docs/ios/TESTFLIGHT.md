@@ -71,3 +71,7 @@ Owner supplied Mac log (25 Dec 2026): 56 XCTest tests, zero failures, all suites
 ## 30 Dec 2026 — Build 25 preparation (supersedes historical build instructions)
 
 Version 1.0.0 (25) is prepared after the owner confirmed the candidate manual checks and max-tree confirmation placement. Build 24 is still the distributed community beta. Owner's pre-numbering log confirmed 66 XCTest cases passed and Release simulator build succeeded. Close Xcode, preserve any local signing changes, pull the feature branch, and run `bash ios/Scripts/testflight_preflight.sh --web-release`. Require all tests and compiled version 1.0.0 (25) to pass. In Xcode verify automatic signing/team and com.palmontools.app; archive for a generic iOS device (not a simulator), verify archive version/build, then upload to App Store Connect. Keep existing tester access to Build 24 until the Build 25 processing/review and recovery-disclosure review are complete. No App Store review submission or public release is authorized by this preparation alone.
+
+## R07 — Build 25 TestFlight acceptance (30 Dec 2026)
+
+Owner explicitly confirmed all three final beta checkpoints complete: Build 25 available in existing Fury external group, in-place upgrade retains user data, and feedback/crash check completed. No specific tester count or crash metrics supplied; no independent account inspection. No new build, tester changes, expiration or App Store submission performed. See R07_TESTFLIGHT_ACCEPTANCE.md. Build 25 remains the accepted beta candidate; public release gates are separate.

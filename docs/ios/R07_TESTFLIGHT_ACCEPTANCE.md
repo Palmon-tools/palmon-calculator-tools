@@ -9,7 +9,7 @@ Target: Palmon Tools 1.0.0 (25), existing Fury external group. No new build, tes
 - Source comparison 5b7d2ab84ec06acab07fab51d3d5d4db5963a553 → 46e0db8a4d9facfe2bcb9d3e0cd16c444b84adfb via GitHub: five commits ahead, only docs/ios files and privacy.html changed, no native code, app resources or catalogs changed.
 - Owner now confirms the R06 items (Build 25 visible/processed, manual release and copyright entered) after instructions. Actual App Store Connect account and signed archive not independently inspected. R06 owner-confirmed; R02/R03/R04 remain separate release gates.
 
-## Remaining final beta smoke check — owner
+## Final beta smoke check — owner-confirmed
 
 1. App Store Connect > Palmon Tools > TestFlight > External Testing > Fury > Builds: verify 1.0.0 (25) is actually available to testers (not just uploaded, ready for submission or waiting for beta review). If missing, inspect status and add existing build to existing group if eligible and authorized; complete additional beta review only if needed. Do not expire Build 24 while verifying 25.
 2. On an existing TestFlight installation, export a backup to a user-controlled location first, then update in place rather than delete/reinstall. Confirm version/build 25 in Settings; existing profile names, current levels, goals, achievements and bonuses persist, dashboard values remain consistent; restart offline and reopen. A short targeted smoke check suffices; no need to repeat all local tests. Do not reset real profiles or share backup data.
@@ -24,3 +24,12 @@ Apple sources:
 - https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-build-statuses
 
 R08 may be prepared without merging or deploying; source/tag reconciliation is a later release gate. R02/R03/R04 still must be resolved. No new public release authorization.
+
+## R07 acceptance — 30 Dec 2026
+
+Owner explicitly instructed marking all three remaining TestFlight checks complete:
+- [x] Build 25 availability in Fury.
+- [x] In-place Build 24 → 25 update with profile/progress/goal/bonus retention.
+- [x] Review Build 25 feedback and crashes for new release blockers.
+
+Record R07 as owner-confirmed. No independent observation, numerical tester count, installation count, crash count or detailed feedback supplied; do not infer those metrics. No new issue reported with acceptance. R08 preparation may follow, independently of remaining R02/R03/R04 gates; no merge, tag, deployment or App Store submission authorized by this acceptance.

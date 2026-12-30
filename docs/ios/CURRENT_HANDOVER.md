@@ -389,3 +389,7 @@ The draft-only assertion in `verify_web_release.py` has been corrected: automati
 - Owner reported R06 final entries completed (Build 25 visible/processed, manual release and copyright instructions). No independent App Store Connect inspection. R06 owner-confirmed; no review submission.
 - GitHub comparison 5b7d2ab → 46e0db8: only docs/ios and privacy.html changed, no new native binary inputs. R07_TESTFLIGHT_ACCEPTANCE.md summarizes prior 66/66 native and manual acceptance, with remaining targeted Fury availability, in-place update, existing profile persistence and actual Build 25 feedback checks. No need for new build or full redundant local tests.
 - No external group, main, CI, signed archive or website changes. R02/R03/R04 remain open.
+
+## R07 owner-confirmed (30 Dec 2026)
+
+Owner explicitly marked all three final TestFlight checks complete (Fury Build 25 availability, in-place update with data retention, and Build 25 feedback/crash check). No independent App Store Connect inspection or specific tester/crash figures. R07 accepted on owner confirmation. Next R08 preparation; R02/R03/R04 remain open and no public submission, merge, tag or deployment performed. Documentation-only update.
