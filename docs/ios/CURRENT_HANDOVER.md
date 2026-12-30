@@ -404,3 +404,8 @@ Owner explicitly marked all three final TestFlight checks complete (Fury Build 2
 
 - Owner approved keeping GitHub downloads and Build 25, relying on actual Apple App Privacy scope (integrated vendor code) and aggregate-only production reporting; no mandatory wait for GitHub inquiry. No GitHub ticket sent. Technical connection metadata and unknown exact provider retention remain transparently disclosed; no claim of zero provider logging.
 - R02 candidate No Data Collected conditional on actual practices, not a legal certification. App Store Connect label/URL and actual reporting behavior not independently verified. R03 desk review complete; controller/processor and transfer specifics remain residual legal checks, consumer Gmail provisional and mailbox operating practices to confirm. No new build, manifest change, website publication, main merge or App Store review submission.
+
+## R02 preview verified / R04 attachment handoff (30 Dec 2026)
+
+- Owner screenshot confirms English (US) privacy URL and No Data Collected preview; publish button visible. Owner asked to continue after publication instructions. Record owner-indicated completion; actual publishing and other localizations unverified. R03 residual legal checks unchanged.
+- R04: prepare private attachment of original support correspondence in App Review Information, with accurate supplemental review note; do not claim extended license from the existing quotation. Owner to confirm rights scope and actual attachment. No source, policy, account or main changes.

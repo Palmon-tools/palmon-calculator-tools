@@ -5,9 +5,9 @@ Based on owner confirmations and the supplied Mac logs (30 Dec 2026). Source ver
 | Gate | State | Next action / acceptance |
 |---|---|---|
 | R01 — Recovery disclosure | Complete | Owner approved; main `ffd585b`, Pages run 52722611252 succeeded, live HTTPS 200 and exact Git blob `9a8db913da239fd222543663498d2bf1a2879ab1` verified. |
-| R02 — App Privacy | Decision prepared | Owner approved scope assessment and aggregate-only practice; candidate No Data Collected subject to actual behavior, Apple label/URL confirmation pending. No wait for raw endpoint reply as a prerequisite to label assessment. See R02_APP_PRIVACY.md. |
+| R02 — App Privacy | Owner indicated completion | Screenshot verifies English privacy URL and No Data Collected preview; owner proceeded after publish instructions. Actual publication/other locales not independently observed; approved aggregate-only practice conditional on actual use. See R02_APP_PRIVACY.md. |
 | R03 — Provider review | Desk review complete; residual checks | Owner approved retaining GitHub without mandatory support ticket; consumer Gmail provisional, provider-specific legal roles/transfer safeguards and actual mailbox practices remain residual checks. See R03_PROVIDER_PRIVACY.md. |
-| R04 — Rights | In progress | Inventory and supplementary review note prepared; retain/attach private existing correspondence and resolve uncovered asset/distribution scope. See R04_R05_RIGHTS_DSA.md. |
+| R04 — Rights | Attachment handoff | Existing publisher correspondence to be attached privately; owner to confirm actual scope and content-rights declaration. See R04_R05_RIGHTS_DSA.md. |
 | R05 — DSA | Owner-confirmed | Owner reports app-specific status saved after non-trader instructions; no independent account inspection or legal certification. See R04_R05_RIGHTS_DSA.md. |
 | R06 — Store listing | Owner-confirmed | Owner reports final items entered after Build 25 availability, manual release and copyright instructions; public URLs and source settings verified. See R06_STORE_LISTING.md. |
 | R07 — Beta | Owner-confirmed | Owner instructed marking all three final checks complete: Fury Build 25 availability, in-place update with retained data, and Build 25 feedback/crash review. No independent account inspection; no detailed tester metrics supplied. See R07_TESTFLIGHT_ACCEPTANCE.md. |
