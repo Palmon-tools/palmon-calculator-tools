@@ -377,3 +377,9 @@ The draft-only assertion in `verify_web_release.py` has been corrected: automati
 - R04: inventoried repository asset directories, catalog and game-package-derived name translations; distinguished publisher's existing nonprofit community/screenshot response from broader scope not expressly established. Owner previously confirmed data use and prefers relying on existing correspondence. Private attachment and supplemental App Review note prepared as instructions only; actual rights scope must be sufficient before public submission.
 - R05: owner previously confirmed Palmon Tools independent of Yutiforge and noncommercial. Apple/DSA guidance reviewed; app-specific non-trader is plausible subject to actual circumstances, including shared support address and separate business status. Earlier screenshot showed trader; current selection is unverified. Confirm app-specific status without changing other apps. Existing legal notice unchanged.
 - See R04_R05_RIGHTS_DSA.md and RELEASE_READINESS.md. Documentation only; no new CI, app, site, main branch or App Store Connect edits.
+
+## R05 owner-confirmed / R06 started (30 Dec 2026)
+
+- Owner reported app-specific DSA status saved after non-trader instructions. R05 owner-confirmed; actual screen not independently inspected.
+- R06: confirmed target build 25/1.0.0, iOS 17, both device families and bundle ID in source. Main ffd585b with successful deployment 52722611252 unchanged; direct HTTPS GET returned 200 for index, support, privacy and impressum. Existing accepted listing preserved; final App Store Connect checks in R06_STORE_LISTING.md. No live/account edits or release submission.
+- R02/R03/R04 remain open independently of listing completion; no new CI or app build for documentation-only changes.

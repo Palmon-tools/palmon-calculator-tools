@@ -42,3 +42,7 @@ The bilingual legal notice already identifies the private operator with owner-ap
 - https://www.gesetze-im-internet.de/ddg/__5.html
 
 R04: evidence inventory and reviewer note prepared; authorization scope and private attachment remain open. R05: owner facts and official guidance reviewed; actual app-specific selection and legal self-assessment remain open. No public submission.
+
+## Owner confirmation (30 Dec 2026)
+
+After instructions to inspect and save the app-specific non-trader status for Palmon Tools, owner reported it is saved. Record R05 as owner-confirmed, not independently verified in App Store Connect or a legal certification. No changes were made to other apps by this agent.
