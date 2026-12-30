@@ -364,3 +364,10 @@ The draft-only assertion in `verify_web_release.py` has been corrected: automati
 
 - Owner approved bilingual recovery disclosure. Only privacy.html published to main `ffd585baa8edb4580aacc277df8fa6c33d27e0d6`. Pages run 52722611252 succeeded; live HTTPS returned 200, exact Git blob `9a8db913da239fd222543663498d2bf1a2879ab1`, both language sections and Build 25 deletion controls present. No binary or catalog change.
 - R02: source-based data-flow/manifest audit and Apple guidance reviewed; see R02_APP_PRIVACY.md. Actual App Store Connect disclosure, production developer report use and GitHub raw endpoint clarification remain pending. Do not submit a blanket no-data declaration without completing review. No App Store Connect change performed.
+
+
+## R03 — Provider desk review (30 Dec 2026)
+
+- Confirmed general GitHub service metadata and Pages IP logging documentation; exact unauthenticated raw endpoint retention, roles and Apple-label applicability remain open. Google explicitly does not provide a consumer Gmail DPA; actual role and transfer assessment pending. Provider inquiry drafted, not sent. See R03_PROVIDER_PRIVACY.md.
+- R02 screenshot showed initial data-collection question with neither option selected; preceding screenshot had no English privacy URL confirmed. Aggregate-only production reporting treated as provisional owner preference, actual usage unverified. No App Store Connect changes.
+- Documentation-only feature branch update; no Build 25 source, manifest, site, main branch, CI or release change.

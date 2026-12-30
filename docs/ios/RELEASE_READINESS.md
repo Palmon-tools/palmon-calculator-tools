@@ -6,7 +6,7 @@ Based on owner confirmations and the supplied Mac logs (30 Dec 2026). Source ver
 |---|---|---|
 | R01 — Recovery disclosure | Complete | Owner approved; main `ffd585b`, Pages run 52722611252 succeeded, live HTTPS 200 and exact Git blob `9a8db913da239fd222543663498d2bf1a2879ab1` verified. |
 | R02 — App Privacy | In progress | Source/Apple-guidance review completed; current App Store Connect answers, actual developer report use and raw-endpoint handling remain to confirm. See R02_APP_PRIVACY.md. |
-| R03 — Provider review | Open | Clarify GitHub Pages/raw metadata retention and roles; assess consumer Gmail arrangement and external support handling, including provider safeguards where applicable. |
+| R03 — Provider review | In progress | Official provider desk review recorded; send raw-endpoint clarification, assess consumer Gmail role/transfer safeguards and confirm operating practices. See R03_PROVIDER_PRIVACY.md. |
 | R04 — Rights | Open | Retain publisher response privately; clarify public App Store distribution and scope of game data, translations, icons and screenshots or replace uncovered material before public submission. |
 | R05 — DSA | Open | Verify actual app-specific trader declaration; owner confirms independent private noncommercial operation, but classification needs review. |
 | R06 — Store listing | Prepared | Owner reported seven-language metadata, screenshots, age-rating and review notes complete; final verify all entries, build selection, free price, availability and public links. |

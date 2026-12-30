@@ -26,3 +26,7 @@ Scope: accepted 1.0.0 (25), no App Store Connect changes yet. Technical assessme
 - https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 Status: R02 started; final answers remain pending. No guessing, no App Store submission or app modification.
+
+## Owner screenshot and R03 follow-up (30 Dec 2026)
+
+App Privacy screenshot showed the initial questionnaire with neither collection answer selected; preceding screen showed the privacy URL unset for English (US), not yet confirmed saved. Owner asked to continue after recommendation of aggregate-only production statistics; confirmation of actual use remains needed. See R03_PROVIDER_PRIVACY.md for official provider desk review and pending GitHub inquiry. Do not publish a definitive collection answer until the remaining scope is clarified.
