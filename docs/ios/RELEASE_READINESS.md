@@ -9,8 +9,8 @@ Based on owner confirmations and the supplied Mac logs (30 Dec 2026). Source ver
 | R03 — Provider review | In progress | Official provider desk review recorded; send raw-endpoint clarification, assess consumer Gmail role/transfer safeguards and confirm operating practices. See R03_PROVIDER_PRIVACY.md. |
 | R04 — Rights | In progress | Inventory and supplementary review note prepared; retain/attach private existing correspondence and resolve uncovered asset/distribution scope. See R04_R05_RIGHTS_DSA.md. |
 | R05 — DSA | Owner-confirmed | Owner reports app-specific status saved after non-trader instructions; no independent account inspection or legal certification. See R04_R05_RIGHTS_DSA.md. |
-| R06 — Store listing | In progress | Build 25 source configuration and all four public URLs verified; owner final listing/processed build/manual release confirmation pending. See R06_STORE_LISTING.md. |
-| R07 — Beta | Owner reports upload completed | Confirm Build 25 available to test group; check existing profile update/install and feedback. Fix blockers only. |
+| R06 — Store listing | Owner-confirmed | Owner reports final items entered after Build 25 availability, manual release and copyright instructions; public URLs and source settings verified. See R06_STORE_LISTING.md. |
+| R07 — Beta | In progress | Native/manual checks previously accepted; confirm actual Fury availability, in-place update and Build 25-specific feedback. See R07_TESTFLIGHT_ACCEPTANCE.md. |
 | R08 — Git/release | Open | Confirm accepted source, handle local Xcode changes separately, reconcile feature/main without unintended web changes, document/tag exact final source after release gates. |
 | R09 — Public release | Not authorized yet | Select final build after rights/privacy approval, use manual release option, owner authorizes submission and later public release separately. |
 

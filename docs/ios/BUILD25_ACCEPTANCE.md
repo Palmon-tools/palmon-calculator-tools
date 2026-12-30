@@ -32,3 +32,7 @@ Manual acceptance reported by owner, including the targeted dialog retest. These
 Owner-provided preflight log for `654e96f` on Xcode 27.3: 66 XCTest cases passed, 17 web smoke assertions and 11 web-release regression tests passed, unsigned Release simulator build and compiled single-scene/device-family/orientation checks passed. Owner requested a closer confirmation dialog during manual review. Max-tree confirmation now has its own presentation state and is attached directly to the action row; reset keeps a separate confirmation. Source scope checks passed; exact placement and cancel/confirm behavior require a targeted native retest before Build 25 numbering. No calculation, data, localization, web, or signing changes.
 
 Owner confirmed all checks and the revised dialog worked as intended after `02723ab`. Build numbering applied; the earlier 66-test log applies to the pre-numbering candidate only. Build 25 Mac preflight and archive/upload remain pending.
+
+## Build 25 preflight and upload follow-up (30 Dec 2026)
+
+Owner provided numbered-build preflight log (66 XCTest, 17 web smoke, 11 web-release checks, compiled artifact checks passed) and subsequently reported upload completed. R06 owner confirmation records Build 25 visibility/processing after the final product-page instructions. See R07_TESTFLIGHT_ACCEPTANCE.md for remaining targeted distribution smoke check; no new local build required for documentation-only changes. Signed archive and external availability not independently inspected.

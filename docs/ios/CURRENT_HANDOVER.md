@@ -383,3 +383,9 @@ The draft-only assertion in `verify_web_release.py` has been corrected: automati
 - Owner reported app-specific DSA status saved after non-trader instructions. R05 owner-confirmed; actual screen not independently inspected.
 - R06: confirmed target build 25/1.0.0, iOS 17, both device families and bundle ID in source. Main ffd585b with successful deployment 52722611252 unchanged; direct HTTPS GET returned 200 for index, support, privacy and impressum. Existing accepted listing preserved; final App Store Connect checks in R06_STORE_LISTING.md. No live/account edits or release submission.
 - R02/R03/R04 remain open independently of listing completion; no new CI or app build for documentation-only changes.
+
+## R06 owner-confirmed / R07 started (30 Dec 2026)
+
+- Owner reported R06 final entries completed (Build 25 visible/processed, manual release and copyright instructions). No independent App Store Connect inspection. R06 owner-confirmed; no review submission.
+- GitHub comparison 5b7d2ab → 46e0db8: only docs/ios and privacy.html changed, no new native binary inputs. R07_TESTFLIGHT_ACCEPTANCE.md summarizes prior 66/66 native and manual acceptance, with remaining targeted Fury availability, in-place update, existing profile persistence and actual Build 25 feedback checks. No need for new build or full redundant local tests.
+- No external group, main, CI, signed archive or website changes. R02/R03/R04 remain open.

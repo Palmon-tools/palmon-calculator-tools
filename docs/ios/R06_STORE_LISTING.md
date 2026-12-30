@@ -49,3 +49,7 @@ Owner to confirm (1) existing listing fields and screenshots show no upload erro
 - https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app
 
 No App Store Connect login or changes, no change to main, no fresh archive, no new CI. No public release authorized.
+
+## Owner acceptance (30 Dec 2026)
+
+Owner reported all requested entries entered following Build 25 processed/available check, manual release setting and copyright instructions. Record R06 as owner-confirmed; no independent account inspection or submission. Previously accepted localized screenshots, pricing and metadata remain unchanged by this agent. R02/R03/R04 remain open independently of R06. Proceed with R07.
