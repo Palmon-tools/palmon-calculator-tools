@@ -393,3 +393,9 @@ The draft-only assertion in `verify_web_release.py` has been corrected: automati
 ## R07 owner-confirmed (30 Dec 2026)
 
 Owner explicitly marked all three final TestFlight checks complete (Fury Build 25 availability, in-place update with data retention, and Build 25 feedback/crash check). No independent App Store Connect inspection or specific tester/crash figures. R07 accepted on owner confirmation. Next R08 preparation; R02/R03/R04 remain open and no public submission, merge, tag or deployment performed. Documentation-only update.
+
+## R08 — Git release preparation (30 Dec 2026)
+
+- Created and independently re-read release/ios-1.0.0-build25-candidate at d6aba327881774ef7b764a61b33115fd39e330a9 (R07 acceptance snapshot); numbered code source 5b7d2ab, identical native subtree eed44ce6f3187aa334716b821c38266a07f7deda. No signed archive verified independently.
+- Direct complete tree comparison vs main ffd585b: 409 shared files all identical SHA and mode; 98 additional files exclusively ios/ (79) and docs/ios/ (19). Historical commit divergence 64 ahead/7 behind is not an actual web difference at branch tips.
+- R08_GIT_RELEASE.md records final merge plan and exact Git object IDs. Main and live site untouched; no final tag, GitHub Release, CI or App Store submission. Final integration needs owner authorization and R02/R03/R04 clearance. Snapshot branch is a fixed candidate reference, not a development branch.
