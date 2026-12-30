@@ -409,3 +409,8 @@ Owner explicitly marked all three final TestFlight checks complete (Fury Build 2
 
 - Owner screenshot confirms English (US) privacy URL and No Data Collected preview; publish button visible. Owner asked to continue after publication instructions. Record owner-indicated completion; actual publishing and other localizations unverified. R03 residual legal checks unchanged.
 - R04: prepare private attachment of original support correspondence in App Review Information, with accurate supplemental review note; do not claim extended license from the existing quotation. Owner to confirm rights scope and actual attachment. No source, policy, account or main changes.
+
+## R04 owner entries confirmed / R09 handoff prepared (30 Dec 2026)
+
+- Owner reported all entries completed after content-rights and attachment instructions. No independent account/attachment or exact scope verification; outstanding material rights/privacy uncertainties not waived.
+- Refreshed direct tree comparison pre-documentation f7ed0cb vs main ffd585b: 409 shared files identical; 99 new paths (79 ios, 20 docs/ios), native subtree identical to fixed candidate. R09_APP_REVIEW.md prepared. Await explicit main merge and separate review submission authorization; no main/site/release changes.
