@@ -5,8 +5,8 @@ Based on owner confirmations and the supplied Mac logs (30 Dec 2026). Source ver
 | Gate | State | Next action / acceptance |
 |---|---|---|
 | R01 — Recovery disclosure | Complete | Owner approved; main `ffd585b`, Pages run 52722611252 succeeded, live HTTPS 200 and exact Git blob `9a8db913da239fd222543663498d2bf1a2879ab1` verified. |
-| R02 — App Privacy | In progress | Source/Apple-guidance review completed; current App Store Connect answers, actual developer report use and raw-endpoint handling remain to confirm. See R02_APP_PRIVACY.md. |
-| R03 — Provider review | In progress | Official provider desk review recorded; send raw-endpoint clarification, assess consumer Gmail role/transfer safeguards and confirm operating practices. See R03_PROVIDER_PRIVACY.md. |
+| R02 — App Privacy | Decision prepared | Owner approved scope assessment and aggregate-only practice; candidate No Data Collected subject to actual behavior, Apple label/URL confirmation pending. No wait for raw endpoint reply as a prerequisite to label assessment. See R02_APP_PRIVACY.md. |
+| R03 — Provider review | Desk review complete; residual checks | Owner approved retaining GitHub without mandatory support ticket; consumer Gmail provisional, provider-specific legal roles/transfer safeguards and actual mailbox practices remain residual checks. See R03_PROVIDER_PRIVACY.md. |
 | R04 — Rights | In progress | Inventory and supplementary review note prepared; retain/attach private existing correspondence and resolve uncovered asset/distribution scope. See R04_R05_RIGHTS_DSA.md. |
 | R05 — DSA | Owner-confirmed | Owner reports app-specific status saved after non-trader instructions; no independent account inspection or legal certification. See R04_R05_RIGHTS_DSA.md. |
 | R06 — Store listing | Owner-confirmed | Owner reports final items entered after Build 25 availability, manual release and copyright instructions; public URLs and source settings verified. See R06_STORE_LISTING.md. |
