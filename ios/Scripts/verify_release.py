@@ -30,7 +30,7 @@ assert png[:8] == b'\x89PNG\r\n\x1a\n'
 width, height, bits, color = struct.unpack('>IIBB', png[16:26])
 assert (width, height, bits, color) == (1024, 1024, 8, 2), 'App icon must be opaque RGB'
 assert project.count('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;') == 2
-assert project.count('CURRENT_PROJECT_VERSION = 24;') == 2
+assert project.count('CURRENT_PROJECT_VERSION = 25;') == 2
 source_info = plistlib.loads((app / 'Info.plist').read_bytes())
 assert source_info == {
     'ITSAppUsesNonExemptEncryption': False,

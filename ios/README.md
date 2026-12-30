@@ -1,6 +1,6 @@
 # Palmon Tools — iOS
 
-Native, noncommercial iPhone/iPad companion. M10 release candidate staging (v1.0.0, build 24; not approved for release). All three calculators, local profiles, catalog updates, seven languages and contextual help are implemented. Build 18 accepted; build 20 added the confirmed permanent bundle identifier, support contact and anonymized S9 to the build 19 release assets and preflight checks. Build 21 updates the original app icon to a friendly teal/gold planning mascot. See [TestFlight preparation](../docs/ios/TESTFLIGHT.md).
+Native, noncommercial iPhone/iPad companion. M11.4 community-beta update prepared (v1.0.0, build 25; native preflight, signed archive and TestFlight upload pending; no public App Store submission). All three calculators, local profiles, catalog updates, seven languages and contextual help are implemented. Build 18 accepted; build 20 added the confirmed permanent bundle identifier, support contact and anonymized S9 to the build 19 release assets and preflight checks. Build 21 updates the original app icon to a friendly teal/gold planning mascot. See [TestFlight preparation](../docs/ios/TESTFLIGHT.md).
 
 ## Open in Xcode
 

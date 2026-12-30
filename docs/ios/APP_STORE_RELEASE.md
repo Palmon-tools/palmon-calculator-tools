@@ -124,3 +124,7 @@ Build 22 retest: Mac log confirms 56 XCTest tests, 0 failures; Release simulator
 - RC is staging only: native preflight, signed archive checks, internal TestFlight smoke test, approved DE/EN legal pages and live URLs, final App Privacy answers, content rights and owner release authorization remain gates. No main merge, Pages deployment, external distribution or App Review submission.
 
 Use version 1.0.0 in App Store Connect (edit existing draft; do not create a duplicate record). Preserve existing local signing settings when pulling. Confirm final build 24 in signed archive and TestFlight before selecting it for review. Do not select or submit while gates remain open.
+
+## 30 Dec 2026 — Build 25 preparation
+
+The owner reported successful manual acceptance of the candidate A01–A07 and B01, including the dialog follow-up. Build 25 is numbered for TestFlight; Build 24 remains the Community Beta until the new build is available. Repeat Mac preflight and confirm signed archive version 1.0.0 (25). Review recovery disclosure for the new build before tester availability. Do not select or submit for App Store review until the separate rights, privacy and owner release gates are satisfied.
