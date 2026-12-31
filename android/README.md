@@ -1,4 +1,4 @@
-# Palmon Tools for Android — 0.4.1 (build 5)
+# Palmon Tools for Android — 1.0.0-rc.1 (build 6)
 
 Native Android functional parity preview, based on the accepted iOS 1.0.0 build 25 (commit 620943f2c83a2fd0da4a512a9fc460ba47df4af3). The iOS and web code are not changed.
 
@@ -25,7 +25,7 @@ All 24 golden scenarios are regenerated directly from the pinned web calculators
 - Android INTERNET permission solely for automatic (default enabled, user-controlled) and manual public catalog downloads from the same fixed HTTPS GitHub raw endpoint as iOS. No accounts, ads, analytics or monetization; profiles are never uploaded.
 - Preview only: iOS-inspired Midnight/Daylight UI, illustrated dashboard, calculators, level details and prerequisites, modifier choices/help screenshots, legacy imports/exports, validated profile backups and legal/support links implemented. Manifest-verified catalog updates with immutable commit downloads, strict schema/semantic validation, profile compatibility checks, atomic persistence and offline rollback are implemented. An actual network download, real Android UI acceptance, actual iOS/Android backup roundtrip, accessibility and tablet acceptance remain outstanding. Do not publish this build.
 
-A5.1 Build 5 implements cross-screen layout refinement based on supplied Android/iPhone screenshots. User visual acceptance on device (including light/dark and tablet) is still pending, then A6 QA and A7 distribution.
+A5.1 Build 5 visual design accepted. Build 6 A6 user device acceptance received. Recovered Build 6 source requires a fresh full build and regression run before release; see handover and A6 checklist.
 
 See [Android handover](../docs/android/CURRENT_HANDOVER.md) for precise acceptance status.
 

@@ -1,7 +1,7 @@
 # Palmon Tools Android — current handover
 
 Baseline: accepted iOS 1.0.0 Build 25, commit 620943f2c83a2fd0da4a512a9fc460ba47df4af3.
-Android 0.4.1 Build 5, package com.palmontools.app. This is an independent development preview, NOT a Play Store release.
+Android 1.0.0-rc.1 Build 6, package com.palmontools.app. This is an independent development preview, NOT a Play Store release.
 
 ## Implementation and decisions
 - Same repository; Android project under android/, no modifications to iOS or web production.
@@ -20,8 +20,8 @@ Android 0.4.1 Build 5, package com.palmontools.app. This is an independent devel
 | A3: Premium design | Build 2 user accepted appearance; device/tablet accessibility audit pending |
 | A4: functional parity | Implemented in Build 3; 24 web scenarios, 52,605 details, all bonus factors, 23 codec tests pass. Actual device and iOS interoperability acceptance pending |
 | A5: catalog update parity | Implemented in Build 4; 33 tests passed; live endpoint and device acceptance pending |
-| A5.1: Layout and UX refinement | Build 5 implemented across all screens from user-supplied Android and iPhone reference screenshots; device visual acceptance pending before A6 |
-| A6: QA | Pending — actual device/emulator smoke checks, locale quality, numeric formats, accessibility, rotation, persistence, offline startup, parity |
+| A5.1: Layout and UX refinement | Build 5 implemented across all screens; user confirmed visual design accepted |
+| A6: QA | Build 6 technical candidate tested; user confirmed all works on 2026-12-31 |
 | A7: Play Store | Pending — distribution rights for Android, current provider privacy disclosures, target SDK, signing and Play Console metadata, user acceptance |
 
 ## Manual smoke test
@@ -82,3 +82,10 @@ The user requested an additional visual refinement milestone before quality assu
 - Research/building overviews show raw and adjusted amounts together and actual speed/flat time bonus summaries instead of large modifier buttons. Progress actions are grouped in the header overflow. The tree header uses its localized name; the only max-tree action is beside the completed filter, with reset and modifier access in the overflow. Tree requirements are separate.
 - Building/technology cards retain level pickers and accessible clickable detail headers, eliminating duplicate detail buttons. Fate overview, complete stage controls (compact segmented selection on eligible widths, picker for small/large-font layouts), cost and bonus rows, modifier dialogs, help, profiles, backup, catalog settings and legal navigation use the same native grouping style. Existing business logic and data files are untouched.
 - All 24 fresh website golden scenarios, 52,605 level references, 23 profile interchange checks and 33 catalog checks passed. SDK 35 native compilation and debug signature verified. No actual emulator/device visual run available: font-scale, localized text, tablet and actual tap-path inspections remain pending. A5.1 is not yet visually accepted. No GitHub sync/public release performed.
+
+## Build 6 — A6 technical QA, 2026-12-31
+User approved Build 5 visually and requested A6. Build 6 is an internal release candidate, not a Play release.
+- Corrected compact and fractional exact elapsed-time formatting; precise resource scaling, device-region M/B display. System language preference, 48dp controls and adaptive stage picker, profile-name validation, scroll/expansion restoration, startup gating for updates and document results, strict UTF-8 input, snapshot caching and package-derived version.
+- Previous A6 execution: 24 golden scenarios, 52,605 detail comparisons, all reference factors, 23 profile/codec checks, 33 catalog checks, 63 format/locale tests, three web state roundtrips. Seven dictionaries with 1,480 keys and 92 literal labels each. APK compiled with SDK-only API 35, signature and 409 packaged files verified.
+- User subsequently confirmed everything works and authorized A7. Preserve the accepted APK in Library as the reference; separately verify live catalog, Swift interoperability and exact device matrix if not evidenced by test logs.
+- Recovery: workspace cleanup removed the local A6 commit before GitHub sync. A6 application changes and test scripts were reconstructed from the saved turn's commands and the GitHub Build 5 baseline. 63 display tests rerun successfully; no full Android build or comparator rerun on recovered source yet. Never treat this recovered source as byte-identical to the accepted APK until rebuilt, compared and tested. Debug signing key was also removed; do not uninstall Build 6 without a verified export.

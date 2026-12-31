@@ -32,10 +32,10 @@ public class MainActivity extends Activity {
     private final Map<String,String> strings=new HashMap<>();
     private Engine engine; private ProgressCodec codec; private JSONObject library,active,helpTopics;
     private CatalogUpdates.Store catalogStore; private CatalogUpdates.State catalogState;
-    private boolean updateBusy,autoChecked,resumed; private String updateStatus="",updateError="";
+    private boolean updateBusy,autoChecked,resumed,ready; private int restoredScroll; private String updateStatus="",updateError="";
     private String pendingProfile=""; private Intent deferredDocument; private int deferredRequest;
     private LinearLayout shell,body; private ScrollView scroll;
-    private String screen="Home", selectedTree=null, query="", lang="en"; private boolean hide=false;
+    private String screen="Home", selectedTree=null, query="", lang="en", languagePreference="system"; private boolean hide=false;
     private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
     private String tr(String s){return strings.getOrDefault(s,s);}
     private String name(JSONObject o){String fallback=o.optString("display_name",o.optString("name",o.optString("label")));return strings.getOrDefault("game.id."+o.optString("name_key"),tr("game."+fallback).equals("game."+fallback)?fallback:tr("game."+fallback));}
@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
     private String read(InputStream is,int limit)throws IOException {
         if(is==null)throw new IOException("File unavailable");
         try(InputStream in=is; ByteArrayOutputStream out=new ByteArrayOutputStream()){
-            byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){if(out.size()+n>limit)throw new IOException("File too large");out.write(buf,0,n);}return out.toString(StandardCharsets.UTF_8.name());
+            byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){if(out.size()+n>limit)throw new IOException("File too large");out.write(buf,0,n);}return StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString();
         }
     }
     private JSONObject asset(String p)throws Exception{return new JSONObject(read(getAssets().open(p)));}
@@ -74,8 +74,11 @@ public class MainActivity extends Activity {
     }
     private JSONObject part(String key)throws JSONException{return active.getJSONObject(key);}
     private JSONObject tech()throws JSONException{return part("technology").getJSONObject("levels");}
-    private Engine.Snapshot ts()throws JSONException{return engine.technology(tech(),part("technology").getJSONObject("modifiers"));}
-    private Engine.Snapshot bs()throws JSONException{JSONObject p=part("buildings");return engine.building(p.getJSONObject("levels"),p.getJSONObject("targets"),p.getJSONObject("modifiers"),tech());}
+    private JSONObject snapshotOwner;
+    private Engine.Snapshot techSnapshot,buildingSnapshot;
+    private void refreshSnapshots(){if(snapshotOwner!=library){snapshotOwner=library;techSnapshot=null;buildingSnapshot=null;}}
+    private Engine.Snapshot ts()throws JSONException{refreshSnapshots();if(techSnapshot==null)techSnapshot=engine.technology(tech(),part("technology").getJSONObject("modifiers"));return techSnapshot;}
+    private Engine.Snapshot bs()throws JSONException{refreshSnapshots();if(buildingSnapshot==null){JSONObject p=part("buildings");buildingSnapshot=engine.building(p.getJSONObject("levels"),p.getJSONObject("targets"),p.getJSONObject("modifiers"),tech());}return buildingSnapshot;}
     private JSONObject stages()throws JSONException{return part("achievements").getJSONObject("stages");}
     private void localize()throws IOException {
         strings.clear();String input=read(getAssets().open("localization/"+lang+".lproj/Localizable.strings"));
@@ -84,9 +87,10 @@ public class MainActivity extends Activity {
     }
     private static String unescape(String s){return s.replace("\\n","\n").replace("\\\"","\"").replace("\\\\","\\");}
     @Override public void onCreate(Bundle b){
-        super.onCreate(b);if(b!=null){pendingProfile=b.getString("pendingProfile","");autoChecked=b.getBoolean("autoChecked");updateStatus=b.getString("updateStatus","");screen=b.getString("screen","Home");selectedTree=b.getString("selectedTree");query=b.getString("query","");hide=b.getBoolean("hide");}appearance=getPreferences(MODE_PRIVATE).getString("appearance","system");applyAppearance();
-        String device=Locale.getDefault().toLanguageTag();String defaultLang=device.startsWith("zh")?(device.contains("Hant")||device.contains("TW")||device.contains("HK")?"zh-Hant":"zh-Hans"):Locale.getDefault().getLanguage();lang=getPreferences(MODE_PRIVATE).getString("lang",defaultLang);
-        if(!Arrays.asList(LANGS).contains(lang))lang="en";
+        super.onCreate(b);if(b!=null){pendingProfile=b.getString("pendingProfile","");autoChecked=b.getBoolean("autoChecked");updateStatus=b.getString("updateStatus","");screen=b.getString("screen","Home");selectedTree=b.getString("selectedTree");query=b.getString("query","");hide=b.getBoolean("hide");restoredScroll=b.getInt("scroll");ArrayList<String> expanded=b.getStringArrayList("expanded");if(expanded!=null)expandedResources.addAll(expanded);}appearance=getPreferences(MODE_PRIVATE).getString("appearance","system");applyAppearance();
+        languagePreference=getPreferences(MODE_PRIVATE).getString("lang","system");
+        if(!"system".equals(languagePreference)&&!Arrays.asList(LANGS).contains(languagePreference))languagePreference="system";
+        lang="system".equals(languagePreference)?DisplayFormats.language(Locale.getDefault()):languagePreference;
         try{localize();}catch(Exception ignored){}
         TextView loading=txt(tr("Loading offline data…"),20,INK);loading.setGravity(Gravity.CENTER);loading.setBackgroundColor(BG);setContentView(loading);
         new Thread(()->{
@@ -96,7 +100,7 @@ public class MainActivity extends Activity {
                 String saved=getPreferences(MODE_PRIVATE).getString("profiles",null);boolean migration=!getPreferences(MODE_PRIVATE).getBoolean("a4Migrated",false);
                 CatalogUpdates.Startup start=catalogStore.startup(bundled,e->{if(saved!=null){if(saved.getBytes(StandardCharsets.UTF_8).length>ProgressCodec.BACKUP_LIMIT)throw new IOException("File too large");new ProgressCodec(e).validateLibrary(new JSONObject(saved),migration);}});
                 engine=start.engine();catalogState=start.state();if(selectedTree!=null){boolean found=false;for(JSONObject t:engine.trees)if(selectedTree.equals(t.optString("label")))found=true;if(!found)selectedTree=null;}if(start.recovered())updateStatus="Recovered offline catalog";
-                codec=new ProgressCodec(engine);helpTopics=asset("help_screenshots/topics.json");loadProfiles();runOnUiThread(()->{if(isDestroyed()||isFinishing())return;render();if(deferredDocument!=null){Intent data=deferredDocument;int request=deferredRequest;deferredDocument=null;handleDocument(request,data);}maybeAutomaticUpdate();});
+                codec=new ProgressCodec(engine);helpTopics=asset("help_screenshots/topics.json");loadProfiles();runOnUiThread(()->{if(isDestroyed()||isFinishing())return;ready=true;render();if(scroll!=null){ScrollView restored=scroll;restored.post(()->restored.scrollTo(0,restoredScroll));}if(deferredDocument!=null){Intent data=deferredDocument;int request=deferredRequest;deferredDocument=null;handleDocument(request,data);}maybeAutomaticUpdate();});
             }
             catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&!isFinishing())fatal(e);});}
         }).start();
@@ -131,7 +135,7 @@ public class MainActivity extends Activity {
     }
     private View iconButton(String kind,String description,int color,Runnable onClick){
         FrameLayout f=new FrameLayout(this);NavIcon icon=new NavIcon(this,kind,color);f.addView(icon,new FrameLayout.LayoutParams(dp(23),dp(23),Gravity.CENTER));
-        PalmonTheme.click(f,theme.inset,color,dp(26),0,onClick);f.setContentDescription(description);f.setLayoutParams(new LinearLayout.LayoutParams(dp(46),dp(46)));return f;
+        PalmonTheme.click(f,theme.inset,color,dp(26),0,onClick);f.setContentDescription(description);f.setLayoutParams(new LinearLayout.LayoutParams(dp(48),dp(48)));return f;
     }
     private void actionRow(LinearLayout parent,String label,String value,String icon,int accent,Runnable action){
         LinearLayout row=horizontal();row.setPadding(0,dp(11),0,dp(11));row.setMinimumHeight(dp(48));
@@ -148,7 +152,7 @@ public class MainActivity extends Activity {
     private Button btn(String text,Runnable r){return button(text,ACCENT,false,r);}
     private Button button(String text,int accent,boolean primary,Runnable r){
         Button b=new Button(this);b.setAllCaps(false);b.setText(text);b.setTextColor(primary?(theme.dark?BG:Color.WHITE):accent);
-        b.setTextSize(15);b.setStateListAnimator(null);b.setElevation(0);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setMinHeight(dp(46));b.setMinimumHeight(dp(46));b.setPadding(dp(14),dp(10),dp(14),dp(10));b.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);b.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        b.setTextSize(15);b.setStateListAnimator(null);b.setElevation(0);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setPadding(dp(14),dp(10),dp(14),dp(10));b.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);b.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
         PalmonTheme.click(b,primary?accent:theme.inset,accent,dp(12),0,r);return b;
     }
     private LinearLayout card(LinearLayout parent){return makeCard(parent,0,false);}
@@ -222,9 +226,9 @@ public class MainActivity extends Activity {
             setContentView(shell);shell.requestApplyInsets();
         }catch(Exception e){fatal(e);}
     }
-    private String amount(long v){NumberFormat n=NumberFormat.getNumberInstance();n.setMaximumFractionDigits(2);return v>=1000000000L?n.format(v/1e9)+" B":v>=1000000?n.format(v/1e6)+" M":n.format(v);}
-    private String duration(double seconds){long s=(long)Math.max(0,seconds);if(s>=86400)return (s/86400)+"d "+(s%86400/3600)+"h";if(s>=3600)return (s/3600)+"h "+(s%3600/60)+"m";if(s>=60)return (s/60)+"m";return s+"s";}
-    private String exactDuration(double seconds){long s=(long)Math.max(0,seconds);return (s/86400)+"d "+(s%86400/3600)+"h "+(s%3600/60)+"m "+(s%60)+"s";}
+    private String amount(long v){return DisplayFormats.amount(v,Locale.getDefault());}
+    private String duration(double seconds){return DisplayFormats.compactTime(seconds);}
+    private String exactDuration(double seconds){return DisplayFormats.exactTime(seconds,Locale.getDefault());}
     private String game(String key){return strings.getOrDefault("game."+key,key);}
     private String resourceName(String key){return game(key.equals("resource_42")?"Pharaoh Coin":key);}
     private String resourceArt(String key){switch(key){case "Gold":return "gold";case "Lumber":return "lumber";case "Steel":return "steel";case "Electricity":return "electricity";case "resource_42":return "pharaoh-coin";case "Mastery Sigil":return "mastery-sigil";case "TriumphBadge":return "triumph-badge";case "Electric Totem Essence":return "electric-totem";case "Earth Totem Essence":return "earth-totem";case "Fire Totem Essence":return "fire-totem";case "Water Totem Essence":return "water-totem";default:return "";}}
@@ -236,7 +240,7 @@ public class MainActivity extends Activity {
         boolean expanded=expandedResources.contains(stateKey);int count=expanded?keys.size():Math.min(limit,keys.size());
         if(keys.isEmpty()){label(layout,tr("No remaining resources"));return;}
         for(int i=0;i<count;i++){
-            String k=keys.get(i);long n=net.getOrDefault(k,0L),original=raw.getOrDefault(k,n);LinearLayout row=horizontal();row.setPadding(0,dp(7),0,dp(7));row.addView(art("ResourceArt",resourceArt(k),26,"",theme.gold));space(row,10);
+            String k=keys.get(i);long n=net.getOrDefault(k,0L),original=raw.getOrDefault(k,n);LinearLayout row=horizontal();row.setMinimumHeight(dp(48));row.setPadding(0,dp(7),0,dp(7));row.addView(art("ResourceArt",resourceArt(k),26,"",theme.gold));space(row,10);
             weight(row,txt(resourceName(k),15,INK));space(row,8);LinearLayout amounts=vertical();amounts.setGravity(Gravity.END);
             TextView value=txt(amount(n),15,secondary?MUTED:INK);value.setMaxWidth(dp(156));value.setGravity(Gravity.END);add(amounts,value);
             if(original!=n){TextView base=txt(tr("Raw")+" "+amount(original),12,MUTED);base.setMaxWidth(dp(156));base.setGravity(Gravity.END);base.setPadding(0,dp(4),0,0);add(amounts,base);}
@@ -430,8 +434,8 @@ public class MainActivity extends Activity {
             int layer=-1;for(JSONObject t:items){int cur=engine.currentTech(levels,t),max=t.getInt("max_level");String key=Engine.id(t);if((hide&&cur==max)||!matches(name(t)))continue;
                 if(t.optInt("layers")!=layer){layer=t.optInt("layers");section(body,tr("Layer")+" "+layer);}
                 LinearLayout c=card(body,cur==max?theme.success:theme.line);heading(c,name(t),cur==max?tr("Maximum level reached"):tr("Current level")+" "+cur+" / "+max,"tech_icons",t.optString("icon_sprite_path"),"Technology",50,accent,()->researchDetails(t));gap(c,8);progressBar(c,cur,max,accent);gap(c,9);detailResources(c,"tech-"+key,s.items().get(key));gap(c,5);
-                final int current=cur;LinearLayout controls=horizontal();Button minus=btn("−",()->safe(()->levels.put(key,current-1)));minus.setEnabled(cur>0);minus.setAlpha(cur>0?1f:.4f);minus.setContentDescription(tr("Current level")+" −");controls.addView(minus,new LinearLayout.LayoutParams(dp(46),dp(52)));space(controls,8);
-                compactButton(controls,tr("Current level"),cur+" / "+max,accent,()->{List<String> a=new ArrayList<>();for(int i=0;i<=max;i++)a.add(""+i);choose(name(t),a,n->safe(()->levels.put(key,n)));});space(controls,8);Button plus=btn("+",()->safe(()->levels.put(key,current+1)));plus.setEnabled(cur<max);plus.setAlpha(cur<max?1f:.4f);plus.setContentDescription(tr("Current level")+" +");controls.addView(plus,new LinearLayout.LayoutParams(dp(46),dp(52)));add(c,controls);
+                final int current=cur;LinearLayout controls=horizontal();Button minus=btn("−",()->safe(()->levels.put(key,current-1)));minus.setEnabled(cur>0);minus.setAlpha(cur>0?1f:.4f);minus.setContentDescription(tr("Current level")+" −");controls.addView(minus,new LinearLayout.LayoutParams(dp(48),dp(52)));space(controls,8);
+                compactButton(controls,tr("Current level"),cur+" / "+max,accent,()->{List<String> a=new ArrayList<>();for(int i=0;i<=max;i++)a.add(""+i);choose(name(t),a,n->safe(()->levels.put(key,n)));});space(controls,8);Button plus=btn("+",()->safe(()->levels.put(key,current+1)));plus.setEnabled(cur<max);plus.setAlpha(cur<max?1f:.4f);plus.setContentDescription(tr("Current level")+" +");controls.addView(plus,new LinearLayout.LayoutParams(dp(48),dp(52)));add(c,controls);
             }if(layer==-1)label(body,tr("No matching technologies"));
         }
     }
@@ -459,9 +463,9 @@ public class MainActivity extends Activity {
             LinearLayout item=card(body,r.stage()==6?theme.success:theme.line);add(item,title(name(f)));label(item,tr("Achievement power")+" "+amount(r.power()));gap(item,7);
             LinearLayout heroes=horizontal();heroes.setGravity(Gravity.TOP|Gravity.START);
             List<JSONObject> heroList=Engine.rows(f,"heroes");for(JSONObject h:heroList){LinearLayout hero=vertical();hero.setGravity(Gravity.CENTER_HORIZONTAL);hero.addView(art("palmon_icons",String.valueOf(h.getInt("id")),46,"Achievements",accent));TextView ht=txt(game(h.getString("name")),11,MUTED);ht.setGravity(Gravity.CENTER);add(hero,ht);weight(heroes,hero);}add(item,heroes);gap(item,10);
-            if(getResources().getConfiguration().screenWidthDp>=380&&getResources().getConfiguration().fontScale<=1.15f){
+            if(getResources().getConfiguration().screenWidthDp>=410&&getResources().getConfiguration().fontScale<=1.15f){
                 label(item,tr("Current stage"));LinearLayout stagesRow=horizontal();stagesRow.setBackground(background(theme.inset,15));stagesRow.setPadding(dp(3),dp(3),dp(3),dp(3));
-                for(int i=0;i<ROMAN.length;i++){int stage=i;TextView tier=bold(ROMAN[i],13,i==r.stage()?accent:INK);tier.setGravity(Gravity.CENTER);tier.setMinHeight(dp(44));PalmonTheme.click(tier,i==r.stage()?theme.dockSelected:Color.TRANSPARENT,accent,dp(13),0,()->safe(()->stages().put(key,stage)));tier.setContentDescription(tr("Current stage")+" "+ROMAN[i]);tier.setSelected(i==r.stage());weight(stagesRow,tier);}add(item,stagesRow);gap(item,10);
+                for(int i=0;i<ROMAN.length;i++){int stage=i;TextView tier=bold(ROMAN[i],13,i==r.stage()?accent:INK);tier.setGravity(Gravity.CENTER);tier.setMinHeight(dp(48));PalmonTheme.click(tier,i==r.stage()?theme.dockSelected:Color.TRANSPARENT,accent,dp(13),0,()->safe(()->stages().put(key,stage)));tier.setContentDescription(tr("Current stage")+" "+ROMAN[i]);tier.setSelected(i==r.stage());weight(stagesRow,tier);}add(item,stagesRow);gap(item,10);
             }else actionRow(item,tr("Current stage"),ROMAN[r.stage()],"check",accent,()->choose(tr("Current stage"),Arrays.asList(ROMAN),stage->safe(()->stages().put(key,stage))));line(item);
             resources(item,r.remaining());for(Map.Entry<String,Long> stat:r.stats().entrySet())label(item,game(stat.getKey().replace("|%",""))+": "+(stat.getKey().endsWith("|%")?stat.getValue()/100.0+"%":amount(stat.getValue())));line(item);actionRow(item,tr("All stages"),null,"",accent,()->fateDetails(f));
         }
@@ -558,7 +562,7 @@ public class MainActivity extends Activity {
     private void profileNameDialog(JSONObject profile){
         EditText e=field(tr("Profile name"));if(profile!=null)e.setText(profile.optString("name"));LinearLayout holder=vertical();holder.setPadding(dp(18),dp(12),dp(18),dp(6));add(holder,e);
         dialog().setTitle(tr(profile==null?"Create profile":"Rename profile")).setView(holder).setPositiveButton(tr("Save"),(d,w)->safe(()->{
-            String n=e.getText().toString().trim();JSONArray a=library.getJSONArray("profiles");if(n.isEmpty()||n.length()>80||(profile==null&&a.length()>=100))throw new IOException("Invalid profile name");
+            String n=e.getText().toString().trim();JSONArray a=library.getJSONArray("profiles");if(n.isEmpty()||n.codePointCount(0,n.length())>80||(profile==null&&a.length()>=100))throw new IOException(tr("error.profileName"));
             if(profile==null){JSONObject p=newProfile(n);a.put(p);library.put("activeID",p.getString("id"));selectActive();}else profile.put("name",n);
         })).setNegativeButton(tr("Cancel"),null).show();
     }
@@ -579,18 +583,24 @@ public class MainActivity extends Activity {
     private void settings(){
         groupTitle(body,tr("Appearance"));LinearLayout c=card(body);
         String[] modes={"system","light","dark"},labels={"System appearance","Daylight","Midnight"};for(int i=0;i<modes.length;i++){String mode=modes[i];boolean chosen=mode.equals(appearance);LinearLayout row=horizontal();row.setPadding(0,dp(12),0,dp(12));row.setMinimumHeight(dp(48));weight(row,txt(tr(labels[i]),15,INK));if(chosen)row.addView(new NavIcon(this,"check",ACCENT),new LinearLayout.LayoutParams(dp(22),dp(22)));PalmonTheme.click(row,Color.TRANSPARENT,ACCENT,dp(11),0,()->{appearance=mode;getPreferences(MODE_PRIVATE).edit().putString("appearance",mode).apply();render();});row.setContentDescription(tr(labels[i]));row.setSelected(chosen);if(i>0)line(c);add(c,row);}
-        groupTitle(body,tr("App language"));LinearLayout l=card(body);actionRow(l,tr("App language"),LANGUAGE_NAMES[Arrays.asList(LANGS).indexOf(lang)],"",ACCENT,()->choose(tr("Language"),Arrays.asList(LANGUAGE_NAMES),n->{lang=LANGS[n];getPreferences(MODE_PRIVATE).edit().putString("lang",lang).apply();try{localize();render();}catch(Exception e){fatal(e);}}));label(l,tr("Language changes immediately for all profiles. Number formatting follows your device region."));
+        groupTitle(body,tr("App language"));LinearLayout l=card(body);
+        List<String> options=new ArrayList<>();options.add(tr("System language"));options.addAll(Arrays.asList(LANGUAGE_NAMES));
+        actionRow(l,tr("App language"),"system".equals(languagePreference)?options.get(0):LANGUAGE_NAMES[Arrays.asList(LANGS).indexOf(lang)],"",ACCENT,()->choose(tr("Language"),options,n->{
+            languagePreference=n==0?"system":LANGS[n-1];lang=n==0?DisplayFormats.language(Locale.getDefault()):languagePreference;
+            getPreferences(MODE_PRIVATE).edit().putString("lang",languagePreference).apply();try{localize();render();}catch(Exception e){fatal(e);}
+        }));label(l,tr("Language changes immediately for all profiles. Number formatting follows your device region."));
         backupCard();
         catalogCard();
-        groupTitle(body,tr("About"));LinearLayout about=card(body);add(about,serif("Palmon Tools",21,INK));label(about,"Android 0.4.1 · Build 5");label(about,tr("Offline data ready")+" · "+engine.version);label(about,tr("Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher."));gap(about,12);
+        groupTitle(body,tr("About"));LinearLayout about=card(body);add(about,serif("Palmon Tools",21,INK));label(about,appVersion());label(about,tr("Offline data ready")+" · "+engine.version);label(about,tr("Independent, noncommercial community project. Not affiliated with or endorsed by the game publisher."));gap(about,12);
         line(about);gap(about,6);section(about,tr("Legal information"));label(about,tr("Legal texts are available in German and English. Internet connection required."));
         for(String[] item:new String[][]{{"Privacy","privacy.html"},{"Legal notice","impressum.html"},{"Support","support.html"}}){line(about);actionRow(about,tr(item[0]),null,"",ACCENT,()->openLegal(item[1]));}
         gap(about,10);add(about,btn(tr("Clear recovery copies"),()->dialog().setTitle(tr("Clear recovery copies")).setMessage(tr("Recovery copies may contain deleted profiles. Clear them to remove local restore and migration copies. Current profiles and exported backups are kept.")).setNegativeButton(tr("Cancel"),null).setPositiveButton(tr("Done"),(d,w)->{try{validateLibrary(library);if(!getPreferences(MODE_PRIVATE).edit().remove("restoreRecovery").remove("migrationRecovery").commit())throw new IOException(tr("Recovery copies could not be completely cleared."));}catch(Exception e){dialog().setMessage(e.getMessage()).setPositiveButton("OK",null).show();}}).show()));
     }
+    private String appVersion(){try{android.content.pm.PackageInfo p=getPackageManager().getPackageInfo(getPackageName(),0);return "Android "+p.versionName+" · Build "+(android.os.Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode);}catch(Exception e){return "Android";}}
     private boolean automaticUpdates(){return getPreferences(MODE_PRIVATE).getBoolean("automaticCatalogUpdates",true);}
     @Override protected void onResume(){super.onResume();resumed=true;maybeAutomaticUpdate();}
     @Override protected void onPause(){resumed=false;super.onPause();}
-    private void maybeAutomaticUpdate(){if(resumed&&library!=null&&catalogState!=null&&!autoChecked&&automaticUpdates()){autoChecked=true;checkCatalog(false);}}
+    private void maybeAutomaticUpdate(){if(resumed&&ready&&catalogState!=null&&!autoChecked&&automaticUpdates()){autoChecked=true;checkCatalog(false);}}
     private void refreshCatalogStatus(){if(screen.equals("Settings")&&!isDestroyed()&&!isFinishing()&&resumed)render();}
     private void catalogCard(){
         groupTitle(body,tr("Catalog updates"));LinearLayout c=card(body);valueRow(c,tr("Catalog release"),number(catalogState.current().manifest().release()),MUTED);line(c);
@@ -639,10 +649,10 @@ public class MainActivity extends Activity {
         if(export)i.putExtra(Intent.EXTRA_TITLE,type.equals("backup")?"palmon-profiles.json":type.equals("technology")?"current_tech_levels.json":type.equals("buildings")?"current_building_levels.json":"current_fate_stages.json");
         try{startActivityForResult(i,request);}catch(ActivityNotFoundException e){dialog().setMessage(tr("error.invalidImport")).setPositiveButton("OK",null).show();}
     }
-    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putString("pendingProfile",pendingProfile);out.putBoolean("autoChecked",autoChecked);out.putString("updateStatus",updateStatus);out.putString("screen",screen);out.putString("selectedTree",selectedTree);out.putString("query",query);out.putBoolean("hide",hide);}
+    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putString("pendingProfile",pendingProfile);out.putBoolean("autoChecked",autoChecked);out.putString("updateStatus",updateStatus);out.putString("screen",screen);out.putString("selectedTree",selectedTree);out.putString("query",query);out.putBoolean("hide",hide);out.putInt("scroll",scroll==null?restoredScroll:scroll.getScrollY());out.putStringArrayList("expanded",new ArrayList<>(expandedResources));}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);if(result!=RESULT_OK||data==null||data.getData()==null)return;
-        if(library==null){deferredRequest=request;deferredDocument=data;return;}handleDocument(request,data);
+        if(!ready){deferredRequest=request;deferredDocument=data;return;}handleDocument(request,data);
     }
     private void handleDocument(int request,Intent data){
         Uri uri=data.getData();try{
@@ -672,5 +682,5 @@ public class MainActivity extends Activity {
             }
         }catch(Exception e){dialog().setMessage(tr("error.invalidImport")+"\n"+e.getMessage()).setPositiveButton("OK",null).show();}
     }
-    @Override public void onBackPressed(){if(toolScreen())navBack();else if(!screen.equals("Home"))change("Home");else super.onBackPressed();}
+    @Override public void onBackPressed(){if(!ready){super.onBackPressed();return;}if(toolScreen())navBack();else if(!screen.equals("Home"))change("Home");else super.onBackPressed();}
 }
