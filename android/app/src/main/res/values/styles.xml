@@ -1,10 +1,18 @@
 <resources>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">#B8E986</item>
-        <item name="android:windowBackground">#142322</item>
-        <item name="android:statusBarColor">#142322</item>
-        <item name="android:navigationBarColor">#142322</item>
+        <item name="android:colorAccent">#74E4C9</item>
+        <item name="android:windowBackground">#091C2A</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+    <style name="PalmonDialogLight" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#007A70</item>
+    </style>
+    <style name="PalmonDialogDark" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#74E4C9</item>
     </style>
 </resources>

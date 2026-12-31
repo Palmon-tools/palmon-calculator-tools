@@ -76,16 +76,27 @@ public final class Engine {
     static double sum(JSONObject m,String...keys){double n=0;for(String k:keys)n+=mod(m,k);return n;}
     static int lv(JSONObject p,String k,int max){return Math.max(0,Math.min(max,p.optInt(k,0)));}
     public int currentTech(JSONObject p,JSONObject t)throws JSONException{return lv(p,id(t),t.getInt("max_level"));}
-    public Snapshot technology(JSONObject levels,JSONObject m)throws JSONException {
+    public record ResearchFactors(double resource,double developmentSpeed,double guildSpeed,double adeptMinutes,double speed,double flat,double material,double electricity,double timeFactor){}
+    public ResearchFactors researchFactors(JSONObject levels,JSONObject m)throws JSONException {
         double resource=lv(levels,"tech_name_new_101200_12_title",5)*0.5;
         double speed=sum(levels,"tech_name_new_100400_4_title","tech_name_new_101900_19_title","tech_name_new_102600_26_title","tech_name_new_103300_33_title");
+        double developmentSpeed=speed,guildSpeed=0;
         for(JSONObject tree:trees)if("Guild Duel".equals(tree.optString("label"))){
             boolean maxed=true;for(JSONObject t:rows(tree,"techs"))maxed&=currentTech(levels,t)==t.getInt("max_level");
-            if(maxed)speed+=10;
+            if(maxed){speed+=10;guildSpeed=10;}
         }
         speed+=sum(m,"vip","title","researchAid")+(m.optBoolean("lifetimePass")?30:0)+mod(m,m.optInt("researchQueue")==2?"fieldlabSpeedPct2":"fieldlabSpeedPct1")+sum(m,"limudroidPct","guildOfficialPct","sanctumPct","allianceTechPct","desertOfficialPct");
         double flat=(sum(m,"limudroidMinuteBonus","scholarlyPassionMin")+lv(levels,"new_tech_name_000015_name",5)*2)*60;
         double builder=mod(m,"builderClassPct",5),material=1-(resource+builder)/100,electricity=1-builder/100,tf=1/(1+speed/100);
+        return new ResearchFactors(resource,developmentSpeed,guildSpeed,lv(levels,"new_tech_name_000015_name",5)*2,speed,flat,material,electricity,tf);
+    }
+    public Total researchLevel(JSONObject level,ResearchFactors f)throws JSONException{
+        Total t=new Total();JSONObject c=level.getJSONObject("cost");Iterator<String> it=c.keys();while(it.hasNext()){String k=it.next();merge(t.raw,k,c.getLong(k));}
+        t.rawTime=level.getLong("up_time_seconds");t.time=Math.max(0,Math.floor(t.rawTime*f.timeFactor)-f.flat);t.stages=1;finishResearch(t,f.material,f.electricity);return t;
+    }
+    public Snapshot technology(JSONObject levels,JSONObject m)throws JSONException {
+        ResearchFactors f=researchFactors(levels,m);
+        double material=f.material,electricity=f.electricity;
         Total grand=new Total();Map<String,Total> per=new LinkedHashMap<>(),groups=new LinkedHashMap<>();int planned=0;
         for(JSONObject tree:trees){
             Total group=new Total();boolean include=!"Squad 4".equals(tree.optString("label"))||m.optBoolean("squad4Active");
@@ -93,8 +104,7 @@ public final class Engine {
             for(JSONObject t:ts){
                 Total total=new Total();int current=currentTech(levels,t);if(include)planned+=t.getInt("max_level");
                 for(JSONObject l:rows(t,"levels"))if(l.getInt("level")>current){
-                    JSONObject c=l.getJSONObject("cost");Iterator<String> it=c.keys();while(it.hasNext()){String k=it.next();merge(total.raw,k,c.getLong(k));}
-                    long time=l.getLong("up_time_seconds");total.rawTime+=time;total.time+=Math.max(0,Math.floor(time*tf)-flat);total.stages++;
+                    total.add(researchLevel(l,f));
                 }
                 finishResearch(total,material,electricity);per.put(id(t),total);group.add(total);if(include)grand.add(total);
             }
@@ -112,29 +122,36 @@ public final class Engine {
         double[] limits={60,20,50,5,25,180,100000000,2,22,10,5,5,5,5,5,5,5,5,5,5,5,2.5};
         for(int i=0;i<keys.length;i++)x.put(keys[i],limits[i]);BUILD_LIMITS=Collections.unmodifiableMap(x);
     }
-    public Snapshot building(JSONObject levels,JSONObject targets,JSONObject input,JSONObject tech)throws JSONException {
+    public record BuildFactors(double resource,double developmentSpeed,double masonMinutes,double speed,double material,double coin,double flat,JSONObject modifiers){}
+    public BuildFactors buildFactors(JSONObject input,JSONObject tech)throws JSONException {
         JSONObject m=new JSONObject();for(Map.Entry<String,Double> e:BUILD_LIMITS.entrySet())m.put(e.getKey(),mod(input,e.getKey(),e.getValue()));
         double resource=lv(tech,"tech_name_new_100900_9_title",5)*0.5,speed=0;
         for(String k:new String[]{"tech_name_new_100100_1_title","tech_name_new_101600_16_title","tech_name_new_102300_23_title","tech_name_new_103000_30_title"})speed+=lv(tech,k,5);
+        double developmentSpeed=speed;
         speed+=sum(m,"title","constructionAid","vip","guildOfficialPct","sanctumPct","allianceTechPct","masterBuilderPct")+(input.optBoolean("lifetimePass")?30:0)+(input.optBoolean("monthlyPass")?10:0);
         double material=1-Math.round((resource+mod(m,"builderClassPct"))*100)/10000.0,coin=1-Math.round(mod(m,"desertCalculus")*100)/10000.0;
         double flat=Math.round((sum(m,"builderPassionMin","palmonBuildMin")+lv(tech,"new_tech_name_000014_name",5)*2)*60);
+
+        return new BuildFactors(resource,developmentSpeed,lv(tech,"new_tech_name_000014_name",5)*2,speed,material,coin,flat,m);
+    }
+    public double buildingSpeed(BuildFactors f,int type){
         String[] desert={"desertSandcraft","desertProspect","desertOracle","desertColossus","desertBarracks"};
+        return f.speed+(type>=71&&type<=75?sum(f.modifiers,"desertAdvEng","desertAdvEng2","desertAdvEng3","desertExpansion","desertExpansion2","desertExpansion3",desert[type-71]):0);
+    }
+    public Total buildingLevel(JSONObject l,int type,BuildFactors f)throws JSONException{
+        Total total=new Total();JSONObject c=l.getJSONObject("cost");Iterator<String> it=c.keys();
+        while(it.hasNext()){String k=it.next();long v=c.getLong(k);double factor=k.startsWith("Gold")||k.startsWith("Lumber")||k.startsWith("Steel")?f.material:k.equals("resource_42")?f.coin:1;merge(total.raw,k,v);merge(total.net,k,(long)Math.ceil(v*factor));}
+        total.rawTime=l.getLong("up_time_seconds");total.time=Math.max(0,Math.floor(total.rawTime*(1/(1+buildingSpeed(f,type)/100)))-f.flat);total.stages=1;return total;
+    }
+    public Snapshot building(JSONObject levels,JSONObject targets,JSONObject input,JSONObject tech)throws JSONException {
+        BuildFactors f=buildFactors(input,tech);
         Total grand=new Total();Map<String,Total> per=new LinkedHashMap<>();int planned=0;
         for(Building b:buildings){
             Total total=new Total();double cur=b.snap(levels.optDouble(b.id,0)),target=b.target(targets);int type=b.data.getInt("build_type");
-            double extra=type>=71&&type<=75?sum(m,"desertAdvEng","desertAdvEng2","desertAdvEng3","desertExpansion","desertExpansion2","desertExpansion3",desert[type-71]):0;
-            double tf=1/(1+(speed+extra)/100);
             for(JSONObject l:b.levels()){
                 double level=l.getDouble("level");if(level>0&&level<=target)planned++;
                 if(level<=cur||level>target||level==0)continue;
-                JSONObject c=l.getJSONObject("cost");Iterator<String> it=c.keys();
-                while(it.hasNext()){
-                    String k=it.next();long v=c.getLong(k);
-                    double factor=k.startsWith("Gold")||k.startsWith("Lumber")||k.startsWith("Steel")?material:k.equals("resource_42")?coin:1;
-                    merge(total.raw,k,v);merge(total.net,k,(long)Math.ceil(v*factor));
-                }
-                long time=l.getLong("up_time_seconds");total.rawTime+=time;total.time+=Math.max(0,Math.floor(time*tf)-flat);total.stages++;
+                total.add(buildingLevel(l,type,f));
             }
             per.put(b.id,total);grand.add(total);
         }

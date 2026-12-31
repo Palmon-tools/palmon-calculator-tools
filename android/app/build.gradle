@@ -6,8 +6,8 @@ android {
         applicationId 'com.palmontools.app'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 5
+        versionName '0.4.1'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets {
@@ -20,6 +20,12 @@ tasks.register('syncPalmonAssets', Sync) {
     into layout.buildDirectory.dir('generated/palmonAssets')
     from(repo) { include 'techtrees_final.json', 'buildings_final.json', 'fates_final.json', 'translations.json', 'catalog_manifest.json' }
     from(new File(repo, 'ios/App/Resources')) { include '**/*.strings'; into 'localization' }
+    ['tech_icons', 'building_icons', 'palmon_icons', 'help_screenshots'].each { folder ->
+        from(new File(repo, folder)) { include '*.png', '*.jpg', 'topics.json'; into folder }
+    }
+    ['ResourceArt', 'DesignArt'].each { folder ->
+        from(new File(repo, 'ios/App/' + folder)) { include '*.png', '*.jpg', 'topics.json'; into folder }
+    }
 }
 tasks.register('syncPalmonIcon', Sync) {
     into layout.buildDirectory.dir('generated/palmonRes/drawable-nodpi')
