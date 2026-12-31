@@ -8,11 +8,13 @@ import android.view.View;
 final class NavIcon extends View {
     private final String kind;private final int color;
     private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path path=new Path();
+    NavIcon(Context context){this(context,"more",Color.WHITE);}
     NavIcon(Context context,String kind,int color){super(context);this.kind=kind;this.color=color;setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);}
     @Override protected void onDraw(Canvas c){
         super.onDraw(c);float scale=Math.min(getWidth(),getHeight())/24f;c.save();c.translate((getWidth()-24*scale)/2,(getHeight()-24*scale)/2);c.scale(scale,scale);
         p.setColor(color);p.setStrokeWidth(1.7f);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);p.setStyle(Paint.Style.STROKE);
-        Path path=new Path();
+        path.rewind();
         switch(kind){
             case "back":path.moveTo(15,4);path.lineTo(7,12);path.lineTo(15,20);c.drawPath(path,p);break;
             case "chevron":path.moveTo(9,5);path.lineTo(16,12);path.lineTo(9,19);c.drawPath(path,p);break;

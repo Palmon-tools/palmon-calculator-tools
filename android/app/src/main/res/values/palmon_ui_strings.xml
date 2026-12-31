@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The label is already translated by the shared Palmon dictionaries. -->
+    <string name="palmon_label_expanded" translatable="false">"%1$s  ▴"</string>
+    <string name="palmon_label_collapsed" translatable="false">"%1$s  ▾"</string>
+</resources>

@@ -112,9 +112,9 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);if(android.os.Build.VERSION.SDK_INT>=29){getWindow().setNavigationBarContrastEnforced(false);}
         getWindow().getDecorView().setSystemUiVisibility(theme.dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
-    private AlertDialog.Builder dialog(){int id=getResources().getIdentifier(theme.dark?"PalmonDialogDark":"PalmonDialogLight","style",getPackageName());return new AlertDialog.Builder(this,id);}
+    private AlertDialog.Builder dialog(){int id=theme.dark?R.style.PalmonDialogDark:R.style.PalmonDialogLight;return new AlertDialog.Builder(this,id);}
     private GradientDrawable background(int color,int radius){return PalmonTheme.shape(color,dp(radius),0,0);}
-    private TextView txt(String value,int sp,int color){TextView t=new TextView(this);t.setText(value);t.setTextSize(sp);t.setTextColor(color);t.setIncludeFontPadding(false);t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);t.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);return t;}
+    private TextView txt(String value,int sp,int color){TextView t=new TextView(this);t.setText(value);t.setTextSize(sp);t.setTextColor(color);t.setIncludeFontPadding(false);t.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED);t.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);return t;}
     private TextView bold(String value,int sp,int color){TextView t=txt(value,sp,color);t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));return t;}
     private TextView serif(String value,int sp,int color){TextView t=txt(value,sp,color);t.setTypeface(Typeface.create("serif",Typeface.BOLD));return t;}
     private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l;}
@@ -153,7 +153,7 @@ public class MainActivity extends Activity {
     private Button btn(String text,Runnable r){return button(text,ACCENT,false,r);}
     private Button button(String text,int accent,boolean primary,Runnable r){
         Button b=new Button(this);b.setAllCaps(false);b.setText(text);b.setTextColor(primary?(theme.dark?BG:Color.WHITE):accent);
-        b.setTextSize(15);b.setStateListAnimator(null);b.setElevation(0);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setPadding(dp(14),dp(10),dp(14),dp(10));b.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);b.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        b.setTextSize(15);b.setStateListAnimator(null);b.setElevation(0);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setPadding(dp(14),dp(10),dp(14),dp(10));b.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);b.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED);
         PalmonTheme.click(b,primary?accent:theme.inset,accent,dp(12),0,r);return b;
     }
     private LinearLayout card(LinearLayout parent){return makeCard(parent,0,false);}
@@ -343,7 +343,7 @@ public class MainActivity extends Activity {
     private void disclosure(LinearLayout parent,String title,DetailContent content){
         LinearLayout c=card(parent);LinearLayout details=vertical();details.setVisibility(View.GONE);
         TextView header=bold(title+"  ▾",16,INK);header.setMinHeight(dp(44));header.setGravity(Gravity.CENTER_VERTICAL);
-        PalmonTheme.click(header,Color.TRANSPARENT,ACCENT,dp(9),0,()->{boolean show=details.getVisibility()!=View.VISIBLE;if(show&&details.getChildCount()==0)try{content.fill(details);}catch(Exception e){label(details,e.getMessage());}details.setVisibility(show?View.VISIBLE:View.GONE);header.setText(title+(show?"  ▴":"  ▾"));});add(c,header);add(c,details);
+        PalmonTheme.click(header,Color.TRANSPARENT,ACCENT,dp(9),0,()->{boolean show=details.getVisibility()!=View.VISIBLE;if(show&&details.getChildCount()==0)try{content.fill(details);}catch(Exception e){label(details,e.getMessage());}details.setVisibility(show?View.VISIBLE:View.GONE);header.setText(getString(show?R.string.palmon_label_expanded:R.string.palmon_label_collapsed,title));});add(c,header);add(c,details);
     }
     private void amountBreakdown(LinearLayout c,Engine.Total total,String timeLabel){
         resourceRows(c,total.net,total.raw,Integer.MAX_VALUE,"",false);timeRows(c,total,timeLabel,true);
@@ -548,7 +548,7 @@ public class MainActivity extends Activity {
                 else{
                     List<Double> values=new ArrayList<>();for(double v:options)values.add(v);double cur=m.optDouble(k);if(!values.contains(cur))values.add(cur);Collections.sort(values);
                     List<String> labels=new ArrayList<>();for(double v:values)labels.add(optionLabel(k,v,research));Button picker=btn(optionLabel(k,cur,research)+"  ▾",()->{});
-                    picker.setOnClickListener(v->choose(tr(modTitle(k,research)),labels,n->{try{m.put(k,values.get(n));picker.setText(labels.get(n)+"  ▾");}catch(JSONException e){dialog().setMessage(e.getMessage()).setPositiveButton("OK",null).show();}}));add(fields,picker);
+                    picker.setOnClickListener(v->choose(tr(modTitle(k,research)),labels,n->{try{m.put(k,values.get(n));picker.setText(getString(R.string.palmon_label_collapsed,labels.get(n)));}catch(JSONException e){dialog().setMessage(e.getMessage()).setPositiveButton("OK",null).show();}}));add(fields,picker);
                 }gap(fields,8);
             }
             label(form,tr(research?"Do not include the automatic Adept Academic bonus in Palmon time.":"Do not include the automatic Master Mason bonus in Palmon time."));groupTitle(form,tr("Automatic bonuses"));LinearLayout autoGroup=card(form);
