@@ -3,13 +3,8 @@ import PalmonCore
 
 @main
 struct PalmonToolsApp: App {
-    @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     var body: some Scene {
-        WindowGroup {
-            RootView()
-                .tint(PalmonTheme.accent)
-                .preferredColorScheme((AppAppearance(rawValue: appearance) ?? .system).scheme)
-        }
+        WindowGroup { RootView() }
     }
 }
 
@@ -18,6 +13,8 @@ private enum AppTab: Hashable {
 }
 
 struct RootView: View {
+    // Single persisted source of truth for the window and settings picker.
+    @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     @AppStorage(AppLanguage.preferenceKey) private var languagePreference = AppLanguage.system.rawValue
     @Environment(\.locale) private var systemLocale
     @State private var manager: ProfileManager?
@@ -26,7 +23,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if let manager {
-                ProfileTabs(manager: manager, languagePreference: $languagePreference)
+                ProfileTabs(manager: manager, languagePreference: $languagePreference, appearance: $appearance)
             } else if let loadError {
                 ContentUnavailableView {
                     Label("Catalog could not be loaded", systemImage: "exclamationmark.triangle")
@@ -36,6 +33,8 @@ struct RootView: View {
             }
         }
         .environment(\.locale, AppLanguage.resolve(languagePreference).locale(system: systemLocale))
+        .tint(PalmonTheme.accent)
+        .preferredColorScheme((AppAppearance(rawValue: appearance) ?? .system).scheme)
         .task {
             guard manager == nil, loadError == nil else { return }
             guard let resources = Bundle.main.resourceURL else { loadError = AppFailure(key: "error.appResources"); return }
@@ -57,6 +56,7 @@ struct RootView: View {
 private struct ProfileTabs: View {
     @ObservedObject var manager: ProfileManager
     @Binding var languagePreference: String
+    @Binding var appearance: String
     @State private var selection: AppTab = .home
 
     var body: some View {
@@ -83,7 +83,7 @@ private struct ProfileTabs: View {
 
             NavigationStack { ProfilesView(manager: manager) }
                 .tabItem { Label("Profiles", systemImage: "person.crop.circle") }.tag(AppTab.profiles)
-            NavigationStack { SettingsView(manager: manager, languagePreference: $languagePreference) }
+            NavigationStack { SettingsView(manager: manager, languagePreference: $languagePreference, appearance: $appearance) }
                 .tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
         }
         .id(languagePreference)
@@ -401,6 +401,7 @@ private struct ToolDetailView: View {
 private struct SettingsView: View {
     @ObservedObject var manager: ProfileManager
     @Binding var languagePreference: String
+    @Binding var appearance: String
     @State private var confirmRollback = false
     @Environment(\.locale) private var locale
 
@@ -409,11 +410,13 @@ private struct SettingsView: View {
         let anchor = language.language.languageCode?.identifier == "de" ? "de" : "en"
         return URL(string: "https://palmon-tools.github.io/palmon-calculator-tools/\(page)#\(anchor)")
     }
-    @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     var body: some View {
         List {
             Section("Appearance") {
-                Picker("Appearance", selection: $appearance) {
+                Picker("Appearance", selection: Binding(
+                    get: { (AppAppearance(rawValue: appearance) ?? .system).rawValue },
+                    set: { appearance = $0 }
+                )) {
                     ForEach(AppAppearance.allCases, id: \.rawValue) { option in
                         Text(option.label).tag(option.rawValue)
                     }

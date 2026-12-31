@@ -2,6 +2,7 @@
 """Static check of the design bundle, appearance localization and Xcode resource wiring."""
 from pathlib import Path
 import re
+import json
 import struct
 root = Path(__file__).resolve().parents[2]
 app = root / 'ios/App'
@@ -43,9 +44,50 @@ print('PASS: eager dashboard layout, scrollable end clearance and unanimated dis
 
 # WCAG-style luminance calculation for opaque custom foreground/background pairs.
 # This is a palette regression guard, not a rendered contrast or accessibility audit.
-palette = {name: (int(light, 16), int(dark, 16)) for name, light, dark in re.findall(
-    r'static let (\w+) = color\(0x([0-9A-Fa-f]{6}), 0x([0-9A-Fa-f]{6})\)',
-    (app / 'CatalogPresentation.swift').read_text())}
+# Exact Build 25 RGB pairs must survive the move to named asset colors.
+expected_palette = {
+    'canvas': ('PalmonCanvas', 0xF2F5F5, 0x091C2A),
+    'surface': ('PalmonSurface', 0xFFFFFF, 0x142C3B),
+    'inset': ('PalmonInset', 0xE8F0F0, 0x203D4C),
+    'ink': ('PalmonInk', 0x152D3E, 0xF4F7F9),
+    'muted': ('PalmonMuted', 0x495C67, 0xB8CCD7),
+    'line': ('PalmonLine', 0xC5D4D9, 0x375364),
+    'accent': ('PalmonAccent', 0x007A70, 0x74E4C9),
+    'amber': ('PalmonAmber', 0x9B5900, 0xFFC47B),
+    'gold': ('PalmonGold', 0x895D00, 0xF5D17A),
+    'violet': ('PalmonViolet', 0x7450A3, 0xD6B2FF),
+    'blue': ('PalmonBlue', 0x286D94, 0x91CEFF),
+    'success': ('PalmonSuccess', 0x166534, 0x86EFAC),
+}
+presentation = (app / 'CatalogPresentation.swift').read_text()
+palette = {}
+def color_rgb(entry):
+    assert entry['idiom'] == 'universal' and entry['color']['color-space'] == 'srgb'
+    c = entry['color']['components']
+    assert float(c['alpha']) == 1
+    return sum(round(float(c[ch]) * 255) << shift for ch, shift in
+               (('red', 16), ('green', 8), ('blue', 0)))
+for name, (asset, light, dark) in expected_palette.items():
+    assert f'static let {name} = Color("{asset}", bundle: .main)' in presentation
+    entries = json.loads((app / 'Assets.xcassets' / (asset + '.colorset') / 'Contents.json').read_text())['colors']
+    assert len(entries) == 2
+    normal = [e for e in entries if 'appearances' not in e]
+    night = [e for e in entries if e.get('appearances') == [{'appearance': 'luminosity', 'value': 'dark'}]]
+    assert len(normal) == len(night) == 1, asset
+    palette[name] = (color_rgb(normal[0]), color_rgb(night[0]))
+    assert palette[name] == (light, dark), asset
+source = (app / 'PalmonToolsApp.swift').read_text()
+assert source.count('@AppStorage(AppAppearance.preferenceKey)') == 1
+assert source.count('@Binding var appearance: String') == 2
+assert 'ProfileTabs(manager: manager, languagePreference: $languagePreference, appearance: $appearance)' in source
+assert 'SettingsView(manager: manager, languagePreference: $languagePreference, appearance: $appearance)' in source
+assert '.preferredColorScheme((AppAppearance(rawValue: appearance) ?? .system).scheme)' in source
+assert 'case .system: nil; case .light: .light; case .dark: .dark' in presentation
+assert 'set: { appearance = $0 }' in source
+assert '.id(appearance)' not in source
+assert 'UIColor { traits in' not in presentation
+assert 'UIUserInterfaceStyle' not in pbx
+print('PASS: single persisted appearance control, root scheme preference and 12 exact adaptive color assets (source only).')
 def luminance(rgb):
     channels = [((rgb >> shift) & 255) / 255 for shift in (16, 8, 0)]
     linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in channels]

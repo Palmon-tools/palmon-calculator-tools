@@ -4,26 +4,19 @@ import PalmonCore
 
 // A single adaptive palette shared by the dashboard, calculators and settings.
 enum PalmonTheme {
-    static func color(_ light: UInt32, _ dark: UInt32) -> Color {
-        Color(uiColor: UIColor { traits in
-            let rgb = traits.userInterfaceStyle == .dark ? dark : light
-            return UIColor(red: CGFloat((rgb >> 16) & 255) / 255,
-                           green: CGFloat((rgb >> 8) & 255) / 255,
-                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
-        })
-    }
-    static let canvas = color(0xF2F5F5, 0x091C2A)
-    static let surface = color(0xFFFFFF, 0x142C3B)
-    static let inset = color(0xE8F0F0, 0x203D4C)
-    static let ink = color(0x152D3E, 0xF4F7F9)
-    static let muted = color(0x495C67, 0xB8CCD7)
-    static let line = color(0xC5D4D9, 0x375364)
-    static let accent = color(0x007A70, 0x74E4C9)
-    static let amber = color(0x9B5900, 0xFFC47B)
-    static let gold = color(0x895D00, 0xF5D17A)
-    static let violet = color(0x7450A3, 0xD6B2FF)
-    static let blue = color(0x286D94, 0x91CEFF)
-    static let success = color(0x166534, 0x86EFAC)
+    // Named SwiftUI colors resolve against the active presentation's color scheme.
+    static let canvas = Color("PalmonCanvas", bundle: .main)
+    static let surface = Color("PalmonSurface", bundle: .main)
+    static let inset = Color("PalmonInset", bundle: .main)
+    static let ink = Color("PalmonInk", bundle: .main)
+    static let muted = Color("PalmonMuted", bundle: .main)
+    static let line = Color("PalmonLine", bundle: .main)
+    static let accent = Color("PalmonAccent", bundle: .main)
+    static let amber = Color("PalmonAmber", bundle: .main)
+    static let gold = Color("PalmonGold", bundle: .main)
+    static let violet = Color("PalmonViolet", bundle: .main)
+    static let blue = Color("PalmonBlue", bundle: .main)
+    static let success = Color("PalmonSuccess", bundle: .main)
 }
 
 enum AppAppearance: String, CaseIterable {

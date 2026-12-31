@@ -30,7 +30,7 @@ assert png[:8] == b'\x89PNG\r\n\x1a\n'
 width, height, bits, color = struct.unpack('>IIBB', png[16:26])
 assert (width, height, bits, color) == (1024, 1024, 8, 2), 'App icon must be opaque RGB'
 assert project.count('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;') == 2
-assert project.count('CURRENT_PROJECT_VERSION = 25;') == 2
+assert project.count('CURRENT_PROJECT_VERSION = 26;') == 2
 source_info = plistlib.loads((app / 'Info.plist').read_bytes())
 assert source_info == {
     'ITSAppUsesNonExemptEncryption': False,
@@ -46,7 +46,7 @@ assert project.count('TARGETED_DEVICE_FAMILY = "1,2";') == 2
 assert project.count('"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";') == 2
 assert 'UIRequiresFullScreen' not in source_info and 'INFOPLIST_KEY_UIRequiresFullScreen' not in project
 print('PASS: explicit single-scene source configuration; iPhone/iPad and all iPad orientations retained.')
-assert project.count('MARKETING_VERSION = 1.0.0;') == 2
+assert project.count('MARKETING_VERSION = 1.0.1;') == 2
 assert 'path = Assets.xcassets;' in project and 'path = PrivacyInfo.xcprivacy;' in project
 phase = re.search(r'PBXResourcesBuildPhase;[^\n]*', project).group(0)
 assert all(s in phase for s in ('A00000000000000000000044','A00000000000000000000046'))

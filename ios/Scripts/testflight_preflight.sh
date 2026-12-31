@@ -42,6 +42,6 @@ assert set(info['UISupportedInterfaceOrientations~ipad']) == {
 }
 print('PASS: compiled single-scene setting, both device families and all iPad orientations.')
 PY
-[[ "$(plutil -extract CFBundleShortVersionString raw -o - "$app/Info.plist")" == 1.0.0 ]]
-[[ "$(plutil -extract CFBundleVersion raw -o - "$app/Info.plist")" == 25 ]]
-echo 'Release simulator build + compiled resources and version 1.0.0 (25) passed. Next: confirm signing, archive and distribution approval with the project owner.'
+[[ "$(plutil -extract CFBundleShortVersionString raw -o - "$app/Info.plist")" == 1.0.1 ]]
+[[ "$(plutil -extract CFBundleVersion raw -o - "$app/Info.plist")" == 26 ]]
+echo 'Release simulator build + compiled resources and version 1.0.1 (26) passed. Next: confirm signing, archive and distribution approval with the project owner.'
