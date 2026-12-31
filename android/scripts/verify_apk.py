@@ -19,4 +19,7 @@ with zipfile.ZipFile(apk) as z:
         assert hashlib.sha256(z.read(name)).digest()==hashlib.sha256(source.read_bytes()).digest(),f'mismatch {name}'
     assert not any(n.lower().endswith(('.keystore','.jks','.p12')) for n in names)
     print(f'PASS: {len(pairs)} bundled files match the source checkout; ZIP integrity and signing-key exclusion.')
-print('APK SHA-256:',hashlib.file_digest(apk.open('rb'),'sha256').hexdigest())
+with apk.open('rb') as f:
+    h=hashlib.sha256()
+    for chunk in iter(lambda: f.read(1024*1024),b''): h.update(chunk)
+print('APK SHA-256:',h.hexdigest())

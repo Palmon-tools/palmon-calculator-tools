@@ -40,3 +40,7 @@ Date: 2026-12-31. A6 user device acceptance received. Development branch: featur
 * A7.2 policy reviewed, privacy/support draft prepared; owner/console review pending.
 * A7.3 DE/EN text drafted; actual Android captures, store art and localized listings pending.
 * A7.4 account type, closed-test setup, upload and public release pending.
+
+## A7 next preparation update
+Owner believes the Play account is personal and created after 2023; verify in dashboard. Plan for closed test threshold. Store descriptions and draft release notes now prepared for all seven languages; field-length audit passes. Translations are drafts pending human/native-language review. Closed-test recruitment text and actual-feedback checklist prepared in play-store/CLOSED_TEST.md. 
+A local, fail-closed QA runner is available (`android/scripts/qa-release.sh /absolute/path/json-20240303.jar`). It runs website parity, lint, build and package checks and writes an evidence log. It does NOT generate upload credentials, verify a release signature, or publish. Must be run from a full clean Git checkout with SDK 36, full JDK, Node and Python; current cloud workspace only has Java runtime and no Android SDK/Gradle. No new compiled Build 7 yet.

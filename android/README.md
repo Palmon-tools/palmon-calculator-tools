@@ -32,3 +32,10 @@ See [Android handover](../docs/android/CURRENT_HANDOVER.md) for precise acceptan
 SDK-only preview build (if the Gradle plugin cannot resolve): see `scripts/build-sdk-preview.sh`. Provide ANDROID_HOME and a persistent PALMON_DEBUG_KEYSTORE (Android debug alias/password). Never commit the keystore. Build 1 used a temporary different key: export profiles before uninstalling if Android refuses the update.
 
 A7: API 36 candidate configuration prepared; not yet compiled. Release signing via Android Studio or local PALMON_UPLOAD_* environment variables (see [A7 plan](../docs/android/A7_RELEASE_PLAN.md)). Never use debug signing for Play. Export existing Build 6 profiles before reinstalling with a different signature.
+
+## A7 local verification
+On a full clean checkout with Android SDK Platform 36, Build-Tools 36.0.0 or 35.0.0, JDK 17+, Node.js, Python 3, and org.json 20240303:
+```sh
+android/scripts/qa-release.sh /absolute/path/json-20240303.jar
+```
+The report is in `android/build/a7-qa/build7-qa.log` and generated packages are in `android/app/build/outputs/`. A passing script is not a Play release approval: complete real Android 16 + older device tests, signed bundle validation and Play internal testing. Never send or commit the upload key or passwords.
