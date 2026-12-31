@@ -1,13 +1,41 @@
 plugins { id 'com.android.application' }
+// Release credentials come only from the owner's local environment.
+// With no credentials, bundleRelease is unsigned; Android Studio can sign it.
+def uploadVars = ['PALMON_UPLOAD_KEYSTORE','PALMON_UPLOAD_STORE_PASSWORD','PALMON_UPLOAD_KEY_ALIAS','PALMON_UPLOAD_KEY_PASSWORD']
+def upload = uploadVars.collectEntries { [(it): System.getenv(it)] }
+def signingReady = uploadVars.every { upload[it] }
+if (uploadVars.any { upload[it] } && !signingReady) {
+    throw new GradleException('Set all four PALMON_UPLOAD_* variables or none.')
+}
+if (signingReady && upload.PALMON_UPLOAD_KEY_ALIAS.equalsIgnoreCase('androiddebugkey')) {
+    throw new GradleException('A debug key cannot be used for a Play release.')
+}
 android {
     namespace 'com.palmontools.app'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'com.palmontools.app'
         minSdk 26
-        targetSdk 35
-        versionCode 6
-        versionName '1.0.0-rc.1'
+        targetSdk 36
+        versionCode 7
+        versionName '1.0.0-rc.2'
+    }
+    signingConfigs {
+        if (signingReady) {
+            uploadRelease {
+                storeFile file(upload.PALMON_UPLOAD_KEYSTORE)
+                storePassword upload.PALMON_UPLOAD_STORE_PASSWORD
+                keyAlias upload.PALMON_UPLOAD_KEY_ALIAS
+                keyPassword upload.PALMON_UPLOAD_KEY_PASSWORD
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            if (signingReady) signingConfig signingConfigs.uploadRelease
+        }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets {

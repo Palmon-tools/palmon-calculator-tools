@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
     private final Map<String,String> strings=new HashMap<>();
     private Engine engine; private ProgressCodec codec; private JSONObject library,active,helpTopics;
     private CatalogUpdates.Store catalogStore; private CatalogUpdates.State catalogState;
+    private android.window.OnBackInvokedCallback predictiveBack;
     private boolean updateBusy,autoChecked,resumed,ready; private int restoredScroll; private String updateStatus="",updateError="";
     private String pendingProfile=""; private Intent deferredDocument; private int deferredRequest;
     private LinearLayout shell,body; private ScrollView scroll;
@@ -223,7 +224,7 @@ public class MainActivity extends Activity {
                 PalmonTheme.click(tab,selected?theme.dockSelected:Color.TRANSPARENT,ACCENT,dp(26),0,()->change(s));tab.setContentDescription(tr(s));tab.setSelected(selected);weight(nav,tab);
             }
             FrameLayout dock=new FrameLayout(this);dock.setPadding(dp(16),dp(5),dp(16),dp(8));FrameLayout.LayoutParams dockParams=new FrameLayout.LayoutParams(getResources().getConfiguration().screenWidthDp>760?dp(600):-1,-2,Gravity.CENTER);dock.addView(nav,dockParams);add(shell,dock);
-            setContentView(shell);shell.requestApplyInsets();
+            setContentView(shell);shell.requestApplyInsets();updateBackCallback();
         }catch(Exception e){fatal(e);}
     }
     private String amount(long v){return DisplayFormats.amount(v,Locale.getDefault());}
@@ -682,5 +683,19 @@ public class MainActivity extends Activity {
             }
         }catch(Exception e){dialog().setMessage(tr("error.invalidImport")+"\n"+e.getMessage()).setPositiveButton("OK",null).show();}
     }
+    /** Android 16 uses the predictive back dispatcher instead of onBackPressed. */
+    private void updateBackCallback(){
+        if(android.os.Build.VERSION.SDK_INT<33)return;
+        if(!"Home".equals(screen)&&ready){
+            if(predictiveBack==null){predictiveBack=()->{if(toolScreen())navBack();else change("Home");};
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,predictiveBack);}
+        }else unregisterBackCallback();
+    }
+    private void unregisterBackCallback(){
+        if(android.os.Build.VERSION.SDK_INT>=33&&predictiveBack!=null){
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(predictiveBack);predictiveBack=null;
+        }
+    }
+    @Override protected void onDestroy(){unregisterBackCallback();super.onDestroy();}
     @Override public void onBackPressed(){if(!ready){super.onBackPressed();return;}if(toolScreen())navBack();else if(!screen.equals("Home"))change("Home");else super.onBackPressed();}
 }

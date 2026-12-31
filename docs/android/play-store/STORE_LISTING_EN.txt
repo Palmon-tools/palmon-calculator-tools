@@ -1,0 +1,22 @@
+App name:
+Palmon Tools
+
+Short description:
+Plan research, buildings and achievements. Free and offline.
+
+Full description:
+Palmon Tools is an independent companion for planning upgrades in Palmon Survival.
+
+Calculate remaining resource costs and research or construction work time. Track your progress, set targets and account for your individual bonuses.
+
+• Research: levels, research trees, requirements and modifiers.
+• Buildings: current and target levels and remaining resource costs.
+• Achievements: stages, costs and potential bonuses.
+• Dashboard: an overview of progress and remaining upgrades.
+• Local profiles: manage multiple profiles independently, export backups and restore them.
+• Offline: included catalog data works without an internet connection. Optional catalog updates require internet access.
+• Appearance: light and dark themes and seven interface languages.
+
+Palmon Tools is free, without advertising or in-app purchases. No game account is required.
+
+This is an independent, noncommercial community project. It is not affiliated with or endorsed by the game publisher. Calculations support planning and do not guarantee actual completion times.

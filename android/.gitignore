@@ -3,3 +3,12 @@
 local.properties
 .idea/
 *.iml
+
+# Never commit signing material or local signing credentials.
+*.jks
+*.keystore
+*.p12
+*.pkcs12
+keystore.properties
+signing.properties
+.env

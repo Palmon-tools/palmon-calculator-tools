@@ -1,0 +1,22 @@
+App-Name:
+Palmon Tools
+
+Kurzbeschreibung:
+Plane Forschung, Gebäude und Erfolge – kostenlos und offline.
+
+Vollständige Beschreibung:
+Palmon Tools ist dein unabhängiger Begleiter für die Upgrade-Planung in Palmon Survival.
+
+Berechne den verbleibenden Bedarf an Ressourcen und Forschungs- oder Bauzeit. Verfolge deinen Fortschritt, setze Ziele und berücksichtige deine individuellen Boni.
+
+• Forschung: Stufen, Forschungsbäume, Voraussetzungen und Forschungsboni.
+• Gebäude: aktuelle Stufen, Zielstufen und benötigte Ressourcen.
+• Erfolge: Stufen, Kosten und mögliche Boni.
+• Dashboard: Überblick über deinen Fortschritt und verbleibende Upgrades.
+• Lokale Profile: mehrere Spielstände getrennt verwalten, sichern und wiederherstellen.
+• Offline: die mitgelieferten Spieldaten sind ohne Internet nutzbar. Optionale Katalogaktualisierungen benötigen eine Internetverbindung.
+• Darstellung: helle und dunkle Ansicht sowie sieben Oberflächensprachen.
+
+Palmon Tools ist kostenlos und enthält keine Werbung oder In-App-Käufe. Die App erfordert kein Spielkonto.
+
+Dies ist ein unabhängiges, nichtkommerzielles Community-Projekt. Es besteht keine Verbindung zum Spieleherausgeber. Die Berechnungen dienen der Planung und sind keine Garantie für tatsächliche Fertigstellungstermine.

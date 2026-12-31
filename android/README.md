@@ -1,9 +1,9 @@
-# Palmon Tools for Android — 1.0.0-rc.1 (build 6)
+# Palmon Tools for Android — 1.0.0-rc.2 (build 7, planned)
 
 Native Android functional parity preview, based on the accepted iOS 1.0.0 build 25 (commit 620943f2c83a2fd0da4a512a9fc460ba47df4af3). The iOS and web code are not changed.
 
 ## Run
-Open the **android** directory in Android Studio (JDK 17+; Android SDK 35).
+Open the **android** directory in Android Studio (JDK 17+; Android SDK 36).
 Run the app on a device/emulator (minimum Android 8.0/API 26). From a terminal with the SDK installed:
 ```sh
 cd android
@@ -30,3 +30,5 @@ A5.1 Build 5 visual design accepted. Build 6 A6 user device acceptance received.
 See [Android handover](../docs/android/CURRENT_HANDOVER.md) for precise acceptance status.
 
 SDK-only preview build (if the Gradle plugin cannot resolve): see `scripts/build-sdk-preview.sh`. Provide ANDROID_HOME and a persistent PALMON_DEBUG_KEYSTORE (Android debug alias/password). Never commit the keystore. Build 1 used a temporary different key: export profiles before uninstalling if Android refuses the update.
+
+A7: API 36 candidate configuration prepared; not yet compiled. Release signing via Android Studio or local PALMON_UPLOAD_* environment variables (see [A7 plan](../docs/android/A7_RELEASE_PLAN.md)). Never use debug signing for Play. Export existing Build 6 profiles before reinstalling with a different signature.
