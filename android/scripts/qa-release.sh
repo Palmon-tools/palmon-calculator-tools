@@ -25,7 +25,7 @@ status="$(git -C "$root" status --porcelain --untracked-files=no)"
 [[ -z "$status" ]] || { echo 'Tracked files are modified. Commit or review them before producing release evidence.'; exit 1; }
 report="$root/android/build/a7-qa"
 mkdir -p "$report"
-log="$report/build7-qa.log"
+log="$report/build8-qa.log"
 # Use a dedicated report directory outside app/build so Gradle clean cannot erase it.
 # Do not call root clean while logging to root/build; clean only the app.
 {
@@ -46,7 +46,7 @@ log="$report/build7-qa.log"
     "$buildtools/apksigner" verify --verbose "$apk"
     badging="$("$buildtools/aapt" dump badging "$apk")"
     printf '%s\n' "$badging" | head -15 || true
-    grep -Fq "name='com.palmontools.app' versionCode='7' versionName='1.0.0-rc.2'" <<< "$badging"
+    grep -Fq "name='com.palmontools.app' versionCode='8' versionName='1.0.0-rc.3'" <<< "$badging"
     grep -Fq "sdkVersion:'26'" <<< "$badging"
     grep -Fq "targetSdkVersion:'36'" <<< "$badging"
     python3 "$root/android/scripts/verify_apk.py" "$root" "$apk"

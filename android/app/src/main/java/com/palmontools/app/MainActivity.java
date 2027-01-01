@@ -36,6 +36,13 @@ public class MainActivity extends Activity {
     private boolean updateBusy,autoChecked,resumed,ready; private int restoredScroll; private String updateStatus="",updateError="";
     private String pendingProfile=""; private Intent deferredDocument; private int deferredRequest;
     private LinearLayout shell,body; private ScrollView scroll;
+    // Research rows keep their controls attached across edits. Only changed values are rebound.
+    private LinearLayout researchSummary,researchItems;
+    private Engine.Total displayedResearchTotal;
+    private final Map<Integer,View> researchLayerHeaders=new LinkedHashMap<>();
+    private final List<ResearchRow> researchRows=new ArrayList<>();
+    private View noResearchRows;
+    private int researchRefreshGeneration;
     private String screen="Home", selectedTree=null, query="", lang="en", languagePreference="system"; private boolean hide=false;
     private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
     private String tr(String s){return strings.getOrDefault(s,s);}
@@ -198,6 +205,7 @@ public class MainActivity extends Activity {
     }
     private void render(){
         try{
+            researchSummary=null;researchItems=null;displayedResearchTotal=null;researchRows.clear();researchLayerHeaders.clear();noResearchRows=null;researchRefreshGeneration++;
             applyAppearance();shell=vertical();shell.setBackgroundColor(BG);
             shell.setOnApplyWindowInsetsListener((v,insets)->{if(android.os.Build.VERSION.SDK_INT>=30){android.graphics.Insets a=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(a.left,a.top,a.right,a.bottom);}return insets;});
             LinearLayout header=horizontal();header.setPadding(dp(16),dp(10),dp(16),dp(12));header.setMinimumHeight(dp(66));
@@ -300,7 +308,17 @@ public class MainActivity extends Activity {
     }
     private void tools(){String[] names={"Technology","Buildings","Achievements"};String[] descriptions={"Research costs and upgrade times","Building levels, targets and resources","Fate stages, costs and bonuses"};for(int i=0;i<names.length;i++){String key=names[i];LinearLayout c=card(body,theme.tool(key));toolHeading(c,key,tr(descriptions[i]),()->change(key));}}
     private interface Checked {void run()throws Exception;}
-    private void safe(Checked action){String before=library.toString();try{action.run();save();int offset=scroll.getScrollY();render();scroll.post(()->scroll.scrollTo(0,offset));}catch(Exception e){try{library=new JSONObject(before);selectActive();}catch(Exception ignored){}render();dialog().setMessage(e.getMessage()).setPositiveButton("OK",null).show();}}
+    private void safe(Checked action){
+        String before=library.toString();
+        try{action.run();save();}
+        catch(Exception e){try{library=new JSONObject(before);selectActive();}catch(Exception ignored){}render();dialog().setMessage(e.getMessage()).setPositiveButton("OK",null).show();return;}
+        int offset=scroll.getScrollY();
+        // Keep the window, scroll view and buttons attached for edits in a research tree.
+        if(screen.equals("Technology")&&selectedTree!=null&&researchItems!=null){
+            try{refreshResearchTree();return;}catch(Exception ignored){/* Recover the UI from saved data. */}
+        }
+        render();ScrollView updated=scroll;updated.post(()->updated.scrollTo(0,offset));
+    }
     private EditText field(String hint){
         EditText e=new EditText(this);e.setTextColor(INK);e.setHintTextColor(MUTED);e.setTextSize(15);e.setHint(hint);e.setSingleLine(true);e.setPadding(dp(13),dp(10),dp(13),dp(10));e.setMinHeight(dp(48));e.setBackground(PalmonTheme.shape(theme.inset,dp(12),theme.line,dp(1)));return e;
     }
@@ -314,8 +332,8 @@ public class MainActivity extends Activity {
     }
     private boolean matches(String value){return value.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));}
     private void choose(String caption,List<String> labels,java.util.function.IntConsumer handler){dialog().setTitle(caption).setItems(labels.toArray(new String[0]),(d,n)->handler.accept(n)).show();}
-    private void compactButton(LinearLayout parent,String title,String value,int accent,Runnable action){
-        LinearLayout box=vertical();box.setPadding(dp(12),dp(7),dp(12),dp(7));add(box,txt(title,11,MUTED));add(box,bold(value+"  ▾",18,accent));box.setMinimumHeight(dp(55));PalmonTheme.click(box,theme.inset,accent,dp(12),0,action);box.setContentDescription(title+", "+value);weight(parent,box);
+    private LinearLayout compactButton(LinearLayout parent,String title,String value,int accent,Runnable action){
+        LinearLayout box=vertical();box.setPadding(dp(12),dp(7),dp(12),dp(7));add(box,txt(title,11,MUTED));add(box,bold(value+"  ▾",18,accent));box.setMinimumHeight(dp(55));PalmonTheme.click(box,theme.inset,accent,dp(12),0,action);box.setContentDescription(title+", "+value);weight(parent,box);return box;
     }
     private void detailResources(LinearLayout c,String key,Engine.Total total){
         if(total.stages==0){return;}
@@ -428,16 +446,94 @@ public class MainActivity extends Activity {
         }
         for(JSONObject tree:engine.trees)if(selectedTree.equals(tree.getString("label"))){
             LinearLayout treeCard=card(body,accent);heading(treeCard,name(tree),null,"tech_icons",tree.optString("icon_sprite_path"),"Technology",64,accent,null);
-            Engine.Total treeTotal=s.groups().get(selectedTree);total(body,tr("Remaining total"),treeTotal);
+            researchSummary=vertical();add(body,researchSummary);
             List<JSONObject> items=Engine.rows(tree,"techs");items.sort(Comparator.comparingInt(a->a.optInt("layers")));
             filter("Search technologies","Hide completed technologies",()->confirmChange("Max tree levels","This changes your saved technology levels. Modifiers are kept.",()->{JSONObject live=tech();for(JSONObject t:items)live.put(Engine.id(t),t.getInt("max_level"));}));
             groupTitle(body,tr("Requirements"));LinearLayout requirementCard=card(body);treeRequirements(requirementCard,tree);if(requirementCard.getChildCount()==0){body.removeView(requirementCard);body.removeViewAt(body.getChildCount()-1);}
-            int layer=-1;for(JSONObject t:items){int cur=engine.currentTech(levels,t),max=t.getInt("max_level");String key=Engine.id(t);if((hide&&cur==max)||!matches(name(t)))continue;
-                if(t.optInt("layers")!=layer){layer=t.optInt("layers");section(body,tr("Layer")+" "+layer);}
-                LinearLayout c=card(body,cur==max?theme.success:theme.line);heading(c,name(t),cur==max?tr("Maximum level reached"):tr("Current level")+" "+cur+" / "+max,"tech_icons",t.optString("icon_sprite_path"),"Technology",50,accent,()->researchDetails(t));gap(c,8);progressBar(c,cur,max,accent);gap(c,9);detailResources(c,"tech-"+key,s.items().get(key));gap(c,5);
-                final int current=cur;LinearLayout controls=horizontal();Button minus=btn("−",()->safe(()->levels.put(key,current-1)));minus.setEnabled(cur>0);minus.setAlpha(cur>0?1f:.4f);minus.setContentDescription(tr("Current level")+" −");controls.addView(minus,new LinearLayout.LayoutParams(dp(48),dp(52)));space(controls,8);
-                compactButton(controls,tr("Current level"),cur+" / "+max,accent,()->{List<String> a=new ArrayList<>();for(int i=0;i<=max;i++)a.add(""+i);choose(name(t),a,n->safe(()->levels.put(key,n)));});space(controls,8);Button plus=btn("+",()->safe(()->levels.put(key,current+1)));plus.setEnabled(cur<max);plus.setAlpha(cur<max?1f:.4f);plus.setContentDescription(tr("Current level")+" +");controls.addView(plus,new LinearLayout.LayoutParams(dp(48),dp(52)));add(c,controls);
-            }if(layer==-1)label(body,tr("No matching technologies"));
+            researchItems=vertical();add(body,researchItems);
+            for(JSONObject t:items){
+                if(!matches(name(t)))continue;
+                int layer=t.optInt("layers");
+                if(!researchLayerHeaders.containsKey(layer)){section(researchItems,tr("Layer")+" "+layer);researchLayerHeaders.put(layer,researchItems.getChildAt(researchItems.getChildCount()-1));}
+                researchRows.add(new ResearchRow(t));
+            }
+            label(researchItems,tr("No matching technologies"));noResearchRows=researchItems.getChildAt(researchItems.getChildCount()-1);
+            refreshResearchTree();
+        }
+    }
+    private static boolean sameTotal(Engine.Total a,Engine.Total b){
+        return a==b||(a!=null&&b!=null&&a.stages==b.stages&&a.rawTime==b.rawTime&&Double.compare(a.time,b.time)==0&&a.net.equals(b.net)&&a.raw.equals(b.raw));
+    }
+    private final class ResearchRow {
+        final JSONObject node;final String key;final int max,layer;
+        final LinearLayout cardView,info,details,picker;
+        final Button minus,plus;
+        final TextView pickerValue;
+        int displayedLevel=-1;Engine.Total displayedTotal;
+        ResearchRow(JSONObject t)throws JSONException{
+            node=t;key=Engine.id(t);max=t.getInt("max_level");layer=t.optInt("layers");
+            cardView=card(researchItems,theme.line);
+            info=vertical();add(cardView,info);
+            details=vertical();add(cardView,details);gap(cardView,5);
+            LinearLayout controls=horizontal();
+            minus=btn("−",()->adjust(-1));minus.setContentDescription(tr("Current level")+" −");controls.addView(minus,new LinearLayout.LayoutParams(dp(48),dp(52)));space(controls,8);
+            picker=compactButton(controls,tr("Current level"),"0 / "+max,ACCENT,()->{
+                List<String> options=new ArrayList<>();for(int i=0;i<=max;i++)options.add(String.valueOf(i));
+                choose(name(node),options,n->safe(()->tech().put(key,n)));
+            });
+            pickerValue=(TextView)picker.getChildAt(1);
+            space(controls,8);plus=btn("+",()->adjust(1));plus.setContentDescription(tr("Current level")+" +");controls.addView(plus,new LinearLayout.LayoutParams(dp(48),dp(52)));add(cardView,controls);
+        }
+        void adjust(int delta){
+            safe(()->{JSONObject live=tech();int current=engine.currentTech(live,node);live.put(key,Math.max(0,Math.min(max,current+delta)));});
+        }
+        boolean bind(JSONObject levels,Engine.Total total)throws JSONException{
+            int cur=engine.currentTech(levels,node);boolean visible=!hide||cur<max;
+            cardView.setVisibility(visible?View.VISIBLE:View.GONE);
+            if(!visible)return false;
+            if(cur!=displayedLevel){
+                info.removeAllViews();
+                heading(info,name(node),cur==max?tr("Maximum level reached"):tr("Current level")+" "+cur+" / "+max,"tech_icons",node.optString("icon_sprite_path"),"Technology",50,ACCENT,()->researchDetails(node));
+                gap(info,8);progressBar(info,cur,max,ACCENT);gap(info,9);
+                minus.setEnabled(cur>0);minus.setAlpha(cur>0?1f:.4f);
+                plus.setEnabled(cur<max);plus.setAlpha(cur<max?1f:.4f);
+                String value=cur+" / "+max;pickerValue.setText(getString(R.string.palmon_label_collapsed,value));picker.setContentDescription(tr("Current level")+", "+value);
+                displayedLevel=cur;
+            }
+            if(!sameTotal(displayedTotal,total)){
+                details.removeAllViews();detailResources(details,"tech-"+key,total);displayedTotal=total;
+            }
+            return true;
+        }
+    }
+    private void refreshResearchTree()throws Exception{
+        ScrollView viewport=scroll;int offset=viewport.getScrollY(),generation=++researchRefreshGeneration;
+        // Anchor to the first visible card rather than an absolute offset: totals or
+        // completed cards above it can change height. No window/content replacement.
+        ResearchRow anchor=null;int anchorTop=0;int[] viewportPos=new int[2];viewport.getLocationInWindow(viewportPos);
+        if(researchItems.isLaidOut())for(ResearchRow row:researchRows){
+            View v=row.cardView;if(v.getVisibility()!=View.VISIBLE||!v.isLaidOut())continue;
+            int[] pos=new int[2];v.getLocationInWindow(pos);int top=pos[1]-viewportPos[1];
+            if(top+v.getHeight()>0&&top<viewport.getHeight()&&(!hide||engine.currentTech(tech(),row.node)<row.max)){anchor=row;anchorTop=top;break;}
+        }
+        Engine.Snapshot snapshot=ts();JSONObject levels=tech();Engine.Total total=snapshot.groups().get(selectedTree);
+        if(!sameTotal(displayedResearchTotal,total)){researchSummary.removeAllViews();total(researchSummary,tr("Remaining total"),total);displayedResearchTotal=total;}
+        Set<Integer> visibleLayers=new HashSet<>();
+        for(ResearchRow row:researchRows)if(row.bind(levels,snapshot.items().get(row.key)))visibleLayers.add(row.layer);
+        for(Map.Entry<Integer,View> entry:researchLayerHeaders.entrySet())entry.getValue().setVisibility(visibleLayers.contains(entry.getKey())?View.VISIBLE:View.GONE);
+        noResearchRows.setVisibility(visibleLayers.isEmpty()?View.VISIBLE:View.GONE);
+        if(anchor!=null&&anchor.cardView.getVisibility()==View.VISIBLE){
+            final View keep=anchor.cardView;final int top=anchorTop;
+            viewport.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener(){
+                @Override public boolean onPreDraw(){
+                    viewport.getViewTreeObserver().removeOnPreDrawListener(this);
+                    if(scroll==viewport&&generation==researchRefreshGeneration&&viewport.getScrollY()==offset&&keep.isAttachedToWindow()){
+                        int[] current=new int[2],origin=new int[2];keep.getLocationInWindow(current);viewport.getLocationInWindow(origin);
+                        viewport.scrollBy(0,current[1]-origin[1]-top);
+                    }
+                    return true;
+                }
+            });
         }
     }
     private void buildingPick(Engine.Building b,JSONObject state,String title){
@@ -699,3 +795,4 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy(){unregisterBackCallback();super.onDestroy();}
     @Override public void onBackPressed(){if(!ready){super.onBackPressed();return;}if(toolScreen())navBack();else if(!screen.equals("Home"))change("Home");else super.onBackPressed();}
 }
+

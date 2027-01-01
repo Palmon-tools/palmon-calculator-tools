@@ -92,3 +92,8 @@ User approved Build 5 visually and requested A6. Build 6 is an internal release 
 
 ## A7 start — 2026-12-31
 User confirmed Build 6 works and requested release preparation. See A7_RELEASE_PLAN.md. Candidate versionCode 7, versionName 1.0.0-rc.2; API 36 build config, Gradle/AGP upgrade, local-only signing configuration and API 33+ back navigation callback prepared. No new APK/AAB or Gradle/Android 16 validation was possible in the freshly pruned workspace. No store upload, privacy publication or release. 
+
+## Build 8 — research level interaction fix (A7 follow-up)
+- Candidate versionCode 8 / 1.0.0-rc.3. In research tree screens, saved level changes no longer replace the Activity content, navigation or ScrollView. Existing level controls stay attached, callbacks read the current saved profile, and changed totals and row content rebind from the complete engine snapshot. Completed cards and empty layers update in place. The viewport anchors to a remaining visible card when possible.
+- Engine, profile storage format, shared catalogs, iOS and web code unchanged. The existing synchronous validated persistence path is retained. Building and achievement UI interaction paths are outside the scope of this patch.
+- Java source syntax parsed successfully; store listing length checks pass. Full compile, native lint, website parity regression, APK/AAB verification and real device reproduction remain required for Build 8. See android/README.md for manual checks; do not sign/upload until acceptance.

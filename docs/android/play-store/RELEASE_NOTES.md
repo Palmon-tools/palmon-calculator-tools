@@ -1,5 +1,5 @@
-# Closed test / RC2 — draft release notes
-Publish only after Build 7 passes the real build and smoke checks.
+# Closed test / RC3 — draft release notes
+Publish only after Build 8 passes the real build and smoke checks.
 
 ## de-DE
 Erster Android-Betatest: Rechner für Forschung, Gebäude und Erfolge, lokale Profile, Offline-Daten, Sicherungen sowie helle und dunkle Darstellung. Bitte meldet Fehler und Abweichungen zur Website.

@@ -1,4 +1,4 @@
-# Palmon Tools for Android — 1.0.0-rc.2 (build 7, planned)
+# Palmon Tools for Android — 1.0.0-rc.3 (build 8, planned)
 
 Native Android functional parity preview, based on the accepted iOS 1.0.0 build 25 (commit 620943f2c83a2fd0da4a512a9fc460ba47df4af3). The iOS and web code are not changed.
 
@@ -31,11 +31,14 @@ See [Android handover](../docs/android/CURRENT_HANDOVER.md) for precise acceptan
 
 SDK-only preview build (if the Gradle plugin cannot resolve): see `scripts/build-sdk-preview.sh`. Provide ANDROID_HOME and a persistent PALMON_DEBUG_KEYSTORE (Android debug alias/password). Never commit the keystore. Build 1 used a temporary different key: export profiles before uninstalling if Android refuses the update.
 
-A7: API 36 candidate configuration prepared; not yet compiled. Release signing via Android Studio or local PALMON_UPLOAD_* environment variables (see [A7 plan](../docs/android/A7_RELEASE_PLAN.md)). Never use debug signing for Play. Export existing Build 6 profiles before reinstalling with a different signature.
+A7: API 36 release candidate configuration prepared. Build 8 requires a fresh build and device validation. Release signing via Android Studio or local PALMON_UPLOAD_* environment variables (see [A7 plan](../docs/android/A7_RELEASE_PLAN.md)). Never use debug signing for Play. Export existing Build 6 profiles before reinstalling with a different signature.
 
 ## A7 local verification
 On a full clean checkout with Android SDK Platform 36, Build-Tools 36.0.0 or 35.0.0, JDK 17+, Node.js, Python 3, and org.json 20240303:
 ```sh
 android/scripts/qa-release.sh /absolute/path/json-20240303.jar
 ```
-The report is in `android/build/a7-qa/build7-qa.log` and generated packages are in `android/app/build/outputs/`. A passing script is not a Play release approval: complete real Android 16 + older device tests, signed bundle validation and Play internal testing. Never send or commit the upload key or passwords.
+The report is in `android/build/a7-qa/build8-qa.log` and generated packages are in `android/app/build/outputs/`. A passing script is not a Play release approval: complete real Android 16 + older device tests, signed bundle validation and Play internal testing. Never send or commit the upload key or passwords.
+
+## Build 8 research interaction regression
+After the full QA script passes, exercise rapid +/− taps, direct level selection, completion/hide filters, expanded resources, automatic research bonuses, max/reset tree, and restart/profile persistence in both themes. Check that the selected tree stays in place and the header and navigation do not flicker. Test the original reproduction in Rally & Attack and a bonus-granting Development technology. Also smoke-test building levels and achievement stages; their UI implementation was not changed by this patch. Do not upload until the device regression passes.
